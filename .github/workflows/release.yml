@@ -149,6 +149,22 @@ jobs:
             ${{ runner.OS }}-x64-release-libs-${{ env.CACHE_KEY }}-
             ${{ runner.OS }}-x64-release-libs-
 
+      # tlottie and wallet-engine are source-only stages that tdesktop_rust
+      # builds from, and the disk-space step below prunes their sources from
+      # the cache. A cache restored from an older prepare.py still marks them
+      # done, so when tdesktop_rust has to rebuild, cargo finds no Cargo.toml.
+      # Forget such stages so prepare.py fetches their sources again.
+      - name: Refetch pruned Rust sources.
+        shell: pwsh
+        run: |
+          foreach ($name in 'tlottie', 'wallet-engine') {
+            $key = Join-Path $env:LibrariesPath "cache_keys\$name"
+            if ((Test-Path $key) -and -not (Test-Path (Join-Path $env:LibrariesPath "$name\Cargo.toml"))) {
+              Write-Host "Refetching $name, its sources were pruned."
+              Remove-Item $key -Force
+            }
+          }
+
       - name: Note the restored libraries.
         id: before
         shell: pwsh
