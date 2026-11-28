@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/painter.h"
 #include "ui/ui_material.h"
 #include "ui/ui_material_bars.h"
+
 #include "styles/style_basic.h"
 
 namespace Dialogs {

@@ -8,18 +8,19 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_restore_shell.h"
 
 #include "base/platform/base_platform_info.h"
-#include "core/version.h"
 #include "base/event_filter.h"
+#include "core/version.h"
 #include "lang/lang_keys.h"
 #include "platform/platform_main_window.h"
 #include "settings.h"
 #include "ui/effects/radial_animation.h"
-#include "ui/painter.h"
-#include "ui/ui_material.h"
 #include "ui/widgets/labels.h"
 #include "ui/widgets/rp_window.h"
+#include "ui/painter.h"
+#include "ui/ui_material.h"
 #include "window/main_window.h"
 #include "window/window_material.h"
+
 #include "styles/style_window.h"
 
 #ifdef Q_OS_WIN

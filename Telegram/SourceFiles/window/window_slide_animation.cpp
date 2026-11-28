@@ -6,7 +6,9 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "window/window_slide_animation.h"
+
 #include "ui/ui_material.h"
+
 #include "styles/style_basic.h"
 
 
