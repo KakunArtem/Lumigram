@@ -28,6 +28,13 @@ constexpr auto kInitialVideoQuality = 480; // Start with SD.
 constexpr auto kMinIvZoom = 25;
 constexpr auto kMaxIvZoom = 400;
 constexpr auto kLanguageCodesFormat = qint32(1);
+constexpr auto kKeptOnLastLogout = std::array<std::string_view, 5>{
+	"window_material",
+	"window_material_chat_background",
+	"window_material_transparency",
+	"soft_panels_layout",
+	"popup_material",
+};
 
 [[nodiscard]] QString SerializeLanguage(QLocale::Language language) {
 	return (language > QLocale::C)
@@ -1913,18 +1920,18 @@ void Settings::resetOnLastLogout() {
 	_storiesClickTooltipHidden = false;
 	_ttlVoiceClickTooltipHidden = false;
 	const auto srDisabled = readPref<bool>(kScreenReaderModeDisabledKey);
-	const auto windowMaterial = readPref<bool>("window_material");
-	const auto windowMaterialChat = readPref<bool>(
-		"window_material_chat_background");
+	auto kept = std::vector<std::pair<std::string_view, QByteArray>>();
+	for (const auto key : kKeptOnLastLogout) {
+		if (const auto value = readPrefGeneric(key)) {
+			kept.emplace_back(key, *value);
+		}
+	}
 	_prefs.clear();
 	if (srDisabled) {
 		writePref<bool>(kScreenReaderModeDisabledKey, true);
 	}
-	if (windowMaterial) {
-		writePref<bool>("window_material", true);
-	}
-	if (windowMaterialChat) {
-		writePref<bool>("window_material_chat_background", true);
+	for (const auto &[key, value] : kept) {
+		writePrefGeneric(key, value);
 	}
 	_ivZoom = 0;
 	_recordVideoMessages = false;
