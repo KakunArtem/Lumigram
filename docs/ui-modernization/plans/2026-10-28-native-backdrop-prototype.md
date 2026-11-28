@@ -73,7 +73,7 @@ setlocal
 set "PATH=C:\Users\artemKakun\AppData\Local\Programs\Python\Python310;C:\Users\artemKakun\AppData\Local\Programs\Python\Python310\Scripts;C:\Program Files\Git\cmd;%PATH%"
 call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
 if errorlevel 1 exit /b %errorlevel%
-cd /d "C:\Users\artemKakun\Projects\tdesktopWin11"
+cd /d "D:\Projects\tdesktopWin11"
 if errorlevel 1 exit /b %errorlevel%
 cmake --build out --config Debug --target %1 --parallel 2 -- /p:CL_MPCount=2
 exit /b %errorlevel%
@@ -87,7 +87,7 @@ setlocal
 set "PATH=C:\Users\artemKakun\AppData\Local\Programs\Python\Python310;C:\Users\artemKakun\AppData\Local\Programs\Python\Python310\Scripts;C:\Program Files\Git\cmd;%PATH%"
 call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
 if errorlevel 1 exit /b %errorlevel%
-cd /d "C:\Users\artemKakun\Projects\tdesktopWin11"
+cd /d "D:\Projects\tdesktopWin11"
 if errorlevel 1 exit /b %errorlevel%
 cmake -DTDESKTOP_BUILD_MATERIAL_TESTS=ON out
 exit /b %errorlevel%
@@ -96,7 +96,7 @@ exit /b %errorlevel%
 - [ ] **Step 4: Check the existing build still works**
 
 Run (PowerShell, repository root): `cmd /c .ai\setup\build-target.cmd Telegram`
-Expected: ends with `Telegram.vcxproj -> C:\Users\artemKakun\Projects\tdesktopWin11\out\Debug\Telegram.exe`. This is an incremental build of the unchanged tree; run it in the background if it takes longer than two minutes.
+Expected: ends with `Telegram.vcxproj -> D:\Projects\tdesktopWin11\out\Debug\Telegram.exe`. This is an incremental build of the unchanged tree; run it in the background if it takes longer than two minutes.
 
 No commit: these files are ignored.
 
@@ -392,7 +392,7 @@ QColor PrototypeFill(QColor opaque) {
 - [ ] **Step 6: Configure, build and run the test**
 
 Run: `cmd /c .ai\setup\configure-material-tests.cmd`
-Expected: ends with `-- Generating done` and `-- Build files have been written to: C:/Users/artemKakun/Projects/tdesktopWin11/out`.
+Expected: ends with `-- Generating done` and `-- Build files have been written to: D:/Projects/tdesktopWin11/out`.
 
 Run: `cmd /c .ai\setup\build-target.cmd test_window_material`
 Expected: ends with `test_window_material.vcxproj -> ...\out\Debug\test_window_material.exe`.

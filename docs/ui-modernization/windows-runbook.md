@@ -5,8 +5,8 @@ fresh setup to the first task of Phase 1. The design and plans are done on
 macOS; everything from C1 on needs Windows 11.
 
 Paths follow the C1 helper scripts: the checkout is
-`C:\Users\artemKakun\Projects\tdesktopWin11`, so the build folder is
-`C:\Users\artemKakun\Projects`. Adjust both if the machine differs.
+`D:\Projects\tdesktopWin11`, so the build folder is
+`D:\Projects`. Adjust both if the machine differs.
 
 ## 1. Check the machine
 
@@ -31,7 +31,7 @@ Follow [building-win.md](../building-win.md):
 ## 3. Get the checkout
 
 If the checkout already exists, update it; otherwise clone it into
-`C:\Users\artemKakun\Projects`:
+`D:\Projects`:
 
 ```bash
 git clone --recursive git@github.com:KakunArtem/tdesktopWin11.git
@@ -65,7 +65,7 @@ Open an x64 terminal:
 %comspec% /k "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
 ```
 
-From `C:\Users\artemKakun\Projects`, run the prepare script. It fills
+From `D:\Projects`, run the prepare script. It fills
 `ThirdParty` and `win64\Libraries` next to the checkout, which the build
 expects:
 
