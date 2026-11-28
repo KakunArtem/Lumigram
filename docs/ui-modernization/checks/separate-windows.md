@@ -57,4 +57,4 @@ Plan: [separate windows](../plans/2026-10-31-separate-windows.md). Reference:
 | Contrast (notification title, text and Hide all) | Not measured. |
 | States (notification rest, hover, reply, fade) | Seen by the user on 2026-11-08: rest, hover and the Reply field. Fade not checked. Not measured. |
 | Scale | Not run. |
-| RTL | Not run. |
+| RTL | Not applicable: upstream never switches the layout to right-to-left ([final record](final.md#matrix)). |

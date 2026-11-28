@@ -12,10 +12,10 @@ across the component records. Rows marked "Not run" or "Pending" are not passes.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Material unit tests | Pass | `test_window_material`: 147 checks, 0 failures, built at d3fad5206d. |
+| Material unit tests | Pass at d3fad5206d | `test_window_material`: 147 checks, 0 failures, built at d3fad5206d. Not rebuilt since: the transparency slider (513c3d0377) and the v7.4.5 to v7.4.7 merges came later, and no test covers the slider. |
 | Shell and title, isolated native raster | Pass | [Shell layout](shell-layout.md) and [title bar](title-bar.md): light and dark, material and solid, 100% and 150%, 0 failures. Qt raster output, not desktop screenshots. |
 | Fills and contrast | Pass | [Material fills](material-fills.md): 142 assertions, including day and night contrast. |
-| Material state | Pass, with live rows pending | [Material state](material-state.md): the setting, capability and fallback rows pass; live transparency and high contrast toggles are pending. |
+| Material state | Pass, with one row pending | [Material state](material-state.md): the setting, capability and fallback rows pass, and the live transparency and high contrast toggles pass by the user's check below; screen-level solid parity is pending. |
 | Settings upgrade | Pass | C15 Task 3: throwaway profiles migrate stored on, stored off and unset to on, off and on; the user's profile kept its values after a restart. |
 
 ## Matrix
@@ -46,6 +46,9 @@ seen, and the side-by-side screenshots are not run.
 
 - Payments and Telegram Passport panels and the sign-in code, password and
   sign-up steps need a test bot or account.
-- A profile with no signed-in account clears all settings prefs on every start,
-  as upstream does, so the old experimental values apply there each time.
+- A profile with no signed-in account clears the settings prefs on every start,
+  as upstream does. Since 2026-11-28 the five window appearance prefs keep their
+  stored values through it (see
+  [settings and switches](../architecture.md#settings-and-switches)); before
+  that, a stored "off" for transparency or the frosted chat area came back on.
 - The composer drop shadow from the mockup is still an open decision.

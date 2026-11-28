@@ -15,9 +15,10 @@ and the [native backdrop prototype plan](plans/2026-10-28-native-backdrop-protot
 
 ## Progress
 
-Snapshot 2026-11-04: C1 to C19 each have a plan and a visual reference.
-C1 is in progress on the Windows checkout; its prototype code is committed
-behind an experimental option. Rows are in execution order.
+Snapshot 2026-11-28: C1 to C19 each have a plan and a visual reference, and
+every build task is committed. What stays open is mostly the check tasks, as
+each row says. Work done after the plans is listed under
+[After the plans](#after-the-plans). Rows are in execution order.
 
 Update a row whenever a plan task commits: the tasks done, the status and the
 record the plan writes (paths are under `docs/ui-modernization/`). Statuses
@@ -30,13 +31,13 @@ execution keeps its row; note the correction in the plan.
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Native backdrop | [plan](plans/2026-10-28-native-backdrop-prototype.md) | [reference](component-references/c1-native-backdrop/README.md) | 7 / 7 | Done: user chose Acrylic on 2026-11-06 and waived the manual rows and Task 2's Settings check; native backdrop response measured | `decisions/2026-10-native-backdrop.md` |
 | C16 | Verification tooling | [plan](plans/2026-10-29-verification-tooling.md) | [reference](component-references/c16-verification-tooling/README.md) | 2 / 4 | In progress: all tools implemented; native fixture suite passed, Telegram and 150% monitor acceptance pending | `tools/`, `checks/README.md` |
-| C2 | Material state | [plan](plans/2026-10-29-material-state.md) | [reference](component-references/c2-material-state/README.md) | 3 / 4 | In progress: service and native-frame fallback tested; manual Windows toggles pending | `checks/material-state.md` |
+| C2 | Material state | [plan](plans/2026-10-29-material-state.md) | [reference](component-references/c2-material-state/README.md) | 3 / 4 | In progress: service and native-frame fallback tested; the user turned transparency effects and high contrast off and on in a real window on 2026-11-13 and the app followed live (seen, not measured); a separate chat window was seen frosted on 2026-11-21; screen-level solid parity pending | `checks/material-state.md` |
 | C3 | Material fills | [plan](plans/2026-10-29-material-fills.md) | [reference](component-references/c3-material-fills/README.md) | 3 / 3 | Done: 49 unit, 142 service and 79 regression checks passed; floors re-measured on native Acrylic 2026-11-06; native visual acceptance tracked separately | `checks/material-fills.md` |
 | C4 | Surface roles | [plan](plans/2026-10-29-surface-roles.md) | [reference](component-references/c4-surface-roles/README.md) | 5 / 5 | In progress: all tasks committed; 63 unit and 66 native fixture checks pass; the plan's visible desktop checks are pending | `checks/surface-roles.md`, `checks/opaque-paint-audit.md` |
 | C5 | Transparent grabs | [plan](plans/2026-10-29-transparent-grabs.md) | [reference](component-references/c5-transparent-grabs/README.md) | 4 / 4 | In progress: all tasks committed; search animation loading-order bug fixed and verified; visible-desktop acceptance pending | [search animation fix](checks/transparent-grabs.md#resolved-blocker-before-c7-static-search-animation), `checks/grab-audit.md` |
-| C6 | Toolkit fork | [plan](plans/2026-10-29-toolkit-fork.md) | [reference](component-references/c6-toolkit-fork/README.md) | 3 / 3 | Done: both published branches matched unchanged pins at the time; checkout sync and anonymous toolkit clone checks pass | [fork verification](toolkit-fork.md#c6-verification) |
+| C6 | Toolkit fork | [plan](plans/2026-10-29-toolkit-fork.md) | [reference](component-references/c6-toolkit-fork/README.md) | 3 / 3 | Done: both published branches matched unchanged pins at the time; checkout sync and anonymous toolkit clone checks pass. Since 2026-11-28 `lib_base` follows upstream by the user's choice; only `lib_ui` is forked | [fork verification](toolkit-fork.md#c6-verification) |
 | C7 | Shell layout | [plan](plans/2026-10-29-shell-layout.md) | [reference](component-references/c7-shell-layout/README.md) | 4 / 4 | In progress: all tasks committed; 117 unit and 708 native checks passed; native matrix recorded, desktop acceptance pending | [shell checks](checks/shell-layout.md) |
-| C8 | Title bar | [plan](plans/2026-10-29-title-bar.md) | [reference](component-references/c8-title-bar/README.md) | 1 / 3 | In progress: toolkit fork and app published; implementation verified with 1024 native and 136 regression checks; native caption hidden under the translucent title; snap flyout, system menu, minimize and Win+Up seen on the desktop; the remaining desktop acceptance pending | [title checks](checks/title-bar.md) |
+| C8 | Title bar | [plan](plans/2026-10-29-title-bar.md) | [reference](component-references/c8-title-bar/README.md) | 2 / 3 | In progress: Tasks 1 and 2 committed, toolkit fork and app published; implementation verified with 1024 native and 136 regression checks; native caption hidden under the translucent title; snap flyout, system menu, minimize and Win+Up seen on the desktop, and maximize, left snap and restore on 2026-11-21; Task 3's remaining rows pending | [title checks](checks/title-bar.md) |
 | C17 | Shared controls | [plan](plans/2026-10-30-shared-controls.md) | [reference](component-references/c17-shared-controls/README.md) | 3 / 4 | In progress: fill mapping, lists and raised colors built and published with the `lib_ui` pointer; 308 native and 142 unit checks pass, and the audit is recorded; two resting boxes seen in signed-in screenshots, other states pending | [shared controls checks](checks/shared-controls.md) |
 | C18 | Foundations | [plan](plans/2026-10-31-foundations.md) | [reference](component-references/c18-foundations/README.md) | 2 / 3 | In progress: icon colors built; the system font default was tried and withdrawn at the user's choice, so Default stays Open Sans; automated checks pass and a code search found no new motion; icons not yet checked in a real window | [foundations checks](checks/foundations.md) |
 | C9 | Navigation rail | [plan](plans/2026-10-29-navigation-rail.md) | [reference](component-references/c9-navigation-rail/README.md) | 3 / 4 | In progress: light rail, pills, marker and rounded drawer built; native checks pass and the user checked the open drawer; the rail has not been seen in a real window | [navigation rail checks](checks/navigation-rail.md) |
@@ -45,8 +46,8 @@ execution keeps its row; note the correction in the plan.
 | C12 | Composer | [plan](plans/2026-10-29-composer.md) | [reference](component-references/c12-composer/README.md) | 3 / 4 | In progress: both composers and recording built; style and painting checks pass, and the user shared one signed-in screenshot of the empty composer; other states still need a signed-in check | [composer checks](checks/composer.md) |
 | C13 | Messages | [plan](plans/2026-10-29-messages.md) | [reference](component-references/c13-messages/README.md) | 1 / 3 | In progress: bubble radius, service and unread colors and scroll colors built; 256 native checks pass; the message survey needs a signed-in window | [conversation checks](checks/conversation-chrome.md), [messages checks](checks/messages.md) |
 | C14 | Transient surfaces | [plan](plans/2026-10-29-transient-surfaces.md) | [reference](component-references/c14-transient-surfaces/README.md) | 4 / 5 | In progress: the user approved the look in a real window on 2026-11-08; Tasks 1–4 committed; popup Acrylic is a go at an 80 % fill by the user's choice, and its backdrop is not measurably see-through at that fill; 228 native checks pass; panels stay opaque, and boxes and inline results keep their radius; Task 5 checks pending | [transient surfaces checks](checks/transient-surfaces.md), [popup Acrylic record](decisions/popup-acrylic.md) |
-| C19 | Separate windows | [plan](plans/2026-10-31-separate-windows.md) | [reference](component-references/c19-separate-windows/README.md) | 3 / 4 | In progress: Task 2 (rounded notifications) committed, moved ahead of the rest of C14 by the user; the user approved the cards in a real window on 2026-11-08; scale, second-monitor and RTL checks not run. Task 1 (restore shell material) committed and built; the shell shares the main window's title and backdrop setup; the restart with saved separate windows is not checked yet. Task 3 (12 px separate panels) committed; the location picker filled down to the bottom corners, so the user chose on 2026-11-12 to inset panel content by the radius when there is no bottom bar; the user approved it in a real window; payments and Passport not checked. Task 4 partial: the code audit is in `checks/separate-windows.md`; the screenshot rows are not run, and C3's process-wide secondary text reaches the media viewer, calls and Instant View, which the user chose to keep on 2026-11-12 | `checks/separate-windows.md` |
-| C15 | Info, settings and specialized screens | [plan](plans/2026-10-29-info-settings.md) | [reference](component-references/c15-info-settings/README.md) | 4 / 4 | Done: Task 4's final record is `checks/final.md`; the user ran keyboard focus, transparency off, high contrast and 200% scale on 2026-11-13, and the matrix rows not run are listed there. Task 3 (defaults) committed with the user's decisions of 2026-11-13: transparency and the frosted chat area on by default; "Use Soft Panels layout" and "Use transparency in menus" are KV prefs (`soft_panels_layout`, `popup_material`), on by default, migrated once from the old options, which stay registered but unlisted. Throwaway profiles showed stored on, stored off and unset migrate to on, off and on; the user's profile migrated on/on and did not migrate again after a restart. A profile with no signed-in account clears all prefs on every start (`resetOnLastLogout`), so there the old options apply each time. Task 2 (lock and sign-in) committed: Window role behind, a 12 px Popup-role card around the content, drawn by `Window::SoftPanels::PaintCard`; the card also covers the start step, and on sign-in its bottom follows the step's lowest visible control. The user approved the lock screen; the start, QR and phone steps were captured in a throwaway profile; the code, password and sign-up steps need an account and were not run. Task 1 (info and settings) committed; the user approved the third-column profile on 2026-11-12. Layers (Settings, a profile in a layer) take the near-opaque Popup role, so they look unchanged. The info top bar is 56 px under Soft Panels; its controls move by a `controlsTop` style field that is 0 upstream. No top-level settings row has its own fill; the only ones are in group calls, live streams and the wallet (C19). `BalancePill::grabEmpty` keeps `GrabWidget`: the profile cover behind it is opaque in both modes, and the wallet flight needs it to hide the pill. The profile tabs slide paints the Conversation role even inside a layer | `checks/final.md` |
+| C19 | Separate windows | [plan](plans/2026-10-31-separate-windows.md) | [reference](component-references/c19-separate-windows/README.md) | 3 / 4 | In progress: Task 2 (rounded notifications) committed, moved ahead of the rest of C14 by the user; the user approved the cards in a real window on 2026-11-08; scale and second-monitor checks not run, and RTL does not apply (see `checks/final.md`). Task 1 (restore shell material) committed and built; the shell shares the main window's title and backdrop setup; on a restart with a saved separate window on 2026-11-21 the restored window filled its first frame 30 ms after the click, so the shell itself was never seen. Task 3 (12 px separate panels) committed; the location picker filled down to the bottom corners, so the user chose on 2026-11-12 to inset panel content by the radius when there is no bottom bar; the user approved it in a real window; payments and Passport not checked. Task 4 partial: the code audit is in `checks/separate-windows.md`; the screenshot rows are not run, and C3's process-wide secondary text reaches the media viewer, calls and Instant View, which the user chose to keep on 2026-11-12 | `checks/separate-windows.md` |
+| C15 | Info, settings and specialized screens | [plan](plans/2026-10-29-info-settings.md) | [reference](component-references/c15-info-settings/README.md) | 4 / 4 | Blocked on a test account: every task is committed, but the plan's "Done when" needs the sign-in screens to pass, and the code, password and sign-up steps need an account (status corrected 2026-11-28). Task 4's final record is `checks/final.md`; the user ran keyboard focus, transparency off, high contrast and 200% scale on 2026-11-13, and the matrix rows not run are listed there. Task 3 (defaults) committed with the user's decisions of 2026-11-13: transparency and the frosted chat area on by default; "Use Soft Panels layout" and "Use transparency in menus" are KV prefs (`soft_panels_layout`, `popup_material`), on by default, migrated once from the old options, which stay registered but unlisted. Throwaway profiles showed stored on, stored off and unset migrate to on, off and on; the user's profile migrated on/on and did not migrate again after a restart. A profile with no signed-in account clears all prefs on every start (`resetOnLastLogout`), so there the old options apply each time. Task 2 (lock and sign-in) committed: Window role behind, a 12 px Popup-role card around the content, drawn by `Window::SoftPanels::PaintCard`; the card also covers the start step, and on sign-in its bottom follows the step's lowest visible control. The user approved the lock screen; the start, QR and phone steps were captured in a throwaway profile; the code, password and sign-up steps need an account and were not run. Task 1 (info and settings) committed; the user approved the third-column profile on 2026-11-12. Layers (Settings, a profile in a layer) take the near-opaque Popup role, so they look unchanged. The info top bar is 56 px under Soft Panels; its controls move by a `controlsTop` style field that is 0 upstream. No top-level settings row has its own fill; the only ones are in group calls, live streams and the wallet (C19). `BalancePill::grabEmpty` keeps `GrabWidget`: the profile cover behind it is opaque in both modes, and the wallet flight needs it to hide the pill. The profile tabs slide paints the Conversation role even inside a layer | `checks/final.md` |
 
 ## Open decisions
 
@@ -58,6 +59,22 @@ user decisions with the date, then remove the row here.
 | Decision | Plans assume | Needed before | Raised in |
 | --- | --- | --- | --- |
 | Composer drop shadow from the mockup (the other mockup values were adopted on 2026-10-31) | No shadow | Any time; a style value | C12 Global Constraints |
+
+## After the plans
+
+These presentation changes landed after the [final record](checks/final.md)
+(d3fad5206d) with no plan of their own, and no check record covers them. Icon
+and rename work is left out.
+
+| Change | Commits | Main code |
+| --- | --- | --- |
+| Settings sections group rows into rounded cards; rows hover as an inset pill and sit centred in their card | c78a4824ed, cb167ea641 | `Window::SoftPanels::SetupCards`, `Ui::kCardTitleProperty`, `Ui::kCardsProperty`, `Ui::CardRowShape` |
+| Main menu items in rounded cards | 237dc9202d | `Window::SoftPanels::SetupCards` |
+| Share and forward boxes restyled; the forward box paints its background when the list fill is transparent | f667f472dd, 0c28a4a4b0, a451ee686a | `PeerListBox::setSoftStyle`, `PeerListContent::setSoftCard` |
+| New-login prompt drawn as a soft card | 4be0ecde0c | `Ui::Material::PaintListCard` |
+| Scroll thumbs grow on hover under Soft Panels | afbf7a0a4c (`lib_ui` pin) | `lib_ui` scroll areas |
+| Theme editor panel restyled | 0fe357cceb | `window/themes/window_theme_editor*` |
+| Window transparency slider | 513c3d0377 | [Material fills](#material-fills-c3), [settings](#settings-and-switches) |
 
 ## Confirmed direction
 
@@ -79,8 +96,8 @@ named in the last column change.
 | Assumption | Source | Plans affected |
 | --- | --- | --- |
 | Material requires Windows 11 build 22621 or later. | User decision 2026-10-31 | Material state |
-| `lib_ui` and `lib_base` are forked as `KakunArtem/lib_ui` and `KakunArtem/lib_base`, branch `soft-panels`, before Phase 3. | User decision 2026-10-31 | Toolkit fork, Title bar, Transient surfaces |
-| "Window transparency" is off by default until Phase 9; the chat background in material mode stays the user's wallpaper. | Roadmap decision 3 | Material state, Conversation chrome |
+| `lib_ui` is forked as `KakunArtem/lib_ui`, branch `soft-panels`, before Phase 3; `lib_base` follows upstream. | User decision 2026-10-31; `lib_base` changed 2026-11-28 | Toolkit fork, Title bar, Transient surfaces |
+| "Window transparency" is on by default, and in material mode the chat area shows the frosted material instead of the wallpaper. Until C15 both were off. | User decision 2026-11-13 (C15), replacing roadmap decision 3 | Material state, Conversation chrome |
 | The Soft Panels layout and element styles are compiled for every platform, but the layout switch and material exist only on Windows. | User decision 2026-10-30: Windows first | Shell layout and every element plan |
 | Material is refused while the native window frame is on. | User decision 2026-10-31 | Material state, Title bar |
 | The Phase 1 prototype ends in go or conditional go with Acrylic. | Phase 1 plan | Every plan after Phase 1 |
@@ -160,7 +177,7 @@ Each component has one responsibility, one owner directory and one plan.
 | C3 | Material fills | Contrast-driven fill colors and derived border colors from the active palette. | `window/window_material_fills.*` | C2 | 2 | [material fills](plans/2026-10-29-material-fills.md) |
 | C4 | Surface roles | Role painting helper, paint-site conversion, opaque-paint audit, window palette. | `ui/ui_material.*` (`td_ui`), existing paint sites | C2, C3 | 2 | [surface roles](plans/2026-10-29-surface-roles.md) |
 | C5 | Transparent grabs | Section and slide animations without opaque flashes. | `Ui::GrabWidget` callers, `window/window_slide_animation.*` | C4 | 2 | [transparent grabs](plans/2026-10-29-transparent-grabs.md) |
-| C6 | Toolkit fork | Forked `lib_ui` / `lib_base` remotes, submodule pointers and the rule for upstream merges. | `.gitmodules`, `Telegram/lib_ui` | — | before 3 | [toolkit fork](plans/2026-10-29-toolkit-fork.md) |
+| C6 | Toolkit fork | Forked `lib_ui` remote (`lib_base` follows upstream), submodule pointers and the rule for upstream merges. | `.gitmodules`, `Telegram/lib_ui` | — | before 3 | [toolkit fork](plans/2026-10-29-toolkit-fork.md) |
 | C7 | Shell layout | Soft Panels switch, outer frame, gaps and rounded panel containers in one-, two- and three-column layouts. | `window/window_soft_panels.*`, `mainwidget.cpp`, `window/main_window.cpp` | C4, C5 | 3 | [shell layout](plans/2026-10-29-shell-layout.md) |
 | C8 | Title bar | Transparent title area with the existing caption buttons, drag regions and inactive state. | forked `lib_ui/ui/platform/win/`, `platform/win/main_window_win.cpp` | C3, C6, C7 | 3 | [title bar](plans/2026-10-29-title-bar.md) |
 | C9 | Navigation rail | Folder rail and main menu entry on the shared navigation panel. | `window/window_filters_menu.*`, `window/window.style`, `window/window_main_menu.*` | C4, C7 | 4 | [navigation rail](plans/2026-10-29-navigation-rail.md) |
@@ -294,6 +311,15 @@ that is lower, so material is never less readable than solid mode. Floors
 the fill, unlike the exploration's raw browser blur. Bar 0.90, Composer 0.96 and
 Popup 0.97 are proposals from its pill, composer and popup fills. The backdrop's
 dark mode follows the palette, not night mode, so the two always agree.
+
+Since 2026-11-14 a "Window transparency" slider in chat settings scales the
+floors (KV pref `window_material_transparency`, 0 to 100, default 50).
+`SetTransparency` stores it and `EffectiveFloor(surface, dark)` replaces
+`Floor()` in `ComputeFill` and `ReadableOver`: 0 is opaque, 50 keeps the floors
+above and 100 halves them. Popup keeps its own floor. `ComputeFill` still raises
+the alpha from that start until both texts reach their target, so the slider
+lowers coverage only where the text stays readable. Moving it recomputes the
+fills at once. `test_window_material` does not cover it yet.
 
 Telegram's default secondary text (`windowSubTextFg`) is below 4.5:1 even on
 its opaque background, so with unchanged text colors every fill would be
@@ -484,13 +510,17 @@ generated styles. The sizes are `softPanelsBarMargins` and
 
 ### Chat colors on the material background (C13)
 
-`Ui::ChatStyle` gains `applyAdjustedServiceSelected(QColor bg)`,
-`applyAdjustedUnreadBar(QColor bg, QColor border, QColor fg)` and
-`applyScrollColors(not_null<const style::palette*>)`. Each resets the service
-corner caches, increments the palette version and fires `paletteChanged()`.
-`Window::SessionController::applyMaterialChatColors()` reapplies the theme
-with `_chatStyle->apply()`, then the overrides while
-`ChatBackgroundActive()`.
+`Ui::ChatStyle` gains `applyServiceColors(const ServiceColors&)`, which sets
+the service background, selected background and text and the unread bar's
+background, border and text, copies the four history scroll colors from the
+main palette, and then calls `resetPaletteCaches()`. `reapplyPalette(palette)`
+restores the chat theme's palette, or the main one when there is none.
+`Window::Material::ComputeChatColors` (`window/window_material_fills.h`) makes
+the colors from the Bar fill and border. While `ChatBackgroundActive()`,
+`Window::SessionController::applyMaterialChatColors()` applies them; when it
+turns off, it calls `reapplyPalette` once. The plan's three separate setters
+were replaced by this one function; see
+[messages checks](checks/messages.md#changes-from-the-plan).
 
 ### Popup radius (C14)
 
@@ -511,8 +541,8 @@ behavior unchanged.
 | `SideBarButton::setBackgroundPainter`, `setIconColors`, and the `pillMargins` and `pillRadius` style values of `SideBarButton` and `SettingsButton` | parallel styles and `FiltersMenu`, under `SoftPanels()` | C9 |
 | `Ui::SetMainMenuCornerRadius(int)` | startup, from `SoftPanels()` | C9 |
 | `Ui::Menu::PaintItemBackground`, `Ui::Menu::ItemRippleMask` | every menu item, read from `SoftControls()` | C14 |
-| `Ui::SetSoftMenus(bool)` / `Ui::SoftMenus()`, with `Ui::Menu::PaintItemBackground` for every item highlight, tdesktop's own items included | startup, from `SoftPanels()` | C14 |
-| `Ui::Platform::SetPopupBackdrop(bool)` | the popup option and `ActiveValue()` | C14 |
+| No separate menu flag: `PopupMenu` and `Ui::Menu::PaintItemBackground` read `Ui::SoftControls()` (C17) for the 12 px menu radius and every rounded item highlight, tdesktop's own items included. The plan's `SetSoftMenus` was not added; see [transient surfaces checks](checks/transient-surfaces.md) | startup, from `SoftPanels()` | C14 |
+| `Ui::Platform::SetPopupBackdrop(bool enabled, float64 fillOpacity)` | the popup setting and `ActiveValue()`, with the 80 % popup fill | C14 |
 | `Ui::SetSoftControls(bool)`, `Ui::SetSoftControlHover(QColor)`, `Ui::ControlFill(const style::color&)` | startup, from `SoftPanels()`; the hover on every palette change | C17 |
 | `Ui::SetSeparatePanelRadius(int)` / `Ui::SeparatePanelRadius()` | startup, from `SoftPanels()` | C19 |
 
@@ -520,10 +550,16 @@ behavior unchanged.
 
 | Name | Kind and place | Default | Applies | Plan |
 | --- | --- | --- | --- | --- |
-| `window_material`, "Use window transparency" | KV pref, Advanced > Window title bar | Off | After restart | C2; replaces the Phase 1 option |
-| `soft-panels-layout`, "Soft Panels layout" | `base::options`, Experimental | Off | After restart | C7; C15 promotes it to the KV pref `soft_panels_layout`, "Use Soft Panels layout" |
-| `window_material_chat_background`, "Show window material behind messages" | KV pref, Chat settings, only when `Capable()` | Off | Live | C11 |
-| `popup-material-prototype` | `base::options`, Experimental | Off | After restart | C14; C15 promotes it to the KV pref `popup_material` if the record says go and the user agrees |
+| `window_material`, "Use window transparency" | KV pref, Advanced > Window title bar, when the system supports it | On (off before C15) | After restart | C2; replaces the Phase 1 option |
+| `soft_panels_layout`, "Use Soft Panels layout" | KV pref, Advanced > Window title bar, Windows only | On | After restart | C7 added it as the `soft-panels-layout` option; C15 promoted it. When the pref is unset, the old option's stored value is read once |
+| `popup_material`, "Use transparency in menus" | KV pref, Advanced > Window title bar, only when `Capable()` | On | After restart | C14 added it as the `popup-material-prototype` option; C15 promoted it after the go record. Migrated once like the layout |
+| `window_material_chat_background`, "Show window material behind messages" | KV pref, Chat settings, only when `Capable()` | On (off before C15) | Live | C11 |
+| `window_material_transparency`, "Window transparency" | KV pref holding 0 to 100, slider in Chat settings, only when `Capable()` | 50 | Live | Added 2026-11-14 after the plans; see [Material fills](#material-fills-c3) |
+
+The two old options stay registered but unlisted, so a value stored by an
+older build is read once into the new pref. These five prefs survive
+`Settings::resetOnLastLogout`, which clears every other pref when the last
+account logs out, and on every start of a profile with no account.
 
 ## Cross-cutting rules
 

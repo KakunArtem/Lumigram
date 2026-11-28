@@ -1,7 +1,7 @@
 # Toolkit forks
 
-Date: 2026-11-05. Status: C6 complete; both public forks publish `soft-panels`
-at the unchanged source pins. Component: C6 in the
+Date: 2026-11-05, updated 2026-11-28. Status: C6 complete for `lib_ui`;
+`lib_base` follows upstream. Component: C6 in the
 [architecture](architecture.md#components). Plan:
 [toolkit fork](plans/2026-10-29-toolkit-fork.md).
 
@@ -10,15 +10,21 @@ at the unchanged source pins. Component: C6 in the
 | Submodule | Public fetch URL | Current branch | Upstream base / C6 pin |
 | --- | --- | --- | --- |
 | `Telegram/lib_ui` | `https://github.com/KakunArtem/lib_ui.git` | `soft-panels` | `79c846fdf0327ff99d3efdc1cc4e11ef50bedc6d` |
-| `Telegram/lib_base` | `https://github.com/KakunArtem/lib_base.git` | `soft-panels` | `95a543e426e35938dd632139d0bb828b268c3b4c` |
+| `Telegram/lib_base` | `https://github.com/desktop-app/lib_base.git` | none, upstream pin | upstream's pin at each merge |
 
 C6 changed fetch locations and branch setup, not source versions, so the table
 records the C6 base. Since C8 the `lib_ui` gitlink is ahead of it, at a commit
-published on `soft-panels`; `lib_base` remains at its pin. The sibling clones
-`../lib_ui` and `../lib_base` are available for fork development; the build
-uses the pinned checkouts under `Telegram/`. Their existing `master`
-branches are preserved. A fork can have no redesign commits yet; this is
-valid for `lib_base`.
+published on `soft-panels`. The sibling clone `../lib_ui` is available for
+fork development; the build uses the pinned checkouts under `Telegram/`. Its
+existing `master` branch is preserved.
+
+`lib_base` was forked on 2026-11-05 (`KakunArtem/lib_base`, `soft-panels` at
+`95a543e426e35938dd632139d0bb828b268c3b4c`) but never received a redesign
+commit. The v7.4.4 merge took upstream's URL and pins, and on 2026-11-28 the
+user chose to keep it that way: `.gitmodules` has no branch for it, and an
+upstream merge takes upstream's `lib_base` pin as it is. The fork stays
+published but unused. If the redesign ever needs a `lib_base` change, bring
+the fork up to the current pin first and point `.gitmodules` at it again.
 
 ## Branch and publication rules
 
@@ -38,7 +44,7 @@ valid for `lib_base`.
 
 ## Setting up an existing checkout
 
-After a URL change, synchronize both submodules. Normal updates use the
+After a URL change, synchronize the toolkit submodules. Normal updates use the
 superproject pins; `.gitmodules`'s branch field does not replace the gitlinks.
 Do not use `submodule update --remote` as a shortcut for accepting new code.
 
@@ -49,7 +55,7 @@ git -C Telegram/lib_ui remote get-url origin
 git -C Telegram/lib_base remote get-url origin
 ```
 
-The remote URLs must match the public HTTPS URLs above. Fresh recursive
+The remote URLs must match the public HTTPS URLs in the table. Fresh recursive
 clones can read them without authentication. Worktree initialization can
 leave submodules detached at the pin; switch to the current redesign branch
 before editing. If it does not exist locally, create it to track the fetched
@@ -59,7 +65,6 @@ SSH can be configured as a push URL while retaining anonymous HTTPS fetches:
 
 ```powershell
 git -C Telegram/lib_ui remote set-url --push origin git@github.com:KakunArtem/lib_ui.git
-git -C Telegram/lib_base remote set-url --push origin git@github.com:KakunArtem/lib_base.git
 ```
 
 ## Landing a toolkit change
@@ -77,8 +82,9 @@ git -C Telegram/lib_base remote set-url --push origin git@github.com:KakunArtem/
 
 ## Taking upstream updates
 
-Apply this procedure to either toolkit when integrating upstream tdesktop.
-Inspect its proposed new toolkit pin before accepting it; do not silently
+Apply this procedure to `lib_ui` when integrating upstream tdesktop; take
+upstream's `lib_base` pin unchanged. Inspect the proposed new `lib_ui` pin
+before accepting it; do not silently
 replace our published redesign tip with a bare upstream pointer.
 
 1. Read the upstream pin from the incoming superproject ref, for example
@@ -86,7 +92,7 @@ replace our published redesign tip with a bare upstream pointer.
    published fork branch/tip and its old upstream base. The table above holds
    the initial bases; update the current base after each accepted rebase.
 2. In the toolkit clone, inspect `git status` and remotes. Add `upstream` as
-   `https://github.com/desktop-app/lib_ui.git` or `lib_base.git` if absent;
+   `https://github.com/desktop-app/lib_ui.git` if absent;
    verify an existing remote rather than overwriting an unrelated one.
 3. Fetch the current fork branch and the exact incoming upstream commit.
    Create the intended new active branch from the published fork tip, then
@@ -141,3 +147,9 @@ contains nested submodules at these pins.
 Source versions are unchanged, so C6 requires no application rebuild or
 visible UI acceptance. Future source changes still require the validation
 described above.
+
+On 2026-11-28 `.gitmodules` was checked again: `lib_base` pointed at
+`desktop-app/lib_base.git` since the v7.4.4 merge, at an upstream pin, while
+still naming the fork's `soft-panels` branch. The branch line was removed and
+this document records `lib_base` as upstream; see
+[Repositories and pins](#repositories-and-pins).

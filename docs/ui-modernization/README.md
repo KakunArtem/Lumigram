@@ -32,8 +32,9 @@ Windows 11 as the design target.
 - Platform and setup (2026-10-31): material needs Windows 11 22H2 (build
   22621) or later; it is refused while the system window frame is on; `lib_ui`
   and `lib_base` are forked as `KakunArtem/lib_ui` and `KakunArtem/lib_base`,
-  branch `soft-panels`; `lib_ui`'s default styles stay upstream, and Soft
-  Panels uses parallel app styles and fork flags.
+  branch `soft-panels` (`lib_base` went back to upstream on 2026-11-28, below);
+  `lib_ui`'s default styles stay upstream, and Soft Panels uses parallel app
+  styles and fork flags.
 - Font (2026-11-07, replacing the 2026-10-31 choice of the system font): Default
   stays Open Sans under Soft Panels, because the user found Segoe UI hard to read
   in the real window.
@@ -56,6 +57,9 @@ Windows 11 as the design target.
   a regular setting, "Use Soft Panels layout", on by default. Popup Acrylic is
   a regular setting, "Use transparency in menus", shown where transparency can
   run, on by default. Values stored by earlier builds are kept.
+- `lib_base` (2026-11-28): follows upstream `desktop-app/lib_base` with no
+  fork branch, since the redesign changes nothing in it; the v7.4.4 merge had
+  already pointed it back at upstream. Only `lib_ui` is forked.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

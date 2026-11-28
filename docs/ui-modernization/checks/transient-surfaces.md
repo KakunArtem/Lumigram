@@ -1,8 +1,10 @@
 # C14 transient surfaces checks
 
-Date: 2026-11-07. Task 1 is done. Task 2 is partial, and Task 3 is built. Task 4, the popup
-Acrylic prototype, has not been started. Task 5 is partial: the automated checks are done,
-but nothing has been seen in a real window. Plan:
+Date: 2026-11-07, updated 2026-11-28. Tasks 1 to 4 are committed. Task 4, the popup
+Acrylic prototype, is a go at an 80 % fill by the user's choice; see the
+[popup Acrylic record](../decisions/popup-acrylic.md). Task 5 is partial: the automated
+checks are done and the user approved the look in a real window on 2026-11-08, but the
+rows under [Not verified](#not-verified) were not run one by one. Plan:
 [transient surfaces](../plans/2026-10-29-transient-surfaces.md).
 
 ## Inventory
@@ -117,7 +119,9 @@ There is no test-server account on this machine, and all of this needs a real wi
 - The folder icon picker.
 - Contrast over a real backdrop, Scale beyond 150%, and RTL.
 
-## Not started
+## Popup Acrylic
 
-Task 4, the popup Acrylic prototype, is not built. It needs a decision record from a real
-desktop, so it should be judged after the shapes above are seen.
+Task 4 was built after this record and decided on 2026-11-08: go, with popup menus filled
+at 80 %. Its matrix, the reaction-menu fix and the tray menu fix are in the
+[popup Acrylic record](../decisions/popup-acrylic.md). C15 made it the setting "Use
+transparency in menus", on by default.

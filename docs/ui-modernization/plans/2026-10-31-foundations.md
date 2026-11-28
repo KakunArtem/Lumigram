@@ -201,5 +201,5 @@ git commit -m "Recorded foundations checks."
 
 - `test_window_material.exe` reports `failures: 0`.
 - With material on, every icon group in Task 3 Step 1 reaches 3:1 at rest and hover stays stronger than rest; with material off, every entry is unchanged.
-- Under Soft Panels, Default renders in the system font, and an explicit family still wins.
+- Under Soft Panels, Default renders in Open Sans, as upstream, and an explicit family still wins. (Corrected 2026-11-28: the user withdrew the system font on 2026-11-07; see the [project brief](../README.md).)
 - The motion check finds no new animation and no animation that ignores power saving.

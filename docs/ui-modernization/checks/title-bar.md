@@ -128,6 +128,11 @@ These were not observed:
 - Natural desktop repaint after theme/fill changes without a forced grab.
 - Whether the Windows window-open and minimize animations change.
 
+On 2026-11-21 the installed build's main window was maximized, snapped to the
+left half and restored in one run, with the caption buttons and layout right in
+each state ([final record](final.md#matrix)). Which gestures triggered them was
+not recorded, so the rows above stay open.
+
 ## Publication
 
 Published on 2026-11-06 with the user's approval, under the

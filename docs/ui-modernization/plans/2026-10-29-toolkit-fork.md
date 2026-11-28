@@ -14,6 +14,8 @@
 
 **Status (2026-11-05):** Complete. Both public forks publish `soft-panels` at the unchanged pins; `lib_base` publication was explicitly approved. Existing checkout URLs are synchronized and fresh anonymous recursive toolkit initialization passes. See [verification and scope](../toolkit-fork.md#c6-verification). Upstream-update instructions below are the original plan; the executable procedure in [toolkit-fork.md](../toolkit-fork.md#taking-upstream-updates) inspects incoming pins before acceptance and rebases on the intended new active branch.
 
+**Correction (2026-11-28):** `lib_base` follows upstream by the user's choice. It never received a redesign commit, the v7.4.4 merge took upstream's URL, and `.gitmodules` no longer names a branch for it. Only `lib_ui` is forked; see [repositories and pins](../toolkit-fork.md#repositories-and-pins).
+
 **Depends on:** nothing. Must finish before [title bar](2026-10-29-title-bar.md) and [transient surfaces](2026-10-29-transient-surfaces.md).
 
 ## Global Constraints

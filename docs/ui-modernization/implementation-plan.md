@@ -221,7 +221,9 @@ The roadmap's decisions:
 
 1. Decided on 2026-10-31: material needs Windows 11 22H2 (22621) or later.
 2. Decided on 2026-10-31: `lib_ui` and `lib_base` are forked as
-   `KakunArtem/lib_ui` and `KakunArtem/lib_base` before Phase 3.
+   `KakunArtem/lib_ui` and `KakunArtem/lib_base` before Phase 3. Changed on
+   2026-11-28: `lib_base` follows upstream, since the redesign changes nothing
+   in it.
 3. Decided on 2026-11-13: transparency is on by default, and the chat
    background in material mode defaults to the frosted material.
 4. Decided on 2026-10-30: Windows first. The Soft Panels layout and material
