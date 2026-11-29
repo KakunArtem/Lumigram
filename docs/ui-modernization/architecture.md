@@ -555,9 +555,10 @@ behavior unchanged.
 | `popup_material`, "Use transparency in menus" | KV pref, Advanced > Window title bar, only when `Capable()` | On | After restart | C14 added it as the `popup-material-prototype` option; C15 promoted it after the go record. Migrated once like the layout |
 | `window_material_chat_background`, "Show window material behind messages" | KV pref, Chat settings, only when `Capable()` | On (off before C15) | Live | C11 |
 | `window_material_transparency`, "Window transparency" | KV pref holding 0 to 100, slider in Chat settings, only when `Capable()` | 50 | Live | Added 2026-11-14 after the plans; see [Material fills](#material-fills-c3) |
+| `app_icon`, "App icon" | KV pref holding the icon's family and colour, such as `spark_lime`; a grid of 20 icons in Chat settings, Windows only | Unset, which is Default (J4) | Live for the window and tray; Start menu, desktop and pinned taskbar shortcuts follow in the background and are rechecked on each start while an icon other than Default is chosen | Added 2026-11-29 after the plans; `Window::AppIcons()` lists the icons |
 
 The two old options stay registered but unlisted, so a value stored by an
-older build is read once into the new pref. These five prefs survive
+older build is read once into the new pref. These six prefs survive
 `Settings::resetOnLastLogout`, which clears every other pref when the last
 account logs out, and on every start of a profile with no account.
 

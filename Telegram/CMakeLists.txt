@@ -2685,6 +2685,8 @@ PRIVATE
     window/section_widget.h
     window/window_adaptive.cpp
     window/window_adaptive.h
+    window/window_app_icons.cpp
+    window/window_app_icons.h
     window/window_chat_preview.cpp
     window/window_chat_preview.h
     window/window_chat_switch_process.cpp

@@ -46,6 +46,9 @@ inline QString ApplicationIconName() {
 	return {};
 }
 
+inline void SetShortcutsIcon(int resource) {
+}
+
 inline QString ExecutablePathForShortcuts() {
 	return cExeDir() + cExeName();
 }

@@ -93,6 +93,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "wallet/wallet_panel.h"
 #include "webrtc/webrtc_environment.h"
 #include "webview/webview_interface.h"
+#include "window/window_app_icons.h"
 #include "window/window_columns.h"
 #include "window/window_saved_windows.h"
 #include "window/window_separate_id.h"
@@ -334,6 +335,9 @@ void Application::run() {
 	if (const auto old = Local::oldSettingsVersion(); old < AppVersion) {
 		autoRegisterUrlScheme();
 		Platform::NewVersionLaunched(old);
+	}
+	if (Window::CurrentAppIcon().resource) {
+		Window::UpdateAppIconShortcuts();
 	}
 
 	if (cAutoStart() && !Platform::AutostartSupported()) {

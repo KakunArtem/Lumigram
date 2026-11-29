@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/painter.h"
 #include "ui/ui_utility.h"
 #include "ui/widgets/popup_menu.h"
+#include "window/window_app_icons.h"
 #include "window/window_controller.h"
 #include "window/window_session_controller.h"
 #include "styles/style_window.h"
@@ -62,23 +63,28 @@ bool DarkTasbarValueValid/* = false*/;
 [[nodiscard]] QImage MonochromeIconFor(int size, bool darkMode) {
 	Expects(size > 0);
 
-	static const auto Content = [&] {
-		auto f = QFile(u":/gui/icons/tray/monochrome.svg"_q);
-		return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
-	}();
+	static auto Path = QString();
+	static auto Content = QByteArray();
 	static auto Mask = QImage();
 	static auto Size = 0;
+	static auto Colored = QImage();
+	static auto ColoredDark = QImage();
+	if (const auto &path = Window::CurrentAppIcon().tray; Path != path) {
+		Path = path;
+		auto f = QFile(path);
+		Content = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+		Mask = QImage();
+	}
 	if (Mask.isNull() || Size != size) {
 		Size = size;
 		Mask = QImage(size, size, QImage::Format_ARGB32_Premultiplied);
 		Mask.fill(Qt::transparent);
 		auto p = QPainter(&Mask);
 		QSvgRenderer(Content).render(&p, QRectF(0, 0, size, size));
+		Colored = ColoredDark = QImage();
 	}
-	static auto Colored = QImage();
-	static auto ColoredDark = QImage();
 	auto &use = darkMode ? ColoredDark : Colored;
-	if (use.size() != Mask.size()) {
+	if (use.isNull()) {
 		const auto color = darkMode ? 255 : 0;
 		const auto alpha = darkMode ? 255 : 228;
 		use = style::colorizeImage(Mask, { color, color, color, alpha });
@@ -97,13 +103,14 @@ bool DarkTasbarValueValid/* = false*/;
 	// The dot sits in the top right corner, which the L leaves empty. The
 	// clear ring around it keeps it from merging with the tile outline,
 	// like the gap in tray_monochrome_attention.svg.
+	const auto dot = Window::CurrentAppIcon().trayDot;
 	p.setPen(Qt::NoPen);
 	p.setBrush(Qt::black);
 	p.setCompositionMode(QPainter::CompositionMode_Clear);
-	p.drawEllipse(circle(12.1, 3.9, 3.125));
+	p.drawEllipse(circle(dot.x(), dot.y(), 3.125));
 	p.setCompositionMode(QPainter::CompositionMode_SourceOver);
 	p.setBrush(color);
-	p.drawEllipse(circle(12.1, 3.9, 2.2));
+	p.drawEllipse(circle(dot.x(), dot.y(), 2.2));
 	return image;
 }
 
@@ -116,6 +123,14 @@ bool DarkTasbarValueValid/* = false*/;
 	static auto ScaledLogoNoMargin = base::flat_map<int, QImage>();
 	static auto ScaledLogoDark = base::flat_map<int, QImage>();
 	static auto ScaledLogoLight = base::flat_map<int, QImage>();
+	static auto ScaledIcon = QString();
+	if (const auto &id = Window::CurrentAppIcon().id; ScaledIcon != id) {
+		ScaledIcon = id;
+		ScaledLogo.clear();
+		ScaledLogoNoMargin.clear();
+		ScaledLogoDark.clear();
+		ScaledLogoLight.clear();
+	}
 
 	const auto darkMode = IsDarkTaskbar();
 	auto &scaled = (monochrome && darkMode)

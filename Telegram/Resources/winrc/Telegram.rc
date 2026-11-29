@@ -37,6 +37,25 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDI_ICON1               ICON                    "..\\art\\icon256.ico"
+201                     ICON                    "..\\art\\app_icons\\paper_white.ico"
+202                     ICON                    "..\\art\\app_icons\\paper_black.ico"
+203                     ICON                    "..\\art\\app_icons\\script_black.ico"
+204                     ICON                    "..\\art\\app_icons\\script_white.ico"
+205                     ICON                    "..\\art\\app_icons\\script_ember.ico"
+206                     ICON                    "..\\art\\app_icons\\flat_ember.ico"
+207                     ICON                    "..\\art\\app_icons\\flat_violet.ico"
+208                     ICON                    "..\\art\\app_icons\\flat_coral.ico"
+209                     ICON                    "..\\art\\app_icons\\flat_lime.ico"
+210                     ICON                    "..\\art\\app_icons\\spark_ember.ico"
+211                     ICON                    "..\\art\\app_icons\\spark_lime.ico"
+212                     ICON                    "..\\art\\app_icons\\spark_coral.ico"
+213                     ICON                    "..\\art\\app_icons\\spark_violet.ico"
+214                     ICON                    "..\\art\\app_icons\\bloom_violet.ico"
+215                     ICON                    "..\\art\\app_icons\\bloom_ember.ico"
+216                     ICON                    "..\\art\\app_icons\\bloom_lime.ico"
+217                     ICON                    "..\\art\\app_icons\\glass_violet.ico"
+218                     ICON                    "..\\art\\app_icons\\glass_ember.ico"
+219                     ICON                    "..\\art\\app_icons\\glass_graphite.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //

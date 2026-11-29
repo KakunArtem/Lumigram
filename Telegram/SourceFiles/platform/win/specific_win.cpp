@@ -707,6 +707,10 @@ QImage DefaultApplicationIcon() {
 	return Window::Logo();
 }
 
+void SetShortcutsIcon(int resource) {
+	AppUserModelId::SetShortcutsIcon(resource);
+}
+
 QString LocalizedCurrencyName(
 		const QString &currency,
 		const QString &languageId) {

@@ -29,6 +29,9 @@ inline int64 ClipboardChangeCount() {
 inline void WriteCrashDumpDetails() {
 }
 
+inline void SetShortcutsIcon(int resource) {
+}
+
 inline void AutostartRequestStateFromSystem(Fn<void(bool)> callback) {
 }
 

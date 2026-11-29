@@ -14,6 +14,7 @@ namespace AppUserModelId {
 
 void CleanupShortcut();
 void CheckPinned();
+void SetShortcutsIcon(int resource);
 
 [[nodiscard]] const std::wstring &Id();
 bool ValidateShortcut();

@@ -302,6 +302,15 @@ settingsThemeRadioBottom: 12px;
 settingsThemeOutlineWidth: 2px;
 settingsThemeMinSkip: 4px;
 
+settingsAppIcon: Checkbox(settingsTheme) {
+	width: 64px;
+	textPosition: point(0px, 70px);
+}
+settingsAppIconSize: 64px;
+settingsAppIconInset: 5px;
+settingsAppIconRadius: 18px;
+settingsAppIconRowSkip: 12px;
+
 settingsThemeNotSupportedBg: windowBgOver;
 settingsThemeNotSupportedIcon: icon {{ "theme_preview", menuIconFg }};
 

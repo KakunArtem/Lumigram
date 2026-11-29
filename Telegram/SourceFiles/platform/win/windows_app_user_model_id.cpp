@@ -13,6 +13,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/launcher.h"
 #include "core/version.h"
 
+#include <QtCore/QStandardPaths>
+
 #include <propvarutil.h>
 #include <propkey.h>
 
@@ -40,6 +42,20 @@ const WCHAR AppUserModelIdBase[] = L"Lumigram.Lumigram";
 			+ u"/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/"_q;
 	}
 	return QString();
+}
+
+[[nodiscard]] bool ShowsIcon(
+		IShellLink *shellLink,
+		int resource,
+		UniqueFileId myid) {
+	WCHAR path[kMaxFileLen] = { 0 };
+	auto index = 0;
+	if (!SUCCEEDED(shellLink->GetIconLocation(path, kMaxFileLen, &index))) {
+		return false;
+	}
+	return !path[0]
+		? (resource == 0)
+		: (index == -resource && GetUniqueFileId(path) == myid);
 }
 
 } // namespace
@@ -240,6 +256,91 @@ void CleanupShortcut() {
 
 	if (GetUniqueFileId(szGotPath) == myid) {
 		QFile().remove(path);
+	}
+}
+
+void SetShortcutsIcon(int resource) {
+	// A worker thread can already be in the multithreaded apartment.
+	const auto initialized = CoInitialize(nullptr);
+	if (!SUCCEEDED(initialized) && initialized != RPC_E_CHANGED_MODE) {
+		LOG(("App Error: Could not init COM for shortcut icons: %1"
+			).arg(initialized));
+		return;
+	}
+	const auto coGuard = gsl::finally([=] {
+		if (SUCCEEDED(initialized)) {
+			CoUninitialize();
+		}
+	});
+
+	const auto myid = MyExecutablePathId();
+	if (!myid) {
+		return;
+	}
+	const auto programs = systemShortcutPath();
+	const auto folders = {
+		PinnedIconsPath(),
+		programs,
+		programs + AppName.utf16() + '/',
+		QStandardPaths::writableLocation(QStandardPaths::DesktopLocation) + '/',
+	};
+	auto changed = false;
+	for (const auto &folder : folders) {
+		const auto names = QDir(folder).entryList({ u"*.lnk"_q }, QDir::Files);
+		for (const auto &name : names) {
+			const auto path = QDir::toNativeSeparators(
+				folder + name).toStdWString();
+			auto shellLink = base::WinRT::TryCreateInstance<IShellLink>(
+				CLSID_ShellLink);
+			if (!shellLink) {
+				LOG(("App Error: Could not create a shell link for icons."));
+				return;
+			}
+			auto persistFile = shellLink.try_as<IPersistFile>();
+			if (!persistFile
+				|| !SUCCEEDED(persistFile->Load(path.c_str(), STGM_READWRITE))) {
+				continue;
+			}
+			WCHAR target[kMaxFileLen] = { 0 };
+			if (!SUCCEEDED(shellLink->GetPath(target, kMaxFileLen, nullptr, 0))
+				|| GetUniqueFileId(target) != myid) {
+				continue;
+			}
+			if (ShowsIcon(shellLink.get(), resource, myid)) {
+				continue;
+			}
+			const auto icon = shellLink->SetIconLocation(
+				MyExecutablePath().c_str(),
+				-resource);
+			const auto saved = SUCCEEDED(icon)
+				? persistFile->Save(path.c_str(), TRUE)
+				: icon;
+			if (!SUCCEEDED(saved)) {
+				LOG(("App Error: Could not set shortcut icon %1 at \"%2\": %3"
+					).arg(resource
+					).arg(QString::fromStdWString(path)
+					).arg(saved));
+				continue;
+			}
+			changed = true;
+			LOG(("App Info: Shortcut icon %1 set at \"%2\""
+				).arg(resource
+				).arg(QString::fromStdWString(path)));
+			if (Dlls::SHChangeNotify) {
+				Dlls::SHChangeNotify(
+					SHCNE_UPDATEITEM,
+					SHCNF_PATHW,
+					path.c_str(),
+					nullptr);
+			}
+		}
+	}
+	if (changed && Dlls::SHChangeNotify) {
+		Dlls::SHChangeNotify(
+			SHCNE_ASSOCCHANGED,
+			SHCNF_IDLIST,
+			nullptr,
+			nullptr);
 	}
 }
 

@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "ui/unread_counter_format.h"
+#include "window/window_app_icons.h"
 #include "window/window_controller.h"
 #include "window/window_lock_widgets.h"
 #include "window/window_material.h"
@@ -153,12 +154,22 @@ const char kOptionNewWindowsSizeAsFirst[] = "new-windows-size-as-first";
 const char kOptionDisableTouchbar[] = "touchbar-disabled";
 
 const QImage &Logo() {
-	static const auto result = QImage(u":/gui/art/logo_256.png"_q);
+	static auto path = QString();
+	static auto result = QImage();
+	if (const auto &now = CurrentAppIcon().logo; path != now) {
+		path = now;
+		result = QImage(path);
+	}
 	return result;
 }
 
 const QImage &LogoNoMargin() {
-	static const auto result = QImage(u":/gui/art/logo_256_no_margin.png"_q);
+	static auto path = QString();
+	static auto result = QImage();
+	if (const auto &now = CurrentAppIcon().logoNoMargin; path != now) {
+		path = now;
+		result = QImage(path);
+	}
 	return result;
 }
 

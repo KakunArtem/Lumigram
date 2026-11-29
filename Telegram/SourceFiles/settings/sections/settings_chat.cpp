@@ -72,6 +72,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/themes/window_themes_cloud_list.h"
 #include "window/themes/window_themes_embedded.h"
 #include "window/window_adaptive.h"
+#include "window/window_app_icons.h"
 #include "window/window_controller.h"
 #include "window/window_material.h"
 #include "window/window_session_controller.h"
@@ -720,6 +721,170 @@ void ChooseFromFile(
 		crl::guard(parent, callback));
 }
 
+class AppIconCheck final : public Ui::AbstractCheckView {
+public:
+	AppIconCheck(const QString &path, bool checked);
+
+	QSize getSize() const override;
+	void paint(QPainter &p, int left, int top, int outerWidth) override;
+	QImage prepareRippleMask() const override;
+	bool checkRippleStartPosition(QPoint position) const override;
+
+private:
+	QImage _image;
+
+};
+
+AppIconCheck::AppIconCheck(const QString &path, bool checked)
+: AbstractCheckView(st::defaultRadio.duration, checked, nullptr) {
+	const auto side = st::settingsAppIconSize - 2 * st::settingsAppIconInset;
+	const auto ratio = style::DevicePixelRatio();
+	_image = QImage(path).scaled(
+		QSize(side, side) * ratio,
+		Qt::IgnoreAspectRatio,
+		Qt::SmoothTransformation);
+	_image.setDevicePixelRatio(ratio);
+}
+
+QSize AppIconCheck::getSize() const {
+	return { st::settingsAppIconSize, st::settingsAppIconSize };
+}
+
+void AppIconCheck::paint(QPainter &p, int left, int top, int outerWidth) {
+	const auto size = st::settingsAppIconSize;
+	const auto inset = st::settingsAppIconInset;
+	p.drawImage(
+		QRect(left, top, size, size).marginsRemoved(
+			{ inset, inset, inset, inset }),
+		_image);
+	const auto toggled = currentAnimationValue();
+	if (toggled <= 0.) {
+		return;
+	}
+	auto hq = PainterHighQualityEnabler(p);
+	const auto width = float64(st::settingsThemeOutlineWidth);
+	const auto half = width / 2.;
+	const auto radius = st::settingsAppIconRadius - half;
+	auto pen = st::windowActiveTextFg->p;
+	pen.setWidthF(width);
+	p.setPen(pen);
+	p.setBrush(Qt::NoBrush);
+	p.setOpacity(toggled);
+	p.drawRoundedRect(
+		QRectF(left, top, size, size).adjusted(half, half, -half, -half),
+		radius,
+		radius);
+	p.setOpacity(1.);
+}
+
+QImage AppIconCheck::prepareRippleMask() const {
+	return QImage();
+}
+
+bool AppIconCheck::checkRippleStartPosition(QPoint position) const {
+	return false;
+}
+
+void LayoutAppIcons(
+		const std::vector<not_null<Ui::Radiobutton*>> &buttons,
+		not_null<Ui::RpWidget*> block,
+		int width) {
+	const auto padding = st::settingsButtonNoIcon.padding;
+	const auto available = width - padding.left() - padding.right();
+	const auto single = st::settingsAppIcon.width;
+	const auto skip = st::settingsThemeMinSkip;
+	const auto count = int(buttons.size());
+	const auto fits = std::max((available + skip) / (single + skip), 1);
+	const auto rows = (count + fits - 1) / fits;
+	const auto columns = (count + rows - 1) / rows;
+	const auto step = (columns > 1)
+		? ((available - single) / float64(columns - 1))
+		: 0.;
+	auto height = 0;
+	for (const auto button : buttons) {
+		height = std::max(height, button->height());
+	}
+	const auto rowSkip = st::settingsAppIconRowSkip;
+	for (auto i = 0; i != count; ++i) {
+		buttons[i]->moveToLeft(
+			padding.left() + int(base::SafeRound((i % columns) * step)),
+			(i / columns) * (height + rowSkip));
+	}
+	block->resize(block->width(), rows * height + (rows - 1) * rowSkip);
+}
+
+void SetupAppIcon(
+		not_null<Ui::VerticalLayout*> container,
+		HighlightRegistry *highlights) {
+	Ui::AddDivider(container);
+	Ui::AddSkip(container, st::settingsPrivacySkip);
+
+	const auto title = Ui::AddSubsectionTitle(
+		container,
+		tr::lng_settings_app_icon());
+	if (highlights) {
+		highlights->push_back({ u"chat/app-icon"_q, {
+			title.get(),
+			SubsectionTitleHighlight(),
+		} });
+	}
+	Ui::AddSkip(container, st::settingsThemesTopSkip);
+
+	const auto &icons = Window::AppIcons();
+	const auto chosen = int(ranges::find(
+		icons,
+		Window::CurrentAppIcon().id,
+		&Window::AppIcon::id) - begin(icons));
+	const auto group = std::make_shared<Ui::RadiobuttonGroup>(chosen);
+	group->setChangedCallback([](int index) {
+		Window::SetAppIcon(Window::AppIcons()[index].id);
+	});
+
+	const auto block = container->add(object_ptr<Ui::FixedHeightWidget>(
+		container));
+	auto buttons = std::vector<not_null<Ui::Radiobutton*>>();
+	for (auto i = 0; i != int(icons.size()); ++i) {
+		const auto &icon = icons[i];
+		auto label = icon.name(tr::now);
+		if (icon.colour) {
+			label += '\n' + (*icon.colour)(tr::now);
+		}
+		const auto button = Ui::CreateChild<Ui::Radiobutton>(
+			block,
+			group,
+			i,
+			label,
+			st::settingsAppIcon,
+			std::make_unique<AppIconCheck>(icon.logoNoMargin, i == chosen));
+		button->setCheckAlignment(style::al_top);
+		button->setAllowTextLines(2);
+		button->resizeToWidth(st::settingsAppIcon.width);
+		buttons.push_back(button);
+	}
+	block->widthValue(
+	) | rpl::on_next([=](int width) {
+		LayoutAppIcons(buttons, block, width);
+	}, block->lifetime());
+
+	Ui::AddSkip(container);
+}
+
+void BuildAppIconSection(SectionBuilder &builder) {
+	if (!Platform::IsWindows()) {
+		return;
+	}
+	builder.add([](const WidgetContext &ctx) {
+		SetupAppIcon(ctx.container.get(), ctx.highlights);
+		return SectionBuilder::WidgetToAdd{};
+	}, [] {
+		return SearchEntry{
+			.id = u"chat/app-icon"_q,
+			.title = tr::lng_settings_app_icon(tr::now),
+			.keywords = { u"icon"_q, u"logo"_q, u"taskbar"_q, u"tray"_q },
+		};
+	});
+}
+
 void BuildThemeOptionsSection(SectionBuilder &builder) {
 	const auto controller = builder.controller();
 	const auto highlights = builder.highlights();
@@ -1240,6 +1405,7 @@ void BuildSupportSection(SectionBuilder &builder) {
 
 void BuildChatSectionContent(SectionBuilder &builder) {
 	BuildThemeOptionsSection(builder);
+	BuildAppIconSection(builder);
 	BuildThemeSettingsSection(builder);
 	BuildCloudThemesSection(builder);
 	BuildChatBackgroundSection(builder);
