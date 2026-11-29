@@ -104,6 +104,12 @@ shows you a preview.
 Scroll bars stay thin and out of the way, then grow when you point at them so
 they're easy to grab.
 
+### Your own app icon
+
+Pick from 20 app icons, from plain paper to frosted glass. The
+taskbar, the Start menu, the desktop shortcut and the icon next to
+the clock all switch together (see [App icon](#app-icon)).
+
 ### Always current
 
 Lumigram follows every Telegram Desktop release. New Telegram features
@@ -146,6 +152,32 @@ Open **Settings → Advanced** and look for these switches:
 Want new message pop-ups to look like Windows' own? Turn on **Use Windows
 notifications** in **Settings → Notifications**.
 
+### App icon
+
+Open **Settings → Chat Settings** and find **App icon**, just below the
+theme tiles. You can also type "icon" in the settings search. Click an
+icon to use it:
+
+- Lumigram's window and the icon next to the clock change right away.
+- Lumigram's shortcuts in the Start menu, on the desktop and pinned to
+  the taskbar follow a moment later. Lumigram checks them again each
+  time it starts, so they keep your icon after an update.
+- Script and Spark come with their own matching icon next to the clock.
+  The other styles use the standard one.
+
+To go back to the original icon, pick **Default**. Your choice stays
+when you sign out.
+
+| Style | What it looks like | Colors | |
+| --- | --- | --- | --- |
+| Default | A frosted glass L on a dark tile, lit in cyan and violet | | <img src="Telegram/Resources/art/icon256.png" width="48" alt="Default"> |
+| Paper | A plain L, black on white or white on black | White, Black | <img src="Telegram/Resources/art/app_icons/paper_white_256.png" width="48" alt="Paper, White"> <img src="Telegram/Resources/art/app_icons/paper_black_256.png" width="48" alt="Paper, Black"> |
+| Script | A handwritten ℓ drawn in one stroke | Black, White, Ember | <img src="Telegram/Resources/art/app_icons/script_black_256.png" width="48" alt="Script, Black"> <img src="Telegram/Resources/art/app_icons/script_white_256.png" width="48" alt="Script, White"> <img src="Telegram/Resources/art/app_icons/script_ember_256.png" width="48" alt="Script, Ember"> |
+| Flat | A bold L on a solid color tile | Ember, Violet, Coral, Lime | <img src="Telegram/Resources/art/app_icons/flat_ember_256.png" width="48" alt="Flat, Ember"> <img src="Telegram/Resources/art/app_icons/flat_violet_256.png" width="48" alt="Flat, Violet"> <img src="Telegram/Resources/art/app_icons/flat_coral_256.png" width="48" alt="Flat, Coral"> <img src="Telegram/Resources/art/app_icons/flat_lime_256.png" width="48" alt="Flat, Lime"> |
+| Spark | A white L on a dark tile, with one colored dot | Ember, Lime, Coral, Violet | <img src="Telegram/Resources/art/app_icons/spark_ember_256.png" width="48" alt="Spark, Ember"> <img src="Telegram/Resources/art/app_icons/spark_lime_256.png" width="48" alt="Spark, Lime"> <img src="Telegram/Resources/art/app_icons/spark_coral_256.png" width="48" alt="Spark, Coral"> <img src="Telegram/Resources/art/app_icons/spark_violet_256.png" width="48" alt="Spark, Violet"> |
+| Bloom | A white L over a soft glow of color | Violet, Ember, Lime | <img src="Telegram/Resources/art/app_icons/bloom_violet_256.png" width="48" alt="Bloom, Violet"> <img src="Telegram/Resources/art/app_icons/bloom_ember_256.png" width="48" alt="Bloom, Ember"> <img src="Telegram/Resources/art/app_icons/bloom_lime_256.png" width="48" alt="Bloom, Lime"> |
+| Glass | A glass L on a color tile | Violet, Ember, Graphite | <img src="Telegram/Resources/art/app_icons/glass_violet_256.png" width="48" alt="Glass, Violet"> <img src="Telegram/Resources/art/app_icons/glass_ember_256.png" width="48" alt="Glass, Ember"> <img src="Telegram/Resources/art/app_icons/glass_graphite_256.png" width="48" alt="Glass, Graphite"> |
+
 ## Update or remove it
 
 - **Updating:** Lumigram doesn't update itself yet. When a new version appears
@@ -186,6 +218,34 @@ is included as the `Telegram/lib_ui` submodule.
   [docs/ui-modernization](docs/ui-modernization/architecture.md).
 - **Staying current:** new Telegram Desktop releases are merged into `dev`
   through `sync/<version>` pull requests.
+
+### Editing the icons
+
+Every app icon is drawn as an SVG, plus a simpler `_small.svg` used at
+32 px and below. The default icon is `Telegram/Resources/art/icon.svg`,
+and the icons in the picker are `<style>_<color>.svg` in
+`Telegram/Resources/art/app_icons`. After changing an SVG, render its PNG
+and ICO files again (this needs Microsoft Edge):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Telegram\build\app_icons.ps1
+```
+
+Add `-ChoicesOnly` to render only the picker's icons and skip the default
+icon and the Microsoft Store tiles.
+
+The tray icons are in `Telegram/Resources/icons`.
+`Telegram\build\tray_icons.ps1` writes the default `tray_monochrome*.svg`;
+`tray_script.svg` and `tray_spark.svg` are edited by hand.
+
+To add an icon to the picker, after rendering it:
+
+1. List its `.ico` in `Telegram/Resources/winrc/Telegram.rc`. The
+   numbers start at 201 and follow the picker's order.
+2. List its `_256.png` and `_256_no_margin.png` in
+   `Telegram/Resources/qrc/telegram/telegram.qrc`.
+3. Add its style or color to `Telegram/SourceFiles/window/window_app_icons.cpp`,
+   and any new name to `Telegram/Resources/langs/lang.strings`.
 
 ## Code signing policy
 
