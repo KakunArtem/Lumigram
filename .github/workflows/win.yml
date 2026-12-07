@@ -217,6 +217,11 @@ jobs:
 
       - name: Telegram Desktop build.
         if: env.ONLY_CACHE == 'false'
+        env:
+          # cmake/options_win.cmake passes a bare /MP, so cl.exe compiles on
+          # every core. On the fork's standard windows-latest runner that runs
+          # out of memory (C1060), so cap it; cl.exe appends _CL_ last.
+          _CL_: ${{ github.repository != 'telegramdesktop/tdesktop' && '/MP2' || '' }}
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
 
