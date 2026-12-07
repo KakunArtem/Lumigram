@@ -108,6 +108,9 @@ public:
 	[[nodiscard]] not_null<Controller*> controller() {
 		return _controller.get();
 	}
+	[[nodiscard]] const object_ptr<ContentWidget> &content() const {
+		return _content;
+	}
 
 	bool hasTopBarShadow() const override;
 	QPixmap grabForShowAnimation(
@@ -115,6 +118,7 @@ public:
 	void paintAnimationBackground(QPainter &p) override;
 
 	void forceContentRepaint();
+	void refreshContent(not_null<ContentWidget*> expected);
 
 	bool showInternal(
 		not_null<Window::SectionMemento*> memento,
