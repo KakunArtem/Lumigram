@@ -353,7 +353,7 @@ void ContentWidget::setupFlexibleRegularScroll(
 }
 
 void ContentWidget::applyMaxVisibleHeight(int maxVisibleHeight) {
-	if (_maxVisibleHeight != maxVisibleHeight) {
+	if (_maxVisibleHeight.current() != maxVisibleHeight) {
 		_maxVisibleHeight = maxVisibleHeight;
 		update();
 	}
@@ -434,6 +434,12 @@ QRect ContentWidget::floatPlayerAvailableRect() const {
 }
 
 void ContentWidget::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
+	fillPeerTopBarMenu(addAction, nullptr);
+}
+
+void ContentWidget::fillPeerTopBarMenu(
+		const Ui::Menu::MenuCallback &addAction,
+		Fn<void()> restartBot) {
 	const auto peer = _controller->key().peer();
 	const auto topic = _controller->key().topic();
 	const auto sublist = _controller->key().sublist();
@@ -451,7 +457,8 @@ void ContentWidget::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
 				: Dialogs::Key{ peer->owner().history(peer) }),
 			.section = Dialogs::EntryState::Section::Profile,
 		},
-		addAction);
+		addAction,
+		std::move(restartBot));
 }
 
 void ContentWidget::checkBeforeCloseByEscape(Fn<void()> close) {
