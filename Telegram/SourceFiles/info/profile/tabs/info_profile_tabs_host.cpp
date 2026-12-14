@@ -20,7 +20,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "info/profile/tabs/adapters/info_profile_tab_media.h"
 #include "info/profile/tabs/info_profile_tabs_strip.h"
 #include "info/info_controller.h"
-#include "lang/lang_keys.h"
 #include "main/main_session.h"
 #include "ui/effects/slide_animation.h"
 #include "ui/widgets/menu/menu_add_action_callback.h"

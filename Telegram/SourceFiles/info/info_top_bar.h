@@ -133,6 +133,7 @@ private:
 	[[nodiscard]] bool computeCanToggleStoryPin() const;
 	[[nodiscard]] bool computeAllStoriesInProfile() const;
 	void updateSelectionState();
+	void updatePackSelectionControls();
 	void createSelectionControls();
 
 	void setSearchField(
@@ -179,6 +180,7 @@ private:
 	QPointer<Ui::FadeWrap<Ui::LabelWithNumbers>> _selectionText;
 	QPointer<Ui::FadeWrap<Ui::IconButton>> _forward;
 	QPointer<Ui::FadeWrap<Ui::IconButton>> _delete;
+	QPointer<Ui::FadeWrap<Ui::IconButton>> _archive;
 	QPointer<Ui::FadeWrap<Ui::IconButton>> _toggleStoryInProfile;
 	QPointer<Ui::FadeWrap<Ui::IconButton>> _toggleStoryPin;
 	rpl::event_stream<SelectionAction> _selectionActionRequests;

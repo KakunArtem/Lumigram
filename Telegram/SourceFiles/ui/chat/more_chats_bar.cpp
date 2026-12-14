@@ -17,6 +17,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_chat_helpers.h"
 #include "styles/style_window.h" // st::columnMinimalWidthLeft
 
+#include <QtGui/QPainter>
+
 namespace Ui {
 
 MoreChatsBar::MoreChatsBar(
@@ -91,7 +93,7 @@ void MoreChatsBar::setupInner() {
 	_wrap.entity()->resize(0, Material::BarRowHeight(st::moreChatsBarHeight));
 	_inner->paintRequest(
 	) | rpl::on_next([=](QRect rect) {
-		auto p = Painter(_inner);
+		auto p = QPainter(_inner);
 		paint(p);
 	}, _inner->lifetime());
 
@@ -118,7 +120,7 @@ void MoreChatsBar::setupInner() {
 	}, _inner->lifetime());
 }
 
-void MoreChatsBar::paint(Painter &p) {
+void MoreChatsBar::paint(QPainter &p) {
 	Material::PaintBarContent(p, _inner->rect(), st::historyComposeAreaBg);
 
 	const auto width = std::max(

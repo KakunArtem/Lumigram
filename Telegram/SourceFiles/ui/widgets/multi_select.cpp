@@ -56,7 +56,7 @@ public:
 		_updateCallback = updateCallback;
 	}
 	void setText(const QString &text);
-	void paint(Painter &p, int outerWidth);
+	void paint(QPainter &p, int outerWidth);
 
 	void mouseMoveEvent(QPoint point);
 	void leaveEvent();
@@ -74,14 +74,14 @@ public:
 
 private:
 	void setOver(bool over);
-	void paintOnce(Painter &p, int x, int y, int outerWidth);
+	void paintOnce(QPainter &p, int x, int y, int outerWidth);
 	void paintDeleteButton(
-		Painter &p,
+		QPainter &p,
 		int x,
 		int y,
 		int outerWidth,
 		float64 overOpacity);
-	bool paintCached(Painter &p, int x, int y, int outerWidth);
+	bool paintCached(QPainter &p, int x, int y, int outerWidth);
 	void prepareCache();
 	void setVisibleAnimated(bool visible);
 
@@ -144,7 +144,7 @@ void Item::setText(const QString &text) {
 	accumulate_min(_width, _st.maxWidth);
 }
 
-void Item::paint(Painter &p, int outerWidth) {
+void Item::paint(QPainter &p, int outerWidth) {
 	if (!_cache.isNull() && !_visibility.animating()) {
 		if (_hiding) {
 			return;
@@ -172,7 +172,7 @@ void Item::paint(Painter &p, int outerWidth) {
 	}
 }
 
-void Item::paintOnce(Painter &p, int x, int y, int outerWidth) {
+void Item::paintOnce(QPainter &p, int x, int y, int outerWidth) {
 	if (!_cache.isNull()) {
 		paintCached(p, x, y, outerWidth);
 		return;
@@ -226,7 +226,7 @@ void Item::paintOnce(Painter &p, int x, int y, int outerWidth) {
 }
 
 void Item::paintDeleteButton(
-		Painter &p,
+		QPainter &p,
 		int x,
 		int y,
 		int outerWidth,
@@ -253,7 +253,7 @@ void Item::paintDeleteButton(
 	p.setOpacity(1.);
 }
 
-bool Item::paintCached(Painter &p, int x, int y, int outerWidth) {
+bool Item::paintCached(QPainter &p, int x, int y, int outerWidth) {
 	auto hq = PainterHighQualityEnabler(p);
 
 	auto opacity = _visibility.value(_hiding ? 0. : 1.);
@@ -378,7 +378,7 @@ void Item::prepareCache() {
 	data.fill(Qt::transparent);
 	data.setDevicePixelRatio(style::DevicePixelRatio());
 	{
-		Painter p(&data);
+		auto p = QPainter(&data);
 		paintOnce(
 			p,
 			_width * (kWideScale - 1) / 2,
@@ -842,7 +842,7 @@ int MultiSelect::Inner::resizeGetHeight(int newWidth) {
 }
 
 void MultiSelect::Inner::paintEvent(QPaintEvent *e) {
-	Painter p(this);
+	auto p = QPainter(this);
 
 	auto paintRect = e->rect();
 	const auto fill = ControlFill(_st.bg);

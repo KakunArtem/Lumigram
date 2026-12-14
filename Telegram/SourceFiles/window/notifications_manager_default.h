@@ -272,8 +272,8 @@ private:
 	void updateGeometry(int x, int y, int width, int height) override;
 	void actionsOpacityCallback();
 	void repaintText();
-	void paintTitle(Painter &p);
-	void paintText(Painter &p);
+	void paintTitle(QPainter &p);
+	void paintText(QPainter &p);
 	void customEmojiCallback();
 
 	[[nodiscard]] Notifications::Manager::NotificationId myId() const;
