@@ -41,7 +41,7 @@ private:
 
 	void prepare();
 	void refreshAutoDeleteText();
-	void paint(Painter &p);
+	void paint(QPainter &p);
 
 	const style::Menu &_st;
 	const TimeId _destroyAt = 0;
@@ -85,7 +85,7 @@ ActionWithTimer::ActionWithTimer(
 
 	paintRequest(
 	) | rpl::on_next([=] {
-		Painter p(this);
+		auto p = QPainter(this);
 		paint(p);
 	}, lifetime());
 
@@ -93,7 +93,7 @@ ActionWithTimer::ActionWithTimer(
 	prepare();
 }
 
-void ActionWithTimer::paint(Painter &p) {
+void ActionWithTimer::paint(QPainter &p) {
 	const auto selected = isSelected();
 	Ui::Menu::PaintItemBackground(
 		p,
@@ -123,7 +123,8 @@ void ActionWithTimer::paint(Painter &p) {
 
 	p.setFont(st::ttlItemTimerFont);
 	p.setPen(selected ? _st.itemFgShortcutOver : _st.itemFgShortcut);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		_st.itemPadding.left(),
 		st::ttlItemPadding.top() + _st.itemStyle.font->height,
 		width(),

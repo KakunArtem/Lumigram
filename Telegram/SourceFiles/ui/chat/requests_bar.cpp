@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_info.h" // st::topBarArrowPadding, like TopBarWidget.
 #include "styles/style_window.h" // st::columnMinimalWidthLeft
 
+#include <QtGui/QPainter>
 #include <QtGui/QtEvents>
 
 namespace Ui {
@@ -117,7 +118,7 @@ void RequestsBar::setupInner() {
 		Material::BarRowHeight(st::historyRequestsHeight));
 	_inner->paintRequest(
 	) | rpl::on_next([=](QRect rect) {
-		auto p = Painter(_inner);
+		auto p = QPainter(_inner);
 		paint(p);
 	}, _inner->lifetime());
 
@@ -144,7 +145,7 @@ void RequestsBar::setupInner() {
 	}, _inner->lifetime());
 }
 
-void RequestsBar::paint(Painter &p) {
+void RequestsBar::paint(QPainter &p) {
 	Material::PaintBarContent(p, _inner->rect(), st::historyComposeAreaBg);
 
 	const auto userpicsSize = st::historyRequestsUserpics.size;
