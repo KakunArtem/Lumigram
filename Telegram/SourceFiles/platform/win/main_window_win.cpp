@@ -8,7 +8,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "platform/win/main_window_win.h"
 
 #include "platform/platform_specific.h"
-#include "platform/platform_notifications_manager.h"
 #include "platform/win/tray_win.h"
 #include "platform/win/windows_dlls.h"
 #include "platform/win/integration_win.h"
@@ -16,7 +15,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/notifications_manager.h"
 #include "window/window_material.h"
 #include "window/window_session_controller.h"
-#include "mainwindow.h"
 #include "main/main_session.h"
 #include "base/crc32hash.h"
 #include "base/platform/win/base_windows_wrl.h"
@@ -42,7 +40,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QScreen>
 #include <QtCore/QOperatingSystemVersion>
 
-#include <Shobjidl.h>
 #include <shellapi.h>
 #include <WtsApi32.h>
 #include <dwmapi.h>
@@ -50,8 +47,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <windows.ui.viewmanagement.h>
 #include <UIViewSettingsInterop.h>
 
-#include <Windowsx.h>
-#include <VersionHelpers.h>
 
 // Taken from qtbase/src/gui/image/qpixmap_win.cpp
 HICON qt_pixmapToWinHICON(const QPixmap &);

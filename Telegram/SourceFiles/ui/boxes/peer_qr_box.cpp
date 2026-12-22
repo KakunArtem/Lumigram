@@ -188,9 +188,6 @@ public:
 	QAccessible::Role accessibilityRole() override;
 	QString accessibilityName() override;
 
-	bool isEnabled() const override;
-	not_null<QAction*> action() const override;
-
 	void handleKeyPress(not_null<QKeyEvent*> e) override;
 
 protected:
@@ -200,7 +197,6 @@ private:
 	QImage prepareRippleMask() const override;
 	int contentHeight() const override;
 
-	const not_null<QAction*> _dummyAction;
 	const style::Menu &_st;
 	const style::icon *_icon = nullptr;
 	const QString _text;
@@ -283,7 +279,6 @@ AboutAction::AboutAction(
 	const style::icon *icon,
 	Fn<void()> callback)
 : ItemBase(parent, st)
-, _dummyAction(CreateChild<QAction>(parent))
 , _st(st)
 , _icon(icon)
 , _text(text)
@@ -314,14 +309,6 @@ QString AboutAction::accessibilityName() {
 	return _text + u", "_q + _about;
 }
 
-bool AboutAction::isEnabled() const {
-	return true;
-}
-
-not_null<QAction*> AboutAction::action() const {
-	return _dummyAction;
-}
-
 void AboutAction::handleKeyPress(not_null<QKeyEvent*> e) {
 	if (!isSelected()) {
 		return;
@@ -333,7 +320,7 @@ void AboutAction::handleKeyPress(not_null<QKeyEvent*> e) {
 }
 
 void AboutAction::paintEvent(QPaintEvent *e) {
-	auto p = Painter(this);
+	auto p = QPainter(this);
 	const auto selected = isSelected();
 	Ui::Menu::PaintItemBackground(
 		p,
@@ -353,7 +340,8 @@ void AboutAction::paintEvent(QPaintEvent *e) {
 	const auto &font = _st.itemStyle.font;
 	p.setFont(font);
 	p.setPen(selected ? _st.itemFgOver : _st.itemFg);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		padding.left(),
 		padding.top(),
 		width(),
@@ -361,7 +349,8 @@ void AboutAction::paintEvent(QPaintEvent *e) {
 	const auto &aboutFont = st::peerQrMenuAboutFont;
 	p.setFont(aboutFont);
 	p.setPen(selected ? _st.itemFgShortcutOver : _st.itemFgShortcut);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		padding.left(),
 		padding.top() + font->height,
 		width(),

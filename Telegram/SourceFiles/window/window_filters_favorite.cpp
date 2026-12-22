@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_menu_icons.h"
 #include "styles/style_widgets.h"
 
+#include <QtGui/QPainter>
 #include <QtGui/QtEvents>
 
 namespace Window {
@@ -278,7 +279,7 @@ int FolderFavoriteButton::resizeGetHeight(int newWidth) {
 }
 
 void FolderFavoriteButton::paintEvent(QPaintEvent *e) {
-	auto p = Painter(this);
+	auto p = QPainter(this);
 	p.fillRect(e->rect(), _st.textBg);
 
 	RippleButton::paintRipple(p, 0, 0);

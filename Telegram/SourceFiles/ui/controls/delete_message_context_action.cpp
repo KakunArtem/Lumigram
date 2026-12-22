@@ -31,9 +31,6 @@ public:
 		Fn<void()> callback,
 		Fn<void()> destroyByTimerCallback);
 
-	bool isEnabled() const override;
-	not_null<QAction*> action() const override;
-
 	void handleKeyPress(not_null<QKeyEvent*> e) override;
 
 private:
@@ -44,9 +41,8 @@ private:
 
 	void prepare();
 	void refreshAutoDeleteText();
-	void paint(Painter &p);
+	void paint(QPainter &p);
 
-	const not_null<QAction*> _dummyAction;
 	const style::Menu &_st;
 	const TimeId _destroyAt = 0;
 	const Fn<void()> _destroyByTimerCallback;
@@ -74,7 +70,6 @@ ActionWithTimer::ActionWithTimer(
 	Fn<void()> callback,
 	Fn<void()> destroyByTimerCallback)
 : ItemBase(parent, st)
-, _dummyAction(new QAction(parent))
 , _st(st)
 , _destroyAt(destroyAt)
 , _destroyByTimerCallback(destroyByTimerCallback)
@@ -90,7 +85,7 @@ ActionWithTimer::ActionWithTimer(
 
 	paintRequest(
 	) | rpl::on_next([=] {
-		Painter p(this);
+		auto p = QPainter(this);
 		paint(p);
 	}, lifetime());
 
@@ -98,7 +93,7 @@ ActionWithTimer::ActionWithTimer(
 	prepare();
 }
 
-void ActionWithTimer::paint(Painter &p) {
+void ActionWithTimer::paint(QPainter &p) {
 	const auto selected = isSelected();
 	Ui::Menu::PaintItemBackground(
 		p,
@@ -128,7 +123,8 @@ void ActionWithTimer::paint(Painter &p) {
 
 	p.setFont(st::ttlItemTimerFont);
 	p.setPen(selected ? _st.itemFgShortcutOver : _st.itemFgShortcut);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		_st.itemPadding.left(),
 		st::ttlItemPadding.top() + _st.itemStyle.font->height,
 		width(),
@@ -202,14 +198,6 @@ void ActionWithTimer::prepare() {
 	update();
 }
 
-bool ActionWithTimer::isEnabled() const {
-	return true;
-}
-
-not_null<QAction*> ActionWithTimer::action() const {
-	return _dummyAction;
-}
-
 QPoint ActionWithTimer::prepareRippleStartPosition() const {
 	return mapFromGlobal(QCursor::pos());
 }
@@ -243,10 +231,8 @@ base::unique_qptr<Menu::ItemBase> DeleteMessageContextAction(
 		return base::make_unique_q<Menu::Action>(
 			menu,
 			menu->st(),
-			Menu::CreateAction(
-				menu,
-				tr::lng_context_delete_msg(tr::now),
-				std::move(callback)),
+			tr::lng_context_delete_msg(tr::now),
+			std::move(callback),
 			&st::menuIconDelete,
 			&st::menuIconDelete);
 	}

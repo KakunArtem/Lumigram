@@ -9,7 +9,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "base/call_delayed.h"
 #include "base/parse_helper.h"
-#include "base/zlib_help.h"
 #include "boxes/abstract_box.h"
 #include "core/application.h"
 #include "core/file_utilities.h"
@@ -20,9 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/boxes/confirm_box.h"
 #include "ui/image/image_prepare.h"
 #include "ui/style/style_palette_colorizer.h"
-#include "ui/toast/toast.h"
 #include "ui/widgets/buttons.h"
-#include "ui/widgets/color_editor.h"
 #include "ui/widgets/dropdown_menu.h"
 #include "ui/widgets/multi_select.h"
 #include "ui/widgets/scroll_area.h"
@@ -546,12 +543,19 @@ void Editor::Inner::selectSkipPage(int delta, int direction) {
 }
 
 void Editor::Inner::paintEvent(QPaintEvent *e) {
-	Painter p(this);
+	auto p = QPainter(this);
 
 	p.setFont(st::boxTitleFont);
 	p.setPen(st::windowFg);
 	if (!_newRows->isHidden()) {
-		p.drawTextLeft(st::themeEditorMargin.left(), _existingRows->y() + _existingRows->height() + st::boxTitlePosition.y(), width(), tr::lng_theme_editor_new_keys(tr::now));
+		Ui::DrawTextLeft(
+			p,
+			st::themeEditorMargin.left(),
+			_existingRows->y()
+				+ _existingRows->height()
+				+ st::boxTitlePosition.y(),
+			width(),
+			tr::lng_theme_editor_new_keys(tr::now));
 	}
 }
 
@@ -967,7 +971,7 @@ void Editor::focusInEvent(QFocusEvent *e) {
 }
 
 void Editor::paintEvent(QPaintEvent *e) {
-	Painter p(this);
+	auto p = QPainter(this);
 
 	if (_softSave) {
 		const auto card = softCard();
@@ -983,7 +987,8 @@ void Editor::paintEvent(QPaintEvent *e) {
 		p.drawRoundedRect(pill, radius, radius);
 		p.setFont(st::boxTitleFont);
 		p.setPen(st::windowFg);
-		p.drawTextLeft(
+		Ui::DrawTextLeft(
+			p,
 			card.x() + st::themeEditorMargin.left(),
 			card.y() + st::themeEditorMargin.top(),
 			width(),
@@ -994,7 +999,12 @@ void Editor::paintEvent(QPaintEvent *e) {
 
 	p.setFont(st::boxTitleFont);
 	p.setPen(st::windowFg);
-	p.drawTextLeft(st::themeEditorMargin.left(), st::themeEditorMargin.top(), width(), tr::lng_theme_editor_title(tr::now));
+	Ui::DrawTextLeft(
+		p,
+		st::themeEditorMargin.left(),
+		st::themeEditorMargin.top(),
+		width(),
+		tr::lng_theme_editor_title(tr::now));
 }
 
 void Editor::closeWithConfirmation() {

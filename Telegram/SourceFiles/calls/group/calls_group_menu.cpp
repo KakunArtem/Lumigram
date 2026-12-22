@@ -7,7 +7,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "calls/group/calls_group_menu.h"
 
-#include "base/timer_rpl.h"
 #include "base/unixtime.h"
 #include "calls/group/ui/calls_group_recording_box.h"
 #include "calls/group/calls_group_call.h"
@@ -42,9 +41,6 @@ public:
 		not_null<PeerData*> peer,
 		Fn<void()> callback);
 
-	bool isEnabled() const override;
-	not_null<QAction*> action() const override;
-
 	void handleKeyPress(not_null<QKeyEvent*> e) override;
 
 protected:
@@ -55,9 +51,8 @@ protected:
 
 private:
 	void prepare();
-	void paint(Painter &p);
+	void paint(QPainter &p);
 
-	const not_null<QAction*> _dummyAction;
 	const style::Menu &_st;
 	const not_null<PeerData*> _peer;
 	Ui::PeerUserpicView _userpicView;
@@ -79,9 +74,6 @@ public:
 		rpl::producer<TimeId> startAtValues,
 		Fn<void()> callback);
 
-	bool isEnabled() const override;
-	not_null<QAction*> action() const override;
-
 	void handleKeyPress(not_null<QKeyEvent*> e) override;
 
 protected:
@@ -93,9 +85,8 @@ protected:
 private:
 	void prepare(rpl::producer<QString> text);
 	void refreshElapsedText();
-	void paint(Painter &p);
+	void paint(QPainter &p);
 
-	const not_null<QAction*> _dummyAction;
 	const style::Menu &_st;
 	TimeId _startAt = 0;
 	crl::time _startedAt = 0;
@@ -122,7 +113,6 @@ JoinAsAction::JoinAsAction(
 	not_null<PeerData*> peer,
 	Fn<void()> callback)
 : ItemBase(parent, st)
-, _dummyAction(new QAction(parent))
 , _st(st)
 , _peer(peer)
 , _height(st::groupCallJoinAsPadding.top()
@@ -134,7 +124,7 @@ JoinAsAction::JoinAsAction(
 
 	paintRequest(
 	) | rpl::on_next([=] {
-		Painter p(this);
+		auto p = QPainter(this);
 		paint(p);
 	}, lifetime());
 
@@ -142,7 +132,7 @@ JoinAsAction::JoinAsAction(
 	prepare();
 }
 
-void JoinAsAction::paint(Painter &p) {
+void JoinAsAction::paint(QPainter &p) {
 	const auto selected = isSelected();
 	const auto height = contentHeight();
 	Ui::Menu::PaintItemBackground(
@@ -206,14 +196,6 @@ void JoinAsAction::prepare() {
 	}, lifetime());
 }
 
-bool JoinAsAction::isEnabled() const {
-	return true;
-}
-
-not_null<QAction*> JoinAsAction::action() const {
-	return _dummyAction;
-}
-
 QPoint JoinAsAction::prepareRippleStartPosition() const {
 	return mapFromGlobal(QCursor::pos());
 }
@@ -243,7 +225,6 @@ RecordingAction::RecordingAction(
 	rpl::producer<TimeId> startAtValues,
 	Fn<void()> callback)
 : ItemBase(parent, st)
-, _dummyAction(new QAction(parent))
 , _st(st)
 , _refreshTimer([=] { refreshElapsedText(); })
 , _smallHeight(st.itemPadding.top()
@@ -269,7 +250,7 @@ RecordingAction::RecordingAction(
 
 	paintRequest(
 	) | rpl::on_next([=] {
-		Painter p(this);
+		auto p = QPainter(this);
 		paint(p);
 	}, lifetime());
 
@@ -277,7 +258,7 @@ RecordingAction::RecordingAction(
 	prepare(std::move(text));
 }
 
-void RecordingAction::paint(Painter &p) {
+void RecordingAction::paint(QPainter &p) {
 	const auto selected = isSelected();
 	const auto height = contentHeight();
 	Ui::Menu::PaintItemBackground(
@@ -300,7 +281,8 @@ void RecordingAction::paint(Painter &p) {
 	if (_startAt) {
 		p.setFont(st::groupCallRecordingTimerFont);
 		p.setPen(selected ? _st.itemFgShortcutOver : _st.itemFgShortcut);
-		p.drawTextLeft(
+		Ui::DrawTextLeft(
+			p,
 			_st.itemPadding.left(),
 			smallTop + _st.itemStyle.font->height,
 			width(),
@@ -353,14 +335,6 @@ void RecordingAction::prepare(rpl::producer<QString> text) {
 		_textWidth = w - padding.left() - padding.right();
 		update();
 	}, lifetime());
-}
-
-bool RecordingAction::isEnabled() const {
-	return true;
-}
-
-not_null<QAction*> RecordingAction::action() const {
-	return _dummyAction;
 }
 
 QPoint RecordingAction::prepareRippleStartPosition() const {
@@ -615,10 +589,8 @@ base::unique_qptr<Ui::Menu::ItemBase> MakeAttentionAction(
 	return base::make_unique_q<Ui::Menu::Action>(
 		menu,
 		st::groupCallFinishMenu,
-		Ui::Menu::CreateAction(
-			menu,
-			text,
-			std::move(callback)),
+		text,
+		std::move(callback),
 		nullptr,
 		nullptr);
 

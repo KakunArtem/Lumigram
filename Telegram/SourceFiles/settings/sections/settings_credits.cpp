@@ -9,16 +9,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_credits.h"
 #include "api/api_earn.h"
+#include "api/api_filter_updates.h"
 #include "api/api_statistics.h"
-#include "base/call_delayed.h"
 #include "boxes/gift_credits_box.h"
 #include "boxes/gift_premium_box.h"
 #include "boxes/star_gift_box.h"
 #include "chat_helpers/stickers_gift_box_pack.h"
 #include "core/click_handler_types.h"
 #include "data/components/credits.h"
-#include "data/data_file_origin.h"
-#include "data/data_photo_media.h"
 #include "data/data_session.h"
 #include "data/data_user.h"
 #include "info/bot/earn/info_bot_earn_widget.h"
@@ -41,7 +39,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "settings/settings_common.h"
 #include "settings/settings_common_session.h"
 #include "settings/settings_credits_graphics.h"
-#include "statistics/widgets/chart_header_widget.h"
 #include "ui/boxes/boost_box.h"
 #include "ui/effects/animation_value_f.h"
 #include "ui/effects/credits_graphics.h"
@@ -49,7 +46,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/premium_top_bar.h"
 #include "ui/layers/generic_box.h"
 #include "ui/text/custom_emoji_instance.h"
-#include "ui/text/format_values.h"
 #include "ui/text/text_custom_emoji.h"
 #include "ui/text/text_utilities.h"
 #include "ui/widgets/buttons.h"
@@ -105,7 +101,7 @@ void BuildCreditsSectionContent(
 		not_null<Main::Session*> session,
 		const MTPUpdates &updates) {
 	auto result = std::optional<CreditsAmount>();
-	const auto check = [&](const MTPUpdate &update) {
+	Api::ForEachUpdate(updates, [&](const MTPUpdate &update) {
 		update.match([&](const MTPDupdateStarsRevenueStatus &data) {
 			if (peerFromMTP(data.vpeer()) != session->userPeerId()) {
 				return;
@@ -120,19 +116,6 @@ void BuildCreditsSectionContent(
 			}
 		}, [](const auto &) {
 		});
-	};
-	const auto checkList = [&](const MTPVector<MTPUpdate> &list) {
-		for (const auto &update : list.v) {
-			check(update);
-		}
-	};
-	updates.match([&](const MTPDupdates &data) {
-		checkList(data.vupdates());
-	}, [&](const MTPDupdatesCombined &data) {
-		checkList(data.vupdates());
-	}, [&](const MTPDupdateShort &data) {
-		check(data.vupdate());
-	}, [](const auto &) {
 	});
 	return result;
 }

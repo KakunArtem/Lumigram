@@ -24,7 +24,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/ripple_animation.h"
 #include "ui/layers/box_content.h"
 #include "ui/layers/generic_box.h"
-#include "ui/text/text_utilities.h"
 #include "ui/toast/toast.h"
 #include "ui/widgets/menu/menu_item_background.h"
 #include "ui/widgets/menu/menu_item_base.h"
@@ -58,9 +57,6 @@ public:
 		const style::icon *icon,
 		const style::icon *iconOver);
 
-	bool isEnabled() const override;
-	not_null<QAction*> action() const override;
-
 	void handleKeyPress(not_null<QKeyEvent*> e) override;
 
 private:
@@ -69,10 +65,9 @@ private:
 
 	int contentHeight() const override;
 
-	void paint(Painter &p);
+	void paint(QPainter &p);
 	void prepare(const QString &text1);
 
-	const not_null<QAction*> _dummyAction;
 	const style::Menu &_st;
 	const style::icon *_icon;
 	const style::icon *_iconOver;
@@ -100,7 +95,6 @@ TwoTextAction::TwoTextAction(
 	const style::icon *icon,
 	const style::icon *iconOver)
 : ItemBase(parent, st)
-, _dummyAction(Ui::CreateChild<QAction>(parent))
 , _st(st)
 , _icon(icon)
 , _iconOver(iconOver)
@@ -114,7 +108,7 @@ TwoTextAction::TwoTextAction(
 
 	paintRequest(
 	) | rpl::on_next([=] {
-		Painter p(this);
+		auto p = QPainter(this);
 		paint(p);
 	}, lifetime());
 
@@ -122,7 +116,7 @@ TwoTextAction::TwoTextAction(
 	prepare(text1);
 }
 
-void TwoTextAction::paint(Painter &p) {
+void TwoTextAction::paint(QPainter &p) {
 	const auto selected = isSelected();
 	Ui::Menu::PaintItemBackground(
 		p,
@@ -154,7 +148,8 @@ void TwoTextAction::paint(Painter &p) {
 
 	p.setFont(st::ttlItemTimerFont);
 	p.setPen(selected ? _st.itemFgShortcutOver : _st.itemFgShortcut);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		_st.itemPadding.left(),
 		st::ttlItemPadding.top() + _st.itemStyle.font->height,
 		width(),
@@ -189,14 +184,6 @@ void TwoTextAction::prepare(const QString &text1) {
 	_textWidth2 = w - (goodWidth - textWidth2);
 	setMinWidth(w);
 	update();
-}
-
-bool TwoTextAction::isEnabled() const {
-	return true;
-}
-
-not_null<QAction*> TwoTextAction::action() const {
-	return _dummyAction;
 }
 
 QPoint TwoTextAction::prepareRippleStartPosition() const {
