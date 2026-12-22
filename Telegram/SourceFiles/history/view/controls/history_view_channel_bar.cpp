@@ -476,16 +476,26 @@ void ChannelBarButton::paintEvent(QPaintEvent *e) {
 	const auto outer = width();
 	const auto left = (outer - group) / 2;
 	const auto textLeft = left + leadingWidth + leadingSkip;
-	if (leading) {
-		leading->paint(
-			p,
-			left,
-			inner.y() + (_st.height - leading->height()) / 2,
-			outer);
-	}
-	p.setPen(add
+	const auto &color = add
 		? (over ? _st.overColor : _st.color)
-		: st::historyChannelBarFg);
+		: st::historyChannelBarFg;
+	const auto tinted = paintCapsule(
+		p,
+		inner.marginsRemoved({ edge, 0, edge, 0 }),
+		group,
+		color->c);
+	const auto paintIcon = [&](const style::icon &icon, int x) {
+		const auto y = inner.y() + (_st.height - icon.height()) / 2;
+		if (tinted) {
+			icon.paint(p, x, y, outer, *tinted);
+		} else {
+			icon.paint(p, x, y, outer);
+		}
+	};
+	if (leading) {
+		paintIcon(*leading, left);
+	}
+	p.setPen(tinted.value_or(color->c));
 	auto option = QTextOption(style::al_top);
 	option.setWrapMode(QTextOption::NoWrap);
 	p.drawText(
@@ -498,11 +508,7 @@ void ChannelBarButton::paintEvent(QPaintEvent *e) {
 		label,
 		option);
 	if (trailing) {
-		trailing->paint(
-			p,
-			textLeft + labelWidth + trailingSkip,
-			inner.y() + (_st.height - trailing->height()) / 2,
-			outer);
+		paintIcon(*trailing, textLeft + labelWidth + trailingSkip);
 	}
 }
 
