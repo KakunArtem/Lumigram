@@ -137,7 +137,12 @@ PasscodeLockWidget::PasscodeLockWidget(
 	not_null<Controller*> window)
 : LockWidget(parent, window)
 , _passcode(this, st::passcodeInput, tr::lng_passcode_ph())
-, _submit(this, tr::lng_passcode_submit(), st::passcodeSubmit)
+, _submit(
+	this,
+	tr::lng_passcode_submit(),
+	(Ui::Material::SoftPanels()
+		? st::softPanelsPasscodeSubmit
+		: st::passcodeSubmit))
 , _logout(this, tr::lng_passcode_logout(tr::now)) {
 	connect(_passcode, &Ui::MaskedInputField::changed, [=] { changed(); });
 	connect(_passcode, &Ui::MaskedInputField::submitted, [=] { submit(); });
@@ -359,7 +364,7 @@ void PasscodeLockWidget::setDeriving(bool deriving) {
 	_submit->setDisabled(deriving);
 	_submit->setAttribute(Qt::WA_TransparentForMouseEvents, deriving);
 	_submit->setTextFgOverride(deriving
-		? std::make_optional(st::passcodeSubmit.numbersTextFg->c)
+		? std::make_optional(_submit->st().numbersTextFg->c)
 		: std::nullopt);
 	if (!deriving) {
 		_passcode->setFocusFast();
@@ -375,7 +380,7 @@ void PasscodeLockWidget::changed() {
 
 void PasscodeLockWidget::resizeEvent(QResizeEvent *e) {
 	_passcode->move((width() - _passcode->width()) / 2, (height() / 3));
-	_submit->move(_passcode->x(), _passcode->y() + _passcode->height() + st::passcodeSubmitSkip);
+	_submit->move(_passcode->x() + (_passcode->width() - _submit->width()) / 2, _passcode->y() + _passcode->height() + st::passcodeSubmitSkip);
 	_logout->move(_passcode->x() + (_passcode->width() - _logout->width()) / 2, _submit->y() + _submit->height() + st::linkFont->ascent);
 }
 

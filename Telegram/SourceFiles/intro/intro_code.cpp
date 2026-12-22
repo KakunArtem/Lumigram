@@ -22,6 +22,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/fields/masked_input_field.h"
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/labels.h"
+#include "ui/ui_material.h"
 
 #include "styles/style_intro.h"
 
@@ -432,7 +433,11 @@ rpl::producer<QString> CodeWidget::nextButtonText() const {
 rpl::producer<const style::RoundButton*> CodeWidget::nextButtonStyle() const {
 	return _isFragment.value(
 	) | rpl::map([](bool isFragment) {
-		return isFragment ? &st::introFragmentButton : nullptr;
+		return !isFragment
+			? nullptr
+			: Ui::Material::SoftPanels()
+			? &st::softPanelsIntroFragment
+			: &st::introFragmentButton;
 	});
 }
 

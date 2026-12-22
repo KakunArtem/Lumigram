@@ -56,6 +56,12 @@ namespace {
 
 using namespace ::Intro::details;
 
+[[nodiscard]] const style::RoundButton &DefaultNextStyle() {
+	return Ui::Material::SoftPanels()
+		? st::softPanelsIntroNext
+		: st::introNextButton;
+}
+
 [[nodiscard]] QString ComputeNewAccountCountry() {
 	if (const auto parent
 		= Core::App().domain().maybeLastOrSomeAuthedAccount()) {
@@ -84,7 +90,7 @@ Widget::Widget(
 	.controller = controller,
 	.accountBeforeIntro = base::make_weak(accountBeforeIntro),
 })
-, _nextStyle(&st::introNextButton)
+, _nextStyle(&DefaultNextStyle())
 , _back(this, object_ptr<Ui::IconButton>(this, st::introBackButton))
 , _settings(
 	this,
@@ -350,7 +356,7 @@ void Widget::setInnerFocus() {
 void Widget::setupStep() {
 	getStep()->nextButtonStyle(
 	) | rpl::on_next([=](const style::RoundButton *st) {
-		const auto nextStyle = st ? st : &st::introNextButton;
+		const auto nextStyle = st ? st : &DefaultNextStyle();
 		if (_nextStyle != nextStyle) {
 			_nextStyle = nextStyle;
 			const auto wasShown = _next->toggled();
@@ -754,6 +760,12 @@ void Widget::setupNextButton() {
 			_nextShown ? 0. : 1.,
 			_nextShown ? 1. : 0.,
 			st::slideDuration);
+	}, _stepLifetime);
+
+	// WHY: under Soft Panels the button is as wide as its label, which can
+	// change between steps without anything else causing a layout.
+	_next->widthValue() | rpl::on_next([=] {
+		updateControlsGeometry();
 	}, _stepLifetime);
 }
 

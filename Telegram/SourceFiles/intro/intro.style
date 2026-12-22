@@ -93,6 +93,20 @@ introFragmentButton: RoundButton(introNextButton) {
 	iconOver: introFragmentIconOver;
 	iconPosition: point(-10px, 9px);
 }
+softPanelsIntroNext: RoundButton(defaultActiveButton) {
+	width: -48px;
+	minWidth: 160px;
+	height: 36px;
+	textTop: 8px;
+	style: TextStyle(semiboldTextStyle) {
+		font: font(boxFontSize semibold);
+	}
+}
+softPanelsIntroFragment: RoundButton(softPanelsIntroNext) {
+	icon: introFragmentIcon;
+	iconOver: introFragmentIconOver;
+	iconPosition: point(-10px, 6px);
+}
 
 introStepFieldTop: 96px;
 introPhoneTop: 6px;

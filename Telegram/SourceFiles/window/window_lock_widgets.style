@@ -15,6 +15,9 @@ passcodeInput: InputField(introPhone) {
 passcodeSubmit: RoundButton(introNextButton) {
 	width: 225px;
 }
+softPanelsPasscodeSubmit: RoundButton(softPanelsIntroNext) {
+	minWidth: 160px;
+}
 passcodeSubmitSkip: 40px;
 lockSoftPanelsCard: margins(24px, 22px, 24px, 20px);
 passcodeSystemUnlock: IconButton(defaultIconButton) {
