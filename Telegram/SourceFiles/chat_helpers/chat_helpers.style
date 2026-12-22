@@ -1714,10 +1714,14 @@ softPanelsRepliesComposeControls: ComposeControls(softPanelsComposeControls) {
 softPanelsComposeButton: FlatButton(historyComposeButton) {
 	bgColor: transparent;
 	overBgColor: transparent;
+	capsuleHeight: 32px;
+	capsulePadding: 20px;
 }
 softPanelsUnblock: FlatButton(historyUnblock) {
 	bgColor: transparent;
 	overBgColor: transparent;
+	capsuleHeight: 32px;
+	capsulePadding: 20px;
 }
 
 moreChatsBarHeight: 48px;
