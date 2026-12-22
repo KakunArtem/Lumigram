@@ -409,7 +409,7 @@ the component plans and adds:
 
 | ID | Workstream | Plan | Reference | Tasks done | Status |
 | --- | --- | --- | --- | --- | --- |
-| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22 and built; [checked](checks/polish-buttons.md) without an account; the user's look in a real window is left |
+| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22 and built; [checked](checks/polish-buttons.md) without an account and reviewed; the user's look in a real window is left |
 | V2 | Shape scale | Not written | [reference](polish-references/v2-shape-scale/README.md) | 0 | Grouped |
 | V1 | Depth and edges | Not written | [reference](polish-references/v1-depth-edges/README.md) | 0 | Grouped |
 | V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |

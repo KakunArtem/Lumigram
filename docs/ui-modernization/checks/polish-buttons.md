@@ -1,11 +1,12 @@
 # V8 buttons checks
 
 Date: 2026-12-22. Tasks 1 to 4 are committed. Task 5 is partial: the automated
-checks and the survey are done, and the user has not yet looked at the buttons
-in a real window. Plan: [buttons](../plans/2026-12-22-polish-buttons.md).
+checks, the survey and an independent review are done, and the user has not yet
+looked at the buttons in a real window. Plan: [buttons](../plans/2026-12-22-polish-buttons.md).
 Reference: [V8 record](../polish-references/v8-buttons/README.md).
 
-Commit: `390f115259`, with `lib_ui` `f1ea7a9`. Windows: 11 Pro, build 26300.
+Commit: `29684ceef3`, with `lib_ui` `4576376`. The 125%, 150% and
+right-to-left runs were made before the review's fixes, at `390f115259`. Windows: 11 Pro, build 26300.
 Interface scale: 100%, 125%, 150% and 200%, set with `-scale`.
 
 ## How it was checked
@@ -31,11 +32,11 @@ never showed. The numbers below are from the corrected run.
 | --- | --- |
 | Solid parity | Pass at 100%. With "Use Soft Panels layout" off, all 34 comparable captures per run are identical to those taken at `0ca6e1aa8a`, with transparency on and off. Other scales have no captures from before to compare with. |
 | Material | Seen in the captures only. Not seen over a real desktop. |
-| Contrast | Pass for every tinted label: 4.51:1 at the lowest. See [contrast](#contrast) for the filled button and "Select messages", which are lower. |
+| Contrast | Pass for every tinted label: 4.51:1 at the lowest. The filled button and "Select messages" are lower; neither is tinted, and both colors are the theme's. See [contrast](#contrast). |
 | States | Rest, hover and a held press were captured. Keyboard focus: see [keyboard focus](#keyboard-focus). `RoundButton` has no disabled look. |
 | Scale | Pass at 100%, 125%, 150% and 200%: no clipped label, uneven corner or seam was seen, and each large button has its computed width and height and is centered. |
 | RTL | Not applicable: the app never switches the layout to right-to-left ([final record](final.md#matrix)). With the toolkit's flag forced, the four places mirror and stay centered. A titled box cuts its body text then, with the layout on and off alike. |
-| Unit tests | `test_window_material`: 186 checks, 0 failures. |
+| Unit tests | `test_window_material`: 193 checks, 0 failures. |
 
 ![The four places by day](images/polish-buttons/four-places-day.png)
 
@@ -70,7 +71,7 @@ ends, or the one solid ground, at rest / hovered.
 | "Join channel" | 6.05 / 5.29 `#005583` | 5.83 / 4.70 `#a1d2ff` | 5.04 / 4.58 `#00689f` | 5.49 / 4.57 `#73bdfd` |
 | "Unblock" | 5.07 / 4.56 `#b02e33` | 5.03 / 4.54 `#ff7975` | 5.08 / 4.57 `#b33236` | 5.06 / 4.51 `#ff6f6c` |
 | Filled (the theme's) | 2.67 / 2.77 `#ffffff` | 5.39 / 4.85 `#ffffff` | 2.67 / 2.77 `#ffffff` | 5.39 / 4.85 `#ffffff` |
-| "Select messages", nothing selected | 6.17 `#505050` | 5.84 `#b9cfe6` | **2.50** `#999999` | **3.29** `#708499` |
+| "Select messages", nothing selected (no tint) | 7.66 `#505050` | 9.48 `#b9cfe6` | **2.82** `#999999` | **4.23** `#708499` |
 
 The sheet's label colors were `#11689a` by day, `#9ecdf7` at night, `#a73e3e`
 for red by day and `#f59297` for red at night.
@@ -90,16 +91,37 @@ used.
 
 ## Findings
 
-- **"Select messages" is harder to read with transparency off.** While
-  reporting, before anything is selected, this label keeps its own grey, as the
-  plan says, but now sits on a capsule. Its contrast drops from 2.85 to 2.50 by
-  day and from 4.23 to 3.29 at night. The button cannot be clicked in that
-  state. Leaving out the capsule while a color override is set would restore
-  the old contrast. Not changed here.
 - **The day tint is greyer with transparency on.** The tint is made from the
   palette's label color, which material mode has already darkened to
   `#005583`. With transparency off it is close to the sheet.
 - **No focus mark on any button**, as above.
+
+## Review
+
+A fresh reviewer read the whole change on 2026-12-22 and found nothing
+critical. Fixed after it, each with a check that failed first unless noted:
+
+- **The sticker set box's Remove button** had a tint under a label that a child
+  widget paints in the theme's red, so the label was not raised. A button with
+  no text of its own now gets no tint and no 72 px minimum.
+- **"Select messages" with nothing selected** sat on a grey capsule that lowered
+  its contrast to 2.50 by day and 3.29 at night with transparency off. A label
+  with a color override now gets no capsule, which is a change from the plan.
+- **A theme where no label color reads on the tint** still got the tint, with
+  the label unchanged. Such a button now stays plain, as the polish plan's risk
+  table promises.
+- **The selection bar's outer corners** stayed 8 px while the inner ones became
+  10. All are 10 px now. This one needs an account and was only read, not run.
+
+Left as they are:
+
+- The lock button is centered on resize only. A language change while locked,
+  with a label over 160 px, leaves it off center until the window is resized.
+- Boxes and the conversation strip share one set of grounds. A theme that is
+  light in one and dark in the other loses the tint in both.
+- A button that gains or loses its tint after it is shown keeps its width until
+  its text changes, at most 22 px off.
+- The tint is computed again on every paint of a tinted button.
 
 ## Differences from the sheet
 

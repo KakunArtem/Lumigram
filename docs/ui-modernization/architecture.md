@@ -473,7 +473,9 @@ are style values, so they follow the interface scale.
   the button can sit on. The colors are computed when painting and never
   stored, so a theme change needs nothing. It is used by a box's first button
   and by the capsule of the conversation action. A filled button, a button
-  whose style has its own fill and a plain label button get no tint.
+  whose style has its own fill, one whose label is drawn by a child widget, a
+  label with a color override and a plain label button get no tint. Neither
+  does any button in a theme where no label color reaches 4.5:1.
 
 ### Adjusted palette entries
 
