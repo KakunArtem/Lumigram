@@ -60,6 +60,10 @@ user decisions with the date, then remove the row here.
 | --- | --- | --- | --- |
 | Composer drop shadow from the mockup (the other mockup values were adopted on 2026-10-31) | No shadow | Any time; a style value | C12 Global Constraints |
 
+The [visual polish plan](polish-plan.md) (2026-12-22) raises this row again
+as part of its V1 workstream. That plan keeps its own tracking table and its
+own list of open decisions for the work that follows C1 to C19.
+
 ## After the plans
 
 These presentation changes landed after the [final record](checks/final.md)
@@ -462,6 +466,15 @@ are style values, so they follow the interface scale.
   fall to 3.9:1 (day) and 3.5:1 (night). Content on it keeps its normal, not
   its `*Active`, colors.
 
+- A tinted button (V8) is the label color at alpha 0.14 in light palettes and
+  0.20 in dark ones, 0.22 and 0.28 while hovered or pressed.
+  `Window::Material::ComputeButtonTint` makes it from the style's own label
+  color and raises the label to 4.5:1 on the hovered tint over every ground
+  the button can sit on. The colors are computed when painting and never
+  stored, so a theme change needs nothing. It is used by a box's first button
+  and by the capsule of the conversation action. A filled button, a button
+  whose style has its own fill and a plain label button get no tint.
+
 ### Adjusted palette entries
 
 While material is active, C3 raises each entry until it reaches its target
@@ -545,6 +558,9 @@ behavior unchanged.
 | `Ui::Platform::SetPopupBackdrop(bool enabled, float64 fillOpacity)` | the popup setting and `ActiveValue()`, with the 80 % popup fill | C14 |
 | `Ui::SetSoftControls(bool)`, `Ui::SetSoftControlHover(QColor)`, `Ui::ControlFill(const style::color&)` | startup, from `SoftPanels()`; the hover on every palette change | C17 |
 | `Ui::SetSeparatePanelRadius(int)` / `Ui::SeparatePanelRadius()` | startup, from `SoftPanels()` | C19 |
+| `Ui::SetSoftButtonRadius(int)`, `Ui::ButtonRadius(int styleRadius, int height)`: the corner of every `RoundButton` whose style sets none, never more than half its height | `Window::SoftPanels::RefreshSoftControls()`, from `SoftPanels()`, with `softPanelsButtonRadius` | V8 |
+| `Ui::SetSoftButtonTint(resolver)`, `Ui::TintForButton(const QColor &label)`, `RoundButton::setSoftTinted(bool)`: a tint and a readable label for a box's first button, at least `softButtonMinWidth` wide | the same place; `BoxLayerWidget` marks the button | V8 |
+| Style fields `RoundButton.minWidth` and `FlatButton.capsuleHeight`, `capsulePadding`, all 0 upstream | the parallel sign-in, lock and compose styles, chosen under `SoftPanels()` | V8 |
 
 ### Settings and switches
 

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 Ambient Color Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+figure { margin: 0; }
+figcaption { margin-top: 4px; font-size: 12px; color: var(--page-muted); }
+figcaption b { color: var(--page-fg); font-weight: 600; }
+figcaption .ok { color: #1f7a45; font-weight: 600; }
+figcaption .bad { color: #c22727; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 14px; }
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 14px; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+.play { float: right; font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--page-line); background: var(--page-bg); color: var(--page-fg); cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--page-line); vertical-align: top; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+
+.light { --nav: rgba(233, 238, 245, .86); --conv: rgba(233, 238, 245, .79); --s: #ffffff; --surface: rgba(255, 255, 255, .96); --text: #132335; --secondary: #3a4b5f; --accent: #004a8f; --edge: rgba(19, 35, 53, .10); --selected: #c6e5f7; --in: #ffffff; --out: #d5e8fa; }
+.dark { --nav: rgba(27, 40, 56, .86); --conv: rgba(27, 40, 56, .81); --s: #233141; --surface: rgba(35, 49, 65, .96); --text: #f2f6fb; --secondary: #c2cfdd; --accent: #9ad3ff; --edge: rgba(242, 246, 251, .10); --selected: #294058; --in: #233141; --out: #214766; }
+.wall { background: conic-gradient(from 218deg at 78% 54%, #122b5b 0deg, #2860a2 11deg, #78b6eb 25deg, #142d5f 40deg, #386fb5 52deg, #b9d4ec 64deg, #162f63 67deg, #1b4582 76deg, #7eb6de 93deg, #132c5b 108deg, #1c3d77 190deg, #122b5b 360deg); }
+.win { position: relative; height: 250px; border-radius: 8px; overflow: hidden; padding: 8px 6px 6px 0; display: grid; grid-template-columns: 118px 1fr; gap: 4px; font: 12.5px/1.35 "App Sans", "Segoe UI", sans-serif; color: var(--text); }
+.win > div { position: relative; overflow: hidden; backdrop-filter: blur(32px) saturate(1.45); }
+.navp { border-radius: 0 12px 12px 0; background: var(--g, none), var(--nav); padding: 8px 4px 0 6px; }
+.navp .r { height: 40px; display: flex; align-items: center; gap: 7px; padding: 0 6px; border-radius: 10px; }
+.navp .r:first-child { background: var(--selected); }
+.navp .r em { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #9b86c9, #d9d1e8); }
+.navp .r:nth-child(2) em { background: linear-gradient(135deg, #6f9fd0, #b9d4ec); }
+.navp .r:nth-child(3) em { background: linear-gradient(135deg, #6fa392, #ccdeda); }
+.navp .r strong { font-weight: 600; }
+.convp { border-radius: 14px; background: var(--g, none), var(--conv); box-shadow: inset 0 0 0 1px var(--edge); }
+.convp .head { padding: 8px 14px; line-height: 1.25; }
+.convp .head strong { display: block; font-weight: 600; }
+.convp .head span, .convp .meta { color: var(--secondary); }
+.convp .b { position: absolute; padding: 5px 9px; border-radius: 13px 13px 13px 5px; background: var(--in); box-shadow: 0 .5px 1px var(--edge); }
+.convp .b.out { border-radius: 13px 13px 5px 13px; background: var(--out); }
+.convp .day { position: absolute; left: 50%; top: 58px; transform: translateX(-50%); padding: 2px 9px; border-radius: 11px; font-weight: 600; color: var(--secondary); background: color-mix(in srgb, var(--s) 80%, transparent); box-shadow: inset 0 0 0 1px var(--edge); }
+.convp .meta { position: absolute; left: 14px; bottom: 54px; }
+.convp .pill { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 36px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); display: flex; align-items: center; padding: 0 14px; color: var(--secondary); }
+
+.lock { position: relative; height: 270px; border-radius: 8px; overflow: hidden; font: 13px/1.4 "App Sans", "Segoe UI", sans-serif; color: var(--text); }
+.lock .mat { position: absolute; inset: 0; background: var(--conv); backdrop-filter: blur(32px) saturate(1.45); }
+.lock .blob { position: absolute; width: 380px; height: 380px; border-radius: 50%; filter: blur(70px); opacity: var(--o); animation: drift 26s ease-in-out infinite alternate paused; }
+.lock .blob.b2 { animation-duration: 34s; animation-direction: alternate-reverse; }
+.playing .lock .blob { animation-play-state: running; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(140px, 60px) scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .lock .blob { animation: none; } }
+.lock .cardl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 300px; padding: 22px 24px 20px; border-radius: 12px; background: color-mix(in srgb, var(--s) 97%, transparent); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; }
+.lock h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.lock .field { height: 36px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--edge), inset 0 -2px 0 var(--accent); display: grid; place-items: center; letter-spacing: 4px; margin-bottom: 14px; }
+.lock .go { height: 38px; border-radius: 4px; background: var(--accent); color: var(--s); display: grid; place-items: center; font-weight: 600; }
+
+.grain { height: 96px; border-radius: 8px; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(19, 35, 53, .12); }
+.grain::after { content: ""; position: absolute; inset: 0; opacity: var(--n); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>V5 Ambient color: visual reference</h1>
+  <p>The built panels are one neutral tint over the window material. The approved mockup had two soft glows behind them that were never built. This sheet shows what color the panels can take without costing readability, and the one place an animated background fits.</p>
+
+  <section class="panel">
+    <h2>A. Glows in the panels, with the contrast they cost</h2>
+    <p class="lead">Each caption gives the worst contrast of secondary text at the glow's strongest point, with the panel over a black and a white desktop. The target is 4.5:1. A glow that changes brightness eats into it; a glow matched to the panel's brightness changes only the hue.</p>
+    <div class="grid3" data-glows></div>
+  </section>
+
+  <section class="panel">
+    <button class="play" data-play>Play</button>
+    <h2>B. Lock and sign-in: a slow moving background</h2>
+    <p class="lead">Only these two screens have nothing to read behind the card, so two blurred shapes in the icon's colors may drift behind the material: one pass takes about 30 seconds. The image shows the still frame, which is also what reduced motion and "Interface animations" off show.</p>
+    <div class="grid2" data-lock></div>
+  </section>
+
+  <section class="panel">
+    <h2>C. Grain for the solid fallback</h2>
+    <p class="lead">Acrylic carries the system's own noise. With transparency off the panels are flat color; a faint grain keeps them from looking like plain fills. Optional, and the weakest idea on this sheet.</p>
+    <div class="grid6" data-grain></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. Rules</h2>
+    <table data-rules></table>
+  </section>
+</div>
+<script>
+(() => {
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const mix = (top, bottom, a) => top.map((v, i) => v * a + bottom[i] * (1 - a));
+  const lum = (c) => { const l = c.map((v) => v / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const match = (color, target) => {
+    let lo = 0, hi = 1;
+    const toward = lum(color) > lum(target) ? [0, 0, 0] : [255, 255, 255];
+    for (let i = 0; i < 24; i += 1) {
+      const m = (lo + hi) / 2;
+      const c = mix(toward, color, m);
+      if ((lum(c) > lum(target)) === (lum(color) > lum(target))) lo = m; else hi = m;
+    }
+    return mix(toward, color, hi);
+  };
+  const modes = {
+    light: { base: rgb('#e9eef5'), fill: .79, text: rgb('#3a4b5f'), mock: ['#96bff1', '#c9bddf'], hue: ['#6b3fa0', '#2f6b4f'] },
+    dark: { base: rgb('#1b2838'), fill: .81, text: rgb('#c2cfdd'), mock: ['#315c89', '#504066'], hue: ['#c9b3ff', '#9fdcbf'] },
+  };
+  const worst = (m, glow, alpha) => Math.min(...[[0, 0, 0], [255, 255, 255]].map((desk) => {
+    const panel = mix(m.base, desk, m.fill);
+    return ratio(m.text, glow ? mix(glow, panel, alpha) : panel);
+  }));
+  const verdict = (r) => `<span class="${r >= 4.5 ? 'ok' : 'bad'}">${r.toFixed(2)}:1</span>`;
+  const glowCss = (a, b, alpha) => `radial-gradient(ellipse at 12% 0%, rgba(${a.map(Math.round)}, ${alpha}), transparent 68%), radial-gradient(ellipse at 88% 100%, rgba(${b.map(Math.round)}, ${alpha}), transparent 62%)`;
+  const win = (mode, g) => `<div class="win wall ${mode}" style="${g ? `--g:${g}` : ''}">
+    <div class="navp"><div class="r"><em></em><strong>Sofia</strong></div><div class="r"><em></em><strong>Maya</strong></div><div class="r"><em></em><strong>James</strong></div></div>
+    <div class="convp"><div class="head"><strong>Sofia</strong><span>last seen recently</span></div><div class="day">Today</div>
+      <div class="b" style="left:14px;top:92px">Found a quieter trail by the lake.</div><div class="b out" style="right:14px;top:130px">Perfect. Coffee at 9:30?</div>
+      <div class="meta">Sofia is typing…</div><div class="pill">Write a message…</div></div></div>`;
+  const fig = (inner, caption) => `<figure>${inner}<figcaption>${caption}</figcaption></figure>`;
+  const cells = [];
+  for (const mode of ['light', 'dark']) {
+    const m = modes[mode];
+    const name = mode === 'light' ? 'Day' : 'Night';
+    const mock = m.mock.map(rgb);
+    const raw = m.hue.map(rgb);
+    const panelMid = mix(m.base, [128, 128, 128], m.fill);
+    const matched = raw.map((c) => match(c, panelMid));
+    cells.push(fig(win(mode), `<span class="tag">today</span><b>${name}.</b> Neutral panels. Secondary text ${verdict(worst(m, null, 0))}.`));
+    cells.push(fig(win(mode, glowCss(mock[0], mock[1], .30)), `<b>${name}, the mockup's glows</b> (${m.mock.join(', ')} at 30%). ${verdict(Math.min(worst(m, mock[0], .30), worst(m, mock[1], .30)))}.`));
+    cells.push(fig(win(mode, glowCss(matched[0], matched[1], .34)), `<span class="tag prop">proposal</span><b>${name}, the chat's color, brightness-matched</b> (${matched.map(hex).join(', ')} at 34%). ${verdict(Math.min(worst(m, matched[0], .34), worst(m, matched[1], .34)))}; unmatched ${m.hue[0]} at 16% would give ${verdict(worst(m, raw[0], .16))}.`));
+  }
+  document.querySelector('[data-glows]').innerHTML = cells.join('');
+
+  const lock = (mode, o) => `<div class="lock wall ${mode}" style="--o:${o}"><i class="blob" style="left:-90px;top:-150px;background:#3ee6d6"></i><i class="blob b2" style="right:-60px;bottom:-190px;background:#a96af0"></i><div class="mat"></div>
+    <i class="blob" style="left:-90px;top:-150px;background:#3ee6d6;opacity:calc(var(--o) * .45)"></i><i class="blob b2" style="right:-60px;bottom:-190px;background:#a96af0;opacity:calc(var(--o) * .45)"></i>
+    <div class="cardl"><h3>Enter your local passcode</h3><div class="field">••••</div><div class="go">Submit</div></div></div>`;
+  document.querySelector('[data-lock]').innerHTML = [
+    fig(lock('light', .5), '<span class="tag prop">proposal</span><b>Day.</b> The shapes sit behind the material and tint it faintly in front; the card is the Popup role and stays opaque.'),
+    fig(lock('dark', .55), '<span class="tag prop">proposal</span><b>Night.</b>'),
+  ].join('');
+  document.querySelector('[data-play]').addEventListener('click', (e) => {
+    e.target.textContent = document.body.classList.toggle('playing') ? 'Pause' : 'Play';
+  });
+
+  document.querySelector('[data-grain]').innerHTML = [['#e9eef5', 'Day'], ['#1b2838', 'Night']].flatMap(([c, name]) => [[0, 'today'], [.35, 'light grain'], [.7, 'strong grain']].map(([n, label]) =>
+    fig(`<div class="grain" style="background:${c};--n:${n}"></div>`, `${n ? '' : '<span class="tag">today</span>'}<b>${name}.</b> ${n ? label[0].toUpperCase() + label.slice(1) : 'Flat fill'}.`))).join('');
+
+  const rules = [
+    ['Hue, not brightness', 'A glow is first matched to the brightness of the panel fill, then painted at up to 34%. Text contrast then stays where the material fills already put it.'],
+    ['Count it in the floors', 'If a glow is ever allowed to change brightness, its strongest point goes into the role floors that the material fill code computes, so adjusted text entries are raised against it. The mockup\'s own glows need this.'],
+    ['Panels only', 'Glows are painted in the Navigation and Conversation role fills. Bubbles, bars, the composer, popups and boxes keep their fills.'],
+    ['Source of the color', 'The open chat\'s color in the conversation panel, the theme accent in the navigation panel. With no chat open, the accent in both.'],
+    ['Static in the main window', 'A glow is a fixed gradient, repainted only when the chat or the theme changes. Nothing in the main window animates for decoration.'],
+    ['Motion only on lock and sign-in', 'It stops when the window is inactive or minimized, and with "Interface animations" off or reduced motion it is the still frame.'],
+    ['Off switch', 'One setting beside "Show window material behind messages"; off restores today\'s neutral panels exactly.'],
+  ];
+  document.querySelector('[data-rules]').innerHTML = rules.map((r) => `<tr><td style="width:230px"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

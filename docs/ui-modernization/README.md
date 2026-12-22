@@ -60,6 +60,14 @@ Windows 11 as the design target.
 - `lib_base` (2026-11-28): follows upstream `desktop-app/lib_base` with no
   fork branch, since the redesign changes nothing in it; the v7.4.4 merge had
   already pointed it back at upstream. Only `lib_ui` is forked.
+- Visual polish (2026-12-22): with the build stable, the user asked what could
+  be improved visually and asked for references before any implementation.
+  After seeing them the user said they like all of the ideas, asked for the
+  buttons to be softer and maybe smaller, and chose option 2 with 10 px
+  corners from the buttons reference. The user then asked for a high-level
+  implementation plan with the references linked. The choices inside the
+  other references are still open; the [polish plan](polish-plan.md) lists
+  them.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and
@@ -115,6 +123,10 @@ This brief is the entry point for the redesign documentation. Current documents:
   in execution order.
 - [Component visual references](component-references/README.md): what each
   component changes, isolated from the mockup, for every planned component.
+- [Visual polish references](polish-references/README.md): proposals for
+  raising the visual quality of the finished build, each beside today's look.
+- [Visual polish plan](polish-plan.md): the roadmap that turns those
+  proposals into workstreams, with their order, open decisions and progress.
 - [Shared controls, foundations and separate windows](shared-elements.md):
   the elements no plan covered, grouped as C17 to C19, each with a plan.
 - [Windows runbook](windows-runbook.md): the first steps on the Windows

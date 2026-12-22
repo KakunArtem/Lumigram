@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 Shape Scale Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--page-line); vertical-align: top; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+td.ch { color: var(--mark); font-weight: 600; }
+td.same { color: var(--page-muted); }
+
+.inv { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: start; }
+.inv h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.inv h3 small { font-weight: 400; color: var(--page-muted); }
+.tile { height: 54px; margin-bottom: 4px; background: #e9eef5; border: 2px solid #5a7896; border-right: 0; border-bottom: 0; border-bottom-right-radius: 0 !important; }
+.inv p { margin: 0 0 10px; font-size: 11.5px; line-height: 1.3; }
+.inv p code { display: block; color: var(--page-muted); font-size: 10.5px; }
+
+.cmp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cmp h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; min-height: 34px; }
+.stage { zoom: 2; background: #c9d6e6; border-radius: 4px; padding: 6px; font: 13px/1.38 "App Sans", "Segoe UI", sans-serif; color: #132335; display: grid; gap: 6px; overflow: hidden; }
+.today { --btn: 4px; --item: 8px; --row: 10px; --bar: 9px; --search: 9px; --pop: 12px; --box: 8px; --nav: 12px; }
+.minimal { --btn: 4px; --item: 8px; --row: 10px; --bar: 10px; --search: 10px; --pop: 12px; --box: 8px; --nav: 12px; }
+.full { --btn: 6px; --item: 10px; --row: 10px; --bar: 10px; --search: 10px; --pop: 14px; --box: 14px; --nav: 14px; }
+.nav { height: 106px; padding-top: 6px; border-radius: 0 var(--nav) 0 0; background: rgba(233, 238, 245, .86); overflow: hidden; }
+.search { height: 34px; margin: 0 8px 6px 10px; padding: 0 10px; display: flex; align-items: center; border-radius: var(--search); background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(19, 35, 53, .12); color: #3a4b5f; }
+.rowc { height: 62px; margin: 1px 2px 1px 6px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; border-radius: var(--row); background: #c6e5f7; }
+.rowc em { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #6f9fd0, #b9d4ec); flex-shrink: 0; }
+.rowc div { min-width: 0; }
+.rowc strong, .rowc span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rowc strong { font-weight: 600; }
+.rowc span { color: #3a4b5f; }
+.bar { height: 44px; margin: 0 6px; padding: 6px 12px; border-radius: var(--bar); background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(19, 35, 53, .12); display: flex; flex-direction: column; line-height: 1.25; }
+.bar strong, .bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar strong { color: #004a8f; font-weight: 600; }
+.menu { width: 150px; padding: 4px; border-radius: var(--pop); background: #fff; box-shadow: inset 0 0 0 1px rgba(19, 35, 53, .12), 0 4px 16px rgba(0, 0, 0, .14); }
+.menu div { height: 32px; padding: 0 10px; display: flex; align-items: center; border-radius: var(--item); }
+.menu div:first-child { background: rgba(21, 38, 58, .08); }
+.box { height: 96px; border-radius: var(--box); background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); padding: 14px 10px 8px 18px; display: flex; flex-direction: column; }
+.box strong { font-weight: 600; font-size: 15px; }
+.box div { margin-top: auto; display: flex; justify-content: flex-end; gap: 6px; }
+.box span { height: 32px; padding: 0 14px; display: grid; place-items: center; border-radius: var(--btn); color: #0564b6; font-weight: 600; }
+.box span:last-child { background: #0564b6; color: #fff; }
+.pieces { display: grid; grid-template-columns: 1fr; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>V2 Shape scale: visual reference</h1>
+  <p>Soft Panels grew one component at a time, so its corner radii are seven different values. This sheet lists them from the style files and shows two ways to settle them into a scale. Nothing else about the elements changes.</p>
+
+  <section class="panel">
+    <h2>A. Radii today, by value</h2>
+    <p class="lead">Each tile draws the top-left corner at 200%. Keys are the style values that hold the radius. The window itself has Windows 11's own 8 px corners.</p>
+    <div class="inv" data-inventory></div>
+  </section>
+
+  <section class="panel">
+    <h2>B. Two proposals</h2>
+    <p class="lead"><b>Minimal</b> folds the one odd value, 9, into 10 and leaves the rest. <b>Full</b> settles on four steps of 4 px, 6 / 10 / 14 / 18, so a surface inset by 4 px inside another always has a matching corner (14 − 4 = 10). Orange cells change.</p>
+    <table data-map></table>
+  </section>
+
+  <section class="panel">
+    <h2>C. The same pieces at 200%</h2>
+    <p class="lead">Search field and selected row in the navigation panel, a conversation bar, a menu and a box with its buttons. Sizes are Telegram's at 100%, drawn twice as large.</p>
+    <div class="cmp" data-compare></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. The values as a token list</h2>
+    <p class="lead">What a <code>DESIGN.md</code> for the fork would record, so later work picks a step instead of a new number. Spacing is listed as found; no spacing change is proposed.</p>
+    <table data-tokens></table>
+  </section>
+</div>
+<script>
+(() => {
+  const inv = [
+    [4, 'Buttons', 'buttonRadius'],
+    [8, 'Boxes and layers', 'boxRadius'], [8, 'Menu item highlight', 'menuSoftItemRadius'], [8, 'Main menu rows', 'mainMenuSoftPanelsRowRadius'], [8, 'Share and forward list pills', 'peerListSoftPillRadius'],
+    [9, 'Conversation bars', 'softPanelsBarRadius'], [9, 'Search field', 'dialogsSoftPanelsSearchRadius'], [9, 'Theme editor sample', 'themeEditorSoftSampleRadius'],
+    [10, 'Chat rows', 'dialogsSoftPanelsRowRadius'], [10, 'Rail pills', 'windowFiltersSoftPanelsRadius'],
+    [12, 'Navigation panel', 'softPanelsNavigationRadius'], [12, 'Popups, settings cards, sign-in and lock cards, separate panels', 'softPanelsPopupRadius'], [12, 'Menus', 'popupMenuSoftRadius'], [12, 'Theme editor rows', 'themeEditorSoftRowRadius'],
+    [14, 'Conversation panel', 'softPanelsRadius'], [14, 'Message bubbles', 'bubbleRadiusSoftPanels'], [14, 'Main menu drawer', 'mainMenuSoftPanelsRadius'],
+    [18, 'Composer', 'softPanelsComposeRadius'], [18, 'Theme editor search', 'themeEditorSoftSearchRadius'],
+  ];
+  const values = [...new Set(inv.map((i) => i[0]))];
+  document.querySelector('[data-inventory]').innerHTML = values.map((v) => {
+    const items = inv.filter((i) => i[0] === v);
+    return `<div><h3>${v} px <small>· ${items.length}</small></h3><div class="tile" style="border-radius:${v * 2}px"></div>${items.map((i) => `<p>${i[1]}<code>${i[2].replace(/([a-z])([A-Z])/g, '$1<wbr>$2')}</code></p>`).join('')}</div>`;
+  }).join('');
+
+  const full = { 4: 6, 8: 10, 9: 10, 10: 10, 12: 14, 14: 14, 18: 18 };
+  const step = { 6: 'S', 10: 'M', 14: 'L', 18: 'XL' };
+  const cell = (from, to) => from === to ? `<td class="same">${to}</td>` : `<td class="ch">${from} → ${to}</td>`;
+  document.querySelector('[data-map]').innerHTML = '<tr><th>Element</th><th>Style value</th><th>Today</th><th>Minimal</th><th>Full</th><th>Step</th></tr>'
+    + inv.map((i) => {
+      const f = (i[1] === 'Boxes and layers') ? 14 : full[i[0]];
+      return `<tr><td>${i[1]}</td><td><code>${i[2]}</code></td><td>${i[0]}</td>${cell(i[0], i[0] === 9 ? 10 : i[0])}${cell(i[0], f)}<td>${step[f]}</td></tr>`;
+    }).join('');
+
+  const stage = (cls) => `<div class="stage ${cls}">
+    <div class="nav"><div class="search">Search</div><div class="rowc"><em></em><div><strong>Weekend crew</strong><span>James: The map</span></div></div></div>
+    <div class="bar"><strong>Pinned message</strong><span>Saturday · 09:30</span></div>
+    <div style="padding:4px 6px 14px"><div class="menu"><div>Reply</div><div>Copy text</div><div>Forward</div></div></div>
+    <div style="padding:0 6px 16px"><div class="box"><strong>Edit folder</strong><div><span>Cancel</span><span>Save</span></div></div></div>
+  </div>`;
+  document.querySelector('[data-compare]').innerHTML = [
+    ['today', '<span class="tag">today</span>Search and bar 9, row 10, menu 12 with 8 items, box 8, buttons 4'],
+    ['minimal', '<span class="tag prop">minimal</span>Search and bar 10; everything else as today'],
+    ['full', '<span class="tag prop">full</span>Menu 14 with 10 items, box 14, buttons 6, navigation panel 14'],
+  ].map((c) => `<div><h3>${c[1]}</h3>${stage(c[0])}</div>`).join('');
+
+  const tokens = [
+    ['Radius', 'S 6 · M 10 · L 14 · XL 18 (full proposal); today 4, 8, 9, 10, 12, 14, 18', 'Panel B'],
+    ['Nested corners', 'Inner radius = outer radius − inset. Menu 14 with 4 px padding holds 10 px items; a panel of 14 holds rows of 10 at a 4 px inset.', 'Panel C'],
+    ['Border', '1 px, the role\'s border color: <code>softPanelsBorderWidth</code>', 'C3, C4'],
+    ['Panel frame', 'Gap between panels 4; window edge 0, 0, 6, 6: <code>softPanelsGap</code>, <code>softPanelsFrame</code>', 'C7'],
+    ['Insets', 'Bars 12, 0, 12, 4; composer 16, 0, 16, 14; settings cards 12; sign-in and lock cards 24, 22, 24, 20', 'C11, C12, C15'],
+    ['Rows', 'Chat row 62 high, padding 10, 8, margins 6, 1, 2, 1; main menu rows inset 12; bubble padding 11, 8', 'C10, C13'],
+    ['Elevation', 'E0 panel to E4 layer', '<a href="../v1-depth-edges/README.md">V1</a>'],
+  ];
+  document.querySelector('[data-tokens]').innerHTML = '<tr><th>Token group</th><th>Values</th><th>Source</th></tr>'
+    + tokens.map((t) => `<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

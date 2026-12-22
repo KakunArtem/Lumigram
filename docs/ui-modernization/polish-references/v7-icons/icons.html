@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V7 Icons Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+figure { margin: 0; }
+figcaption { margin-top: 4px; font-size: 12px; color: var(--page-muted); }
+figcaption b { color: var(--page-fg); font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--page-line); vertical-align: top; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+
+.light { --nav: #dfe7f0; --conv: #e3eaf2; --s: #ffffff; --text: #132335; --secondary: #3a4b5f; --accent: #004a8f; --edge: rgba(19, 35, 53, .12); --hover: rgba(21, 38, 58, .07); --selected: #c6e5f7; --popup: #ffffff; }
+.dark { --nav: #1b2838; --conv: #1e2c3d; --s: #233141; --text: #f2f6fb; --secondary: #c2cfdd; --accent: #9ad3ff; --edge: rgba(242, 246, 251, .12); --hover: rgba(238, 243, 249, .08); --selected: #294058; --popup: #233141; }
+.tg { display: inline-block; flex-shrink: 0; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: 100% 100%; mask-mode: luminance; }
+.ring { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; }
+.ring i { position: absolute; border: 1.5px solid currentColor; border-radius: 50%; }
+svg.ln { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+.pairs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.pair { border: 1px solid var(--page-line); border-radius: 8px; overflow: hidden; }
+.pair > div { display: grid; grid-template-columns: 1fr 1fr; }
+.pair > div > span { height: 48px; display: grid; place-items: center; background: var(--nav); color: var(--secondary); }
+.pair > div > span + span { border-left: 1px solid var(--edge); }
+.pair p { margin: 0; padding: 3px 6px 4px; font-size: 11px; line-height: 1.25; text-align: center; border-top: 1px solid var(--page-line); }
+.pair p code { display: block; font-size: 9.5px; color: var(--page-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ctx { display: grid; grid-template-columns: 64px 1fr 170px; gap: 4px; padding: 8px; border-radius: 8px; background: #33598f; font: 13px/1.38 "App Sans", "Segoe UI", sans-serif; color: var(--text); }
+.rail { background: var(--nav); border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; color: var(--secondary); }
+.rail > span { width: 52px; height: 50px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; line-height: 1.1; gap: 1px; }
+.rail > span.on { background: var(--selected); color: var(--text); }
+.rail > span.on .tg, .rail > span.on svg { color: var(--accent); }
+.mid { background: var(--conv); border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; min-height: 212px; box-shadow: inset 0 0 0 1px var(--edge); }
+.bar { height: 56px; display: flex; align-items: center; padding: 0 6px 0 16px; color: var(--secondary); }
+.bar div { flex: 1; color: var(--text); line-height: 1.25; }
+.bar strong { display: block; font-weight: 600; font-size: 14px; }
+.bar div span { color: var(--secondary); }
+.bar > span { width: 34px; height: 40px; display: grid; place-items: center; }
+.comp { margin: 0 14px 12px; height: 46px; border-radius: 18px; background: var(--s); box-shadow: inset 0 0 0 1px var(--edge); display: flex; align-items: center; color: var(--secondary); padding: 0 2px; }
+.comp > span { width: 42px; height: 46px; display: grid; place-items: center; }
+.comp i { flex: 1; font-style: normal; }
+.menu { align-self: start; background: var(--popup); border-radius: 12px; padding: 4px; box-shadow: inset 0 0 0 1px var(--edge), 0 4px 14px rgba(0, 0, 0, .22); }
+.menu > div { height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 10px; border-radius: 8px; }
+.menu > div:first-child { background: var(--hover); }
+.menu > div > span { width: 24px; height: 24px; display: grid; place-items: center; color: var(--secondary); }
+
+.weights { display: grid; grid-template-columns: 170px repeat(3, 1fr); font-size: 12px; }
+.weights > div { padding: 10px 8px; border-top: 1px solid var(--page-line); display: flex; align-items: center; gap: 14px; color: #3a4b5f; }
+.weights > div.h { border-top: 0; color: var(--page-muted); font-weight: 600; padding: 4px 8px; }
+.weights > div.l { color: var(--page-fg); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="l-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="l-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="l-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="l-voice" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M9 9.5v3M12 8.5v5M15 9.5v3"/></symbol>
+  <symbol id="l-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></symbol>
+  <symbol id="l-more" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="2.6"/></symbol>
+  <symbol id="l-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
+  <symbol id="l-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8M9.3 10h.01M14.7 10h.01"/></symbol>
+  <symbol id="l-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+  <symbol id="l-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5zM11.5 13.5L20 4"/></symbol>
+  <symbol id="l-chats" viewBox="0 0 24 24"><path d="M5 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-6l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="l-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol>
+  <symbol id="l-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="l-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="l-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M5.4 18.6l2-2M16.6 7.4l2-2"/></symbol>
+  <symbol id="l-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></symbol>
+  <symbol id="l-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+  <symbol id="l-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9M10 12.5h4"/></symbol>
+  <symbol id="l-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></symbol>
+  <symbol id="l-belloff" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 9-4.2M17.5 11v5l1.5 2H8M10 20.5a2 2 0 0 0 4 0M4 4l16 16"/></symbol>
+  <symbol id="l-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></symbol>
+  <symbol id="l-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="l-reply" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6"/><path d="M4 12h10a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="l-profile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="2.8"/><path d="M6.8 18c1.1-2.2 3-3.3 5.2-3.3s4.1 1.1 5.2 3.3"/></symbol>
+</svg>
+<div class="sheet">
+  <h1>V7 Icons: visual reference</h1>
+  <p>The redesign kept Telegram's icon shapes and changed only their colors. The approved mockup draws thinner outline icons. This sheet puts the real icon files next to an outline set for the icons that are always on screen, so the gain can be weighed against the size of the job.</p>
+
+  <section class="panel">
+    <h2>A. Today's icons and the outline set, one by one</h2>
+    <p class="lead">Left in each pair: the icon file the app ships, at its 100% size. Right: an outline drawing, 22 px with a 1.7 px stroke. The emoji button's circle is painted by code, so it is drawn here as a ring. Names are the files under <code>Telegram/Resources/icons</code>.</p>
+    <div class="pairs light" data-pairs></div>
+  </section>
+
+  <section class="panel">
+    <h2>B. In place: rail, header, composer and menu</h2>
+    <p class="lead">The same four areas with each set, day and night. Sizes and positions are the build's; only the drawings differ.</p>
+    <div class="grid2" data-context></div>
+  </section>
+
+  <section class="panel">
+    <h2>C. Stroke weight and interface scale</h2>
+    <p class="lead">Telegram's icons are bitmaps in three sizes; an outline set would ship as SVG and be drawn at any scale. The weight has to be chosen once for the whole set.</p>
+    <div class="weights" data-weights></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. Size of the job</h2>
+    <p class="lead">Counts are icon files without the 2x and 3x copies, taken from the resource folders.</p>
+    <table data-scope></table>
+  </section>
+</div>
+<script>
+(() => {
+  const res = '../../../../Telegram/Resources/icons/';
+  const lib = '../../../../Telegram/lib_ui/icons/';
+  const set = {
+    menu: ['dialogs/dialogs_menu', 32, 32, 'Main menu'], search: ['top_bar_search', 32, 32, 'Search'], phone: ['top_bar_call', 32, 32, 'Call'], voice: ['top_bar_group_call', 32, 32, 'Video chat'],
+    panel: ['top_bar_profile', 32, 32, 'Info panel'], more: ['title_menu_dots', 8, 20, 'More', lib], clip: ['chat/input_attach', 40, 40, 'Attach'], smile: ['chat/input_smile_face', 40, 40, 'Emoji'],
+    mic: ['chat/input_record', 40, 40, 'Voice message'], send: ['chat/input_send', 24, 24, 'Send'], chats: ['folders/folders_all', 36, 36, 'All chats'], user: ['folders/folders_private', 36, 36, 'Personal'],
+    folder: ['folders/folders_custom', 36, 36, 'Folder'], sliders: ['folders/folders_setup', 36, 36, 'Edit folders'], settings: ['menu/settings', 24, 24, 'Settings'], bookmark: ['menu/saved_messages', 24, 24, 'Saved'],
+    moon: ['menu/night_mode', 24, 24, 'Night mode'], archive: ['menu/archive', 24, 24, 'Archive'], pin: ['menu/pin', 24, 24, 'Pin'], belloff: ['menu/mute', 24, 24, 'Mute'],
+    trash: ['menu/delete', 24, 24, 'Delete'], copy: ['menu/copy', 24, 24, 'Copy'], reply: ['menu/reply', 24, 24, 'Reply'], profile: ['menu/profile', 24, 24, 'Profile'],
+  };
+  const face = (id, scale = 1) => { const [f, w, h, , base] = set[id]; return `<span class="tg" style="width:${w * scale}px;height:${h * scale}px;mask-image:url(${base || res}${f}@3x.png)"></span>`; };
+  const tg = (id, scale = 1) => id !== 'smile' ? face(id, scale) : `<span class="ring" style="width:${40 * scale}px;height:${40 * scale}px">${face(id, scale)}<i style="width:${21 * scale}px;height:${21 * scale}px;border-width:${1.5 * scale}px"></i></span>`;
+  const ln = (id, size = 22, stroke = 1.7) => `<svg class="ln" style="width:${size}px;height:${size}px;stroke-width:${stroke}"><use href="#l-${id}"/></svg>`;
+  const fig = (inner, caption) => `<figure>${inner}<figcaption>${caption}</figcaption></figure>`;
+
+  document.querySelector('[data-pairs]').innerHTML = Object.keys(set).map((id) =>
+    `<div class="pair"><div><span>${tg(id)}</span><span>${ln(id)}</span></div><p>${set[id][3]}<code>${set[id][0]}</code></p></div>`).join('');
+
+  const ctx = (mode, draw) => `<div class="ctx ${mode}">
+    <div class="rail"><span>${draw('menu', 22)}</span><span class="on">${draw('chats', 24)}All</span><span>${draw('user', 24)}Personal</span><span>${draw('folder', 24)}Work</span><span style="margin-top:auto">${draw('sliders', 24)}Edit</span></div>
+    <div class="mid"><div class="bar"><div><strong>Weekend crew</strong><span>5 members, 2 online</span></div><span>${draw('search')}</span><span>${draw('voice')}</span><span>${draw('panel')}</span><span>${draw('more')}</span></div>
+      <div class="comp"><span>${draw('clip')}</span><i>Write a message…</i><span>${draw('smile')}</span><span>${draw('mic')}</span></div></div>
+    <div class="menu">${[['reply', 'Reply'], ['copy', 'Copy text'], ['pin', 'Pin'], ['belloff', 'Mute'], ['trash', 'Delete']].map(([id, t]) => `<div><span>${draw(id, 20)}</span>${t}</div>`).join('')}</div></div>`;
+  const real = (id) => tg(id);
+  document.querySelector('[data-context]').innerHTML = [
+    fig(ctx('light', real), '<span class="tag">today</span><b>Day.</b> Telegram\'s icons in the raised icon colors.'),
+    fig(ctx('light', ln), '<span class="tag prop">proposal</span><b>Day.</b> Outline set, 1.7 px.'),
+    fig(ctx('dark', real), '<span class="tag">today</span><b>Night.</b>'),
+    fig(ctx('dark', ln), '<span class="tag prop">proposal</span><b>Night.</b>'),
+  ].join('');
+
+  const sample = ['search', 'chats', 'clip', 'settings', 'trash'];
+  const scales = [[1, '100%'], [1.25, '125%'], [1.5, '150%']];
+  document.querySelector('[data-weights]').innerHTML = '<div class="h">Set</div>' + scales.map((s) => `<div class="h">${s[1]}</div>`).join('')
+    + [['Today: bitmaps', (id, s) => tg(id, s)], ['Outline, 1.5 px', (id, s) => ln(id, 22 * s, 1.5 * s)], ['Outline, 1.7 px (mockup)', (id, s) => ln(id, 22 * s, 1.7 * s)], ['Outline, 2 px', (id, s) => ln(id, 22 * s, 2 * s)]]
+      .map(([name, draw]) => `<div class="l">${name}</div>` + scales.map((s) => `<div>${sample.map((id) => draw(id, s[0])).join('')}</div>`).join('')).join('');
+
+  const scope = [
+    ['1. Always on screen', '24 here, plus the rest of the 81 folder icons a user can pick for the rail', 'Rail, chat list top, conversation header, composer', 'The visible gain. Needed for the proposal to mean anything.'],
+    ['2. Menus', '306 in <code>menu/</code>', 'Context menus, the main menu, settings rows that reuse them', 'Menus would mix two styles until this is done.'],
+    ['3. Everything else', 'About 750: settings 145, chat 89, info 66, calls 48, dialogs 39, player 39, media viewer 32 and smaller folders', 'Settings, profiles, calls, media viewer, payments', 'Could stay as is for a long time; these screens are opaque layers with their own look.'],
+    ['Whole set', '1,153 files: 820 PNG and 333 SVG', '', 'Upstream adds and changes icons every release, so each merge brings new ones in Telegram\'s style.'],
+  ];
+  document.querySelector('[data-scope]').innerHTML = '<tr><th>Tier</th><th>Icons</th><th>Where</th><th>Note</th></tr>'
+    + scope.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

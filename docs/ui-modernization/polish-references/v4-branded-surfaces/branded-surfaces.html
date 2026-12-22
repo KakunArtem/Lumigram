@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V4 Branded Surfaces Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f;
+  --brand: linear-gradient(100deg, #3ee6d6 0%, #86d2ee 30%, #a9bdf2 58%, #ae96f2 82%, #a96af0 100%); --ink: #0f1c26; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+figure { margin: 0; }
+figcaption { margin-top: 4px; font-size: 12px; color: var(--page-muted); }
+figcaption b { color: var(--page-fg); font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 14px; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--page-line); vertical-align: middle; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+
+.light { --conv: rgba(233, 238, 245, .79); --popup: rgba(255, 255, 255, .97); --s: #ffffff; --text: #132335; --secondary: #3a4b5f; --accent: #004a8f; --edge: rgba(19, 35, 53, .10); --glow: .22; }
+.dark { --conv: rgba(27, 40, 56, .81); --popup: rgba(35, 49, 65, .97); --s: #233141; --text: #f2f6fb; --secondary: #c2cfdd; --accent: #9ad3ff; --edge: rgba(242, 246, 251, .10); --glow: .26; }
+.wall { background: conic-gradient(from 218deg at 78% 54%, #122b5b 0deg, #2860a2 11deg, #78b6eb 25deg, #142d5f 40deg, #386fb5 52deg, #b9d4ec 64deg, #162f63 67deg, #1b4582 76deg, #7eb6de 93deg, #132c5b 108deg, #1c3d77 190deg, #122b5b 360deg); }
+.app { font: 13px/1.38 "App Sans", "Segoe UI", sans-serif; color: var(--text); }
+
+.shot { width: 561px; height: 438px; border-radius: 6px; display: block; }
+.win { width: 802px; height: 626px; zoom: .7; position: relative; overflow: hidden; border-radius: 9px; }
+.win .mat { position: absolute; inset: 0; background: var(--conv); backdrop-filter: blur(32px) saturate(1.45); }
+.win .blob { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(90px); opacity: var(--glow); }
+.win .caps { position: absolute; right: 0; top: 0; display: flex; color: var(--secondary); }
+.win .caps span { width: 36px; height: 24px; display: grid; place-items: center; font-size: 12px; }
+.card { position: absolute; left: 187px; top: 136px; width: 428px; padding: 30px 24px 28px; border-radius: 12px; background: var(--popup); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; }
+.logo { position: relative; width: 104px; height: 104px; margin: 0 auto 10px; }
+.logo::before { content: ""; position: absolute; inset: 6px; border-radius: 30%; background: var(--brand); filter: blur(22px); opacity: .55; }
+.logo img { position: relative; width: 104px; height: 104px; display: block; }
+.card h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+.card p { margin: 0 0 30px; font-size: 15px; line-height: 1.6; color: var(--secondary); }
+.cta { width: 300px; height: 42px; margin: 0 auto; display: grid; place-items: center; border-radius: 4px; font-size: 14px; font-weight: 600; background: var(--brand); color: var(--ink); }
+.goes { height: 438px; padding: 16px 18px; border-radius: 6px; border: 1px solid var(--page-line); background: #f7f9fb; font-size: 12px; }
+.goes h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.goes ul { margin: 0 0 14px; padding-left: 18px; color: var(--page-muted); }
+.goes li { margin: 3px 0; }
+.goes b { color: var(--page-fg); font-weight: 600; }
+
+.pane { position: relative; height: 230px; border-radius: 8px; overflow: hidden; padding: 12px; }
+.pane .conv { position: absolute; inset: 12px; border-radius: 14px; background: var(--conv); backdrop-filter: blur(32px) saturate(1.45); box-shadow: inset 0 0 0 1px var(--edge); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.hint { padding: 3px 12px; border-radius: 12px; font-weight: 600; color: var(--secondary); background: color-mix(in srgb, var(--s) 80%, transparent); box-shadow: inset 0 0 0 1px var(--edge); }
+.glyph { position: relative; width: 72px; height: 72px; }
+.glyph svg { position: relative; width: 72px; height: 72px; display: block; }
+.glyph::before { content: ""; position: absolute; inset: 4px; background: var(--brand); filter: blur(20px); opacity: .45; border-radius: 40%; }
+
+.aboutwrap { height: 410px; border-radius: 8px; display: grid; place-items: center; background: rgba(8, 16, 28, .5); }
+.aboutwrap.wall { background-blend-mode: normal; }
+.about { width: 320px; border-radius: 8px; background: var(--popup); color: var(--text); box-shadow: 0 12px 36px rgba(0, 0, 0, .3); padding: 20px 22px 10px; font: 13px/1.5 "App Sans", "Segoe UI", sans-serif; }
+.about h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.about .ver { color: var(--accent); margin-bottom: 12px; display: block; }
+.about p { margin: 0 0 10px; }
+.about a { color: var(--accent); }
+.about .done { text-align: right; padding-top: 4px; }
+.about .done span { display: inline-grid; place-items: center; height: 36px; padding: 0 16px; color: var(--accent); font-weight: 600; }
+.about .brandhead { text-align: center; margin: -2px 0 14px; }
+.about .brandhead .logo { width: 76px; height: 76px; margin-bottom: 4px; }
+.about .brandhead .logo img { width: 76px; height: 76px; }
+.about .brandhead h3 { font-size: 20px; }
+.about .brandhead .pillver { display: inline-block; margin-top: 6px; padding: 1px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-size: 12px; font-weight: 600; }
+
+.btnrow { display: flex; gap: 6px; }
+.btn { width: 190px; height: 42px; display: grid; place-items: center; border-radius: 4px; font: 600 14px "App Sans", "Segoe UI", sans-serif; }
+.swbg { display: inline-flex; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6d6"/><stop offset=".3" stop-color="#86d2ee"/><stop offset=".58" stop-color="#a9bdf2"/><stop offset=".82" stop-color="#ae96f2"/><stop offset="1" stop-color="#a96af0"/></linearGradient></defs>
+  <symbol id="glyph" viewBox="0 0 72 72"><path d="M26 16v36h24" fill="none" stroke="url(#brand)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="sheet">
+  <h1>V4 Branded surfaces: visual reference</h1>
+  <p>The app is Lumigram, but the places that introduce it still carry Telegram's paper plane or no mark at all. This proposal gives three low-traffic surfaces the app's own mark and gradient: the sign-in start step, the empty conversation area and the About box. Everyday chrome is untouched.</p>
+
+  <section class="panel">
+    <h2>A. Sign-in start step</h2>
+    <p class="lead">The left image is a capture of the installed build (7.4.5 beta 11) started with an empty profile. The proposal drops the blue cover: the window material shows two soft glows in the icon's colors, and the card holds the mark, the same texts and one gradient button. Drawn at 70%.</p>
+    <div class="grid2" data-start></div>
+  </section>
+
+  <section class="panel">
+    <h2>B. Empty conversation area</h2>
+    <p class="lead">With no chat open the panel shows one service pill. The proposal puts the mark's glyph above it, drawn in the icon gradient with a soft halo. Nothing is clickable and nothing moves.</p>
+    <div class="grid2" data-empty></div>
+  </section>
+
+  <section class="panel">
+    <h2>C. About box</h2>
+    <p class="lead">Today's box is drawn from its strings, not captured. The proposal adds a centered head: the mark, the name and the version as a pill that stays the same link. Texts, links and the button are unchanged.</p>
+    <div class="grid3" data-about></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. The gradient button and where the brand may appear</h2>
+    <p class="lead">Contrast is computed for the label against the fill; the gradient is checked at its lightest and darkest stop.</p>
+    <table data-rules></table>
+  </section>
+</div>
+<script>
+(() => {
+  const icon = '../../../../Telegram/Resources/art/icon256.png';
+  const fig = (inner, caption) => `<figure>${inner}<figcaption>${caption}</figcaption></figure>`;
+  const win = (mode) => `<div class="win wall app ${mode}"><div class="mat"></div>
+    <i class="blob" style="left:-170px;top:-190px;background:#3ee6d6"></i><i class="blob" style="right:-150px;bottom:-230px;background:#a96af0"></i>
+    <div class="caps"><span>—</span><span>☐</span><span>✕</span></div>
+    <div class="card"><div class="logo"><img src="${icon}" alt=""></div><h3>Lumigram</h3><p>Welcome to Lumigram, an unofficial Telegram app.<br>It's fast and secure.</p><div class="cta">Start Messaging</div></div>
+  </div>`;
+  document.querySelector('[data-start]').innerHTML = [
+    fig('<img class="shot" src="today-start.jpg" alt="">', '<span class="tag">today</span><b>Capture.</b> The cover with the paper plane, then the card. The grey is the window material, which a background capture shows flat.'),
+    fig(win('light'), '<span class="tag prop">proposal</span><b>Day.</b> No cover; the mark with its halo, the gradient button with dark text.'),
+    fig(win('dark'), '<span class="tag prop">proposal</span><b>Night.</b> The same card on the night material.'),
+    fig(`<div class="goes"><h3>What the proposal stops using</h3><ul>
+      <li>The cover painting in <code>intro_step.cpp</code> for the one step built with <code>hasCover</code>: the gradient, both cloud strips and the plane.</li>
+      <li>Icons <code>intro_plane_trace</code>, <code>intro_plane_inner</code>, <code>intro_plane_outer</code>, <code>intro_plane_top</code>, <code>intro_left</code>, <code>intro_right</code>.</li>
+      <li>Palette keys <code>introCoverTopBg</code>, <code>introCoverBottomBg</code>, <code>introCoverIconsFg</code> and the four <code>introCoverPlane*</code> keys stay defined, so themes that set them still load; they are no longer read.</li></ul>
+      <h3>What stays</h3><ul>
+      <li>The card: <code>Window::SoftPanels::PaintCard</code>, 12 px, the Popup role, and its padding <code>introSoftPanelsCard</code>.</li>
+      <li>Title 22 px semibold, description 15 px and the 300 × 42 button.</li>
+      <li>Every other step: only the start step has a cover.</li></ul>
+      <h3>Open</h3><ul>
+      <li><b>Scope.</b> The same step is used without Soft Panels and on other platforms. Replace the cover everywhere, or only under Soft Panels?</li>
+      <li><b>Chosen app icon.</b> Settings offer 20 icons. The mark here is the default one; following the chosen icon is possible but not drawn.</li></ul></div>`, 'Notes for the plan.'),
+  ].join('');
+
+  const empty = (mode, withGlyph) => `<div class="pane wall app ${mode}"><div class="conv">${withGlyph ? '<div class="glyph"><svg><use href="#glyph"/></svg></div>' : ''}<div class="hint">Select a chat to start messaging</div></div></div>`;
+  document.querySelector('[data-empty]').innerHTML = [
+    fig(empty('light', false), '<span class="tag">today</span><b>Day.</b> The service pill alone, centered.'),
+    fig(empty('light', true), '<span class="tag prop">proposal</span><b>Day.</b> A 72 px glyph above the pill.'),
+    fig(empty('dark', false), '<span class="tag">today</span><b>Night.</b>'),
+    fig(empty('dark', true), '<span class="tag prop">proposal</span><b>Night.</b> The gradient is light enough to keep its shape on the night panel.'),
+  ].join('');
+
+  const texts = `<p>Unofficial free messaging app based on <a>Telegram API</a><br>for speed and security.</p><p>This software is licensed under <a>GNU GPL</a> version 3.<br>Source code is available on <a>GitHub</a>.</p><p>Visit the <a>Telegram FAQ</a> for more info.</p><div class="done"><span>Close</span></div>`;
+  const about = (mode, branded) => `<div class="aboutwrap wall"><div class="about ${mode}">${branded
+    ? `<div class="brandhead"><div class="logo"><img src="${icon}" alt=""></div><h3>Lumigram</h3><span class="pillver">version 7.4.7 x64</span></div>`
+    : '<h3>Lumigram</h3><span class="ver">version 7.4.7 x64</span>'}${texts}</div></div>`;
+  document.querySelector('[data-about]').innerHTML = [
+    fig(about('light', false), '<span class="tag">today</span><b>Day.</b> Title, version link and three paragraphs.'),
+    fig(about('light', true), '<span class="tag prop">proposal</span><b>Day.</b>'),
+    fig(about('dark', true), '<span class="tag prop">proposal</span><b>Night.</b>'),
+  ].join('');
+
+  const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + .05) / (y + .05)).toFixed(2); };
+  const rows = [
+    ['<span class="tag">today</span>Start button', '<div class="btn" style="background:#40a7e3;color:#fff">Start Messaging</div>', `White on <code>activeButtonBg</code> #40a7e3: <b>${ratio('#ffffff', '#40a7e3')}:1</b>, below 4.5:1`, 'Every primary button in the default day theme'],
+    ['<span class="tag prop">proposal</span>Brand button', '<div class="btn" style="background:var(--brand);color:var(--ink)">Start Messaging</div>', `Ink #0f1c26 on #3ee6d6: <b>${ratio('#0f1c26', '#3ee6d6')}:1</b>; on #a96af0: <b>${ratio('#0f1c26', '#a96af0')}:1</b>`, 'Sign-in start step only: one button in the app'],
+    ['Mark with halo', `<span class="swbg" style="background:#e9eef5"><span class="logo" style="width:42px;height:42px;margin:0"><img src="${icon}" style="width:42px;height:42px" alt=""></span></span>`, 'The app icon over a blurred copy of the gradient at 55%', 'Sign-in start step, About box'],
+    ['Glyph', '<span class="swbg" style="background:#1b2838"><svg width="42" height="42"><use href="#glyph"/></svg></span>', 'The icon\'s letter alone, in the gradient', 'Empty conversation area'],
+    ['Never', '', 'No gradient or mark in the title bar, chat list, conversation header, composer, menus, settings rows or notifications', 'These follow the theme\'s accent, so cloud and custom themes keep control'],
+  ];
+  document.querySelector('[data-rules]').innerHTML = '<tr><th>Element</th><th>Sample</th><th>Colors and contrast</th><th>Where</th></tr>'
+    + rows.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

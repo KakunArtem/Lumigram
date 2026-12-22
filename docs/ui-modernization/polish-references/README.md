@@ -1,0 +1,75 @@
+# Visual polish references
+
+Date: 2026-12-22. Status: proposals. The [polish plan](../polish-plan.md)
+orders them into workstreams; none has its own plan yet, and none changes a
+recorded user decision.
+
+The [component references](../component-references/README.md) pinned what
+each planned component had to build. These sheets come after the plans: the
+build is stable, and each sheet shows one way to raise its visual quality, next
+to how the app looks today. They follow the same form: a standalone HTML sheet,
+its screenshot, and a record of what the sheet pins and what was found while
+drawing it.
+
+| ID | Proposal | Reference | Size | Needs from the user |
+| --- | --- | --- | --- | --- |
+| V1 | Depth and edges | [depth and edges](v1-depth-edges/README.md) | Small: painting only | The composer shadow option; highlight yes or no |
+| V2 | Shape scale | [shape scale](v2-shape-scale/README.md) | Small: style values | Minimal, full, or leave as is |
+| V3 | Motion | [motion](v3-motion/README.md) | Medium: one new animation, two curves | Which of the three to build |
+| V4 | Branded surfaces | [branded surfaces](v4-branded-surfaces/README.md) | Medium: three screens | Scope across platforms; the mark and the chosen app icon |
+| V5 | Ambient color | [ambient color](v5-ambient-color/README.md) | Medium, with a readability risk | Whether to pursue it at all |
+| V6 | Header and heading | [header and heading](v6-header-heading/README.md) | Small for the header picture | Picture in the header; heading or not |
+| V7 | Icons | [icons](v7-icons/README.md) | Large if taken whole | Rail icons only, or nothing |
+| V8 | Buttons | [buttons](v8-buttons/README.md) | Small for the corner, medium for sizes | Built: option 2, 10 px. [Record](../checks/polish-buttons.md). Open: the user's look |
+
+## User feedback
+
+- 2026-12-22: after seeing V1 to V7 the user said they like all of the ideas.
+  That approves the directions. It does not choose between the options inside
+  a sheet, which are listed in the last column above.
+- 2026-12-22: the user asked to add a redesign of the buttons: softer, maybe
+  smaller, not big and empty. V8 is the reference for it.
+- 2026-12-22: for V8 the user chose option 2 with 10 px corners.
+- 2026-12-22: the user asked for a high-level implementation plan with these
+  references linked. It is the [polish plan](../polish-plan.md).
+
+## Where the ideas came from
+
+The user supplied five galleries as examples on 2026-12-22: Scrolltide, Scroll
+Shaders, Footer.design, CTA.gallery and Refero Styles. They are collections for
+websites, so most of their content does not apply to a native chat window.
+What was taken from them:
+
+- Refero Styles publishes product styles as a written token list. V2 does the
+  same for the fork's radii and insets, and V1 for elevation. Its Linear style
+  describes hairline borders carrying elevation instead of heavy shadows, which
+  is the idea behind V1's top highlight.
+- Scroll Shaders is a catalog of grain and mesh gradient backgrounds that
+  pause off screen and show a still frame under reduced motion. V5 takes the
+  background idea and those two rules.
+- CTA.gallery and Footer.design collect primary buttons and large-type brand
+  moments. V4 applies that to the three screens that introduce the app. Only
+  the galleries' category names could be read, not their images.
+- Scrolltide's scroll-driven 3D pages have no counterpart here. V3 covers
+  motion from the app's own needs instead.
+
+## How the sheets were made
+
+- Each sheet is one HTML file with its styles and script inline. App text is
+  drawn in the bundled Open Sans, loaded from `Telegram/lib_ui/fonts`, and V7
+  loads the real icon files from `Telegram/Resources/icons`, so the sheets need
+  the checkout around them.
+- Screenshots were rendered at 100% by headless Chrome on Windows, 1240 px
+  wide.
+- Colors are the readable mockup's tokens, as in the component references.
+  "Today" columns are drawn from the style values unless a caption says
+  capture. The one capture is the sign-in start step in V4.
+- The sheets use CSS blur to stand in for Acrylic. They do not show how the
+  native material composes; judge that in a real window.
+
+## Not drawn
+
+The final record lists two contrast failures that are not material failures:
+the main menu icon over a black desktop (2.38:1) and the outgoing bubble's
+time and link in the Cozy Blue V2 cloud theme (2.73:1 and 3.17:1). They need
+the theme's colors, which are not in the checkout, so no sheet covers them.

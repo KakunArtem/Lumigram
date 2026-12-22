@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V8 Buttons Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+figcaption { margin-top: 4px; font-size: 12px; color: var(--page-muted); }
+figcaption b { color: var(--page-fg); font-weight: 600; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; }
+.grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 14px; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--page-line); vertical-align: middle; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+td.chg { color: var(--mark); font-weight: 600; }
+.colhead { font-size: 12px; font-weight: 600; margin: 0 0 6px; }
+
+/* Button colors are the default day palette and the night theme's; surfaces are the mockup's tokens. */
+.light { --card: #ffffff; --panel: #e3eaf2; --text: #132335; --secondary: #3a4b5f; --edge: rgba(19, 35, 53, .12); --field: #f1f4f8;
+  --fill: #40a7e3; --fill-over: #39a5db; --on-fill: #ffffff; --link: #168acd; --link-over: #e3f1fa; --danger: #d14e4e; --danger-over: #fcdfde; --tint: 14%; --tint-over: 22%; --dim: #f1f1f1; }
+.dark { --card: #233141; --panel: #1e2c3d; --text: #f2f6fb; --secondary: #c2cfdd; --edge: rgba(242, 246, 251, .12); --field: #1b2838;
+  --fill: #2f6ea5; --fill-over: #3476ab; --on-fill: #ffffff; --link: #6ab2f2; --link-over: #1d2a39; --danger: #ec3942; --danger-over: rgba(89, 42, 42, .39); --tint: 20%; --tint-over: 28%; --dim: #232e3c; }
+.stage { border-radius: 8px; padding: 18px 12px; display: grid; place-items: center; flex: 1; overflow: hidden; background: #c9d6e6; font: 13px/1.38 "App Sans", "Segoe UI", sans-serif; color: var(--text); }
+.stage.dark { background: #14202e; }
+.card { background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--edge), 0 6px 18px rgba(0, 0, 0, .14); text-align: center; }
+.box { background: var(--card); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); width: 320px; text-align: left; }
+
+.b { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+/* today */
+.t-fill { height: 34px; padding: 0 17px; border-radius: 4px; background: var(--fill); color: var(--on-fill); }
+.t-big { height: 42px; border-radius: 6px; font-size: 14px; padding: 0; }
+.t-wide { height: 44px; padding: 0; width: 100%; }
+.t-text { height: 34px; padding: 0 15px; border-radius: 4px; color: var(--link); font-size: 14px; }
+.t-text.over { background: var(--link-over); }
+.t-danger { color: var(--danger); }
+.t-danger.over { background: var(--danger-over); }
+/* proposal */
+.same, .small { --br: 10px; }
+.pill { --br: 999px; }
+.p-fill { height: var(--h, 32px); padding: 0 var(--pad, 16px); border-radius: var(--br); background: var(--fill); color: var(--on-fill); min-width: 72px; }
+.p-fill.over { background: var(--fill-over); }
+.p-tonal { height: var(--h, 32px); padding: 0 var(--pad, 16px); border-radius: var(--br); background: color-mix(in srgb, var(--link) var(--tint), transparent); color: var(--link-strong, var(--link)); min-width: 72px; }
+.p-tonal.over { background: color-mix(in srgb, var(--link) var(--tint-over), transparent); }
+.p-text { height: var(--h, 32px); padding: 0 12px; border-radius: var(--br); color: var(--link); }
+.p-text.over { background: color-mix(in srgb, var(--link) var(--tint), transparent); }
+.p-danger { height: var(--h, 32px); padding: 0 var(--pad, 16px); border-radius: var(--br); background: color-mix(in srgb, var(--danger) var(--tint), transparent); color: var(--danger-strong, var(--danger)); min-width: 72px; }
+.p-danger.over { background: color-mix(in srgb, var(--danger) var(--tint-over), transparent); }
+.p-big { --h: 36px; --pad: 24px; font-size: 14px; min-width: 160px; }
+.b.box14 { font-size: 14px; }
+.b.off { background: var(--dim); color: color-mix(in srgb, var(--secondary) 55%, transparent); }
+.b.focus { outline: 2px solid var(--link); outline-offset: 2px; }
+.b.press { filter: brightness(.92); transform: translateY(.5px); }
+
+/* contexts */
+.signin { padding: 22px 36px 20px; }
+.signin h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+.signin p { margin: 0 0 40px; font-size: 15px; color: var(--secondary); line-height: 24px; white-space: nowrap; }
+.lock { width: 273px; padding: 22px 24px 20px; }
+.lock h3 { margin: 0 0 14px; font-size: 17px; font-weight: 600; }
+.lock .field { height: 36px; border-radius: 6px 6px 0 0; background: var(--field); border-bottom: 2px solid var(--link); margin-bottom: 18px; display: grid; place-items: center; letter-spacing: 4px; color: var(--secondary); }
+.box .body { padding: 20px 22px 8px; }
+.box .body strong { display: block; font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.box .body span { color: var(--secondary); font-size: 14px; }
+.box .btns { display: flex; justify-content: flex-end; padding: 10px 10px 10px 6px; gap: 0; }
+.small .box .btns, .pill .box .btns { gap: 6px; padding: 10px 12px 12px; }
+.box .wall { height: 92px; margin: 0; border-radius: 8px 8px 0 0; background: linear-gradient(135deg, #9cc3e8, #cbb9e6 60%, #f0c8cf); }
+.box .single { padding: 16px 24px; display: flex; justify-content: center; }
+.strip { width: 348px; border-radius: 0 0 14px 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); }
+.strip .msgs { height: 54px; padding: 12px 16px 0; }
+.strip .msgs i { display: inline-block; font-style: normal; padding: 6px 11px; border-radius: 14px 14px 14px 5px; background: var(--card); }
+.strip .act { height: 46px; display: grid; place-items: center; color: var(--link); font-weight: 600; }
+
+.zoomrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.zoomrow .cell { background: #c9d6e6; border-radius: 8px; height: 216px; display: grid; place-items: center; font-family: "App Sans", "Segoe UI", sans-serif; }
+.zoomrow .cell > div { zoom: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; padding: 8px 10px; border-radius: 8px; }
+.states { display: grid; grid-template-columns: 96px repeat(5, 1fr); align-items: center; gap: 10px 8px; padding: 14px 16px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); font-family: "App Sans", "Segoe UI", sans-serif; color: var(--secondary); font-size: 12px; }
+.states > span.h { font-weight: 600; }
+.ok { color: #1f7a3a; font-weight: 600; } .bad { color: #b42318; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>V8 Buttons: visual reference</h1>
+  <p>Buttons are still upstream's: 4 px corners, 34 to 44 px tall, and the main ones stretched to the full width of their card, so a short label sits in a long bar of color. This sheet shows them softer (rounder, with tinted fills instead of solid or bare text) and smaller (lower, and only as wide as the label needs).</p>
+
+  <section class="panel">
+    <h2>A. In place: today, softer, softer and smaller</h2>
+    <p class="lead">Five places a button is the main thing on screen, at 100% except the sign-in card. The middle column changes only corners and fills; the right column also lowers the buttons and stops stretching them. Colors are the default day theme's.</p>
+    <div class="grid3" style="margin-bottom:4px"><p class="colhead"><span class="tag">today</span>Upstream's sizes and corners</p><p class="colhead"><span class="tag prop">option 1</span>Softer: 10 px corners, tinted fills, same sizes</p><p class="colhead"><span class="tag prop">option 2</span>Softer and smaller: 32 and 36 px, as wide as the label</p></div>
+    <div class="grid3" data-contexts></div>
+  </section>
+
+  <section class="panel">
+    <h2>B. Option 2 at night</h2>
+    <p class="lead">Four of the same places with the night theme's button colors, at 100%.</p>
+    <div class="grid4" data-night></div>
+  </section>
+
+  <section class="panel">
+    <h2>C. How round</h2>
+    <p class="lead">A filled and a tinted button at 200% with each corner. The theme editor's Save button is already a full pill (<code>themeEditorSoftSave</code>, radius 20), so the fork has one precedent for the last column.</p>
+    <div class="zoomrow" data-round></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. States and contrast</h2>
+    <p class="lead">Option 2's three kinds of button in each state. The contrast is the label against its own fill, computed in this sheet with the default palettes; a cloud theme brings its own colors. A tint darkens the ground under the label, so a tinted button's label is moved toward the text color, in steps of 5%, until it reaches 4.5:1 on the hovered tint.</p>
+    <div class="grid3" style="grid-template-columns:1fr 1fr" data-states></div>
+    <table data-contrast style="margin-top:12px"></table>
+  </section>
+
+  <section class="panel">
+    <h2>E. Sizes, and where each value lives</h2>
+    <table data-sizes></table>
+  </section>
+</div>
+<script>
+(() => {
+  const fig = (inner, caption) => `<figure>${inner}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  const stage = (mode, kind, inner) => `<div class="stage ${mode} ${kind}">${inner}</div>`;
+
+  // kind: today | same | small | pill
+  const big = (kind, label, width) => kind === 'today' ? `<span class="b t-fill t-big" style="width:${width}px">${label}</span>`
+    : kind === 'same' ? `<span class="b p-fill" style="--h:42px;width:${width}px;font-size:14px">${label}</span>`
+    : `<span class="b p-fill p-big">${label}</span>`;
+  const signin = (kind) => `<div class="card signin"><h3>Lumigram</h3><p>Welcome to Lumigram, an unofficial Telegram app.<br>It's fast and secure.</p>${big(kind, 'Start Messaging', 300)}</div>`;
+  const lock = (kind) => `<div class="card lock"><h3>Enter your local passcode</h3><div class="field">••••</div>${big(kind, 'Submit', 225)}</div>`;
+  const confirm = (kind) => `<div class="box"><div class="body"><strong>Delete chat</strong><span>Are you sure you want to delete all message history with Maya?</span></div><div class="btns">${
+    kind === 'today' ? '<span class="b t-text">Cancel</span><span class="b t-text t-danger over">Delete</span>'
+    : kind === 'same' ? '<span class="b p-text box14" style="--h:34px;padding:0 15px">Cancel</span><span class="b p-danger box14" style="--h:34px">Delete</span>'
+    : '<span class="b p-text box14">Cancel</span><span class="b p-danger box14">Delete</span>'}</div></div>`;
+  const wide = (kind) => `<div class="box"><div class="wall"></div><div class="single">${
+    kind === 'today' ? '<span class="b t-fill t-wide">Apply For This Chat</span>'
+    : kind === 'same' ? '<span class="b p-fill" style="--h:44px;width:100%">Apply For This Chat</span>'
+    : '<span class="b p-fill p-big" style="font-size:13px">Apply For This Chat</span>'}</div></div>`;
+  const strip = (kind) => `<div class="strip"><div class="msgs"><i>New episode is out.</i></div><div class="act">${
+    kind === 'today' ? 'Join Channel' : kind === 'same' ? '<span class="b p-tonal" style="--h:34px;--pad:22px">Join Channel</span>' : '<span class="b p-tonal" style="--pad:20px">Join Channel</span>'}</div></div>`;
+
+  const rows = [
+    [(kind) => `<div style="zoom:.8">${signin(kind)}</div>`, ['<b>Sign-in, drawn at 80%.</b> 300 × 42, 6 px corners; the label fills about a third of it.', '<b>Sign-in, at 80%.</b> 300 × 42, 10 px corners.', '<b>Sign-in, at 80%.</b> 36 px high, label plus 24 px each side, at least 160 px.']],
+    [lock, ['<b>Lock.</b> 225 × 42, the width of the field.', '<b>Lock.</b> 225 × 42, 10 px corners.', '<b>Lock.</b> 36 px, at least 160 px, centered under the field.']],
+    [confirm, ['<b>Box.</b> Two bare labels, 34 px; the red one is shown hovered, which is the only time a shape appears.', '<b>Box.</b> The confirming button has a tint at rest; Cancel stays a label.', '<b>Box.</b> 32 px with a 6 px gap.']],
+    [wide, ['<b>Single action.</b> 44 px across the whole box.', '<b>Single action.</b> Same size, 10 px corners.', '<b>Single action.</b> 36 px, centered.']],
+    [strip, ['<b>Conversation action.</b> A 46 px strip with a bare label; under Soft Panels it has no fill, at rest or hovered.', '<b>Conversation action.</b> A tinted capsule around the label; the whole strip still takes the click.', '<b>Conversation action.</b> The capsule at 32 px.']],
+  ];
+  document.querySelector('[data-contexts]').innerHTML = rows.map(([draw, caps]) =>
+    ['today', 'same', 'small'].map((kind, n) => fig(stage('light', kind, draw(kind)), caps[n])).join('')).join('');
+
+  document.querySelector('[data-night]').innerHTML = [
+    fig(stage('dark', 'small', signin('small')), '<span class="tag prop">option 2</span>Sign-in.'),
+    fig(stage('dark', 'small', lock('small')), '<span class="tag prop">option 2</span>Lock.'),
+    fig(stage('dark', 'small', confirm('small')), '<span class="tag prop">option 2</span>Box.'),
+    fig(stage('dark', 'small', strip('small')), '<span class="tag prop">option 2</span>Conversation action.'),
+  ].join('');
+
+  const pair = '<span class="b p-fill">Send</span><span class="b p-tonal">Save</span>';
+  document.querySelector('[data-round]').innerHTML = [
+    ['4 px', 'today', `<div class="light"><span class="b t-fill">Send</span><span class="b t-text over">Save</span></div>`, 'Today; the light button is shown hovered.'],
+    ['6 px', '', `<div class="light" style="--br:6px">${pair}</div>`, 'The shape scale\'s earlier value for buttons.'],
+    ['8 px', '', `<div class="light" style="--br:8px">${pair}</div>`, 'The box\'s own corner.'],
+    ['10 px', 'prop', `<div class="light" style="--br:10px">${pair}</div>`, 'Suggested: the radius of rows, pills and bars.'],
+    ['Pill', '', `<div class="light" style="--br:999px">${pair}</div>`, 'Softest; reads as a chip beside the 10 px rows.'],
+  ].map(([name, tag, inner, cap]) => fig(`<div class="cell">${inner}</div>`, `${tag ? `<span class="tag ${tag === 'prop' ? 'prop' : ''}">${tag === 'prop' ? 'suggested' : tag}</span>` : ''}<b>${name}.</b> ${cap}`)).join('');
+
+  const states = (mode) => `<div class="states ${mode} small"><span></span>${['Rest', 'Hover', 'Pressed', 'Keyboard focus', 'Disabled'].map((s) => `<span class="h">${s}</span>`).join('')}
+    ${[['Filled', 'p-fill', 'Send'], ['Tinted', 'p-tonal', 'Save'], ['Label', 'p-text', 'Cancel'], ['Tinted, red', 'p-danger', 'Delete']].map(([name, cls, label]) =>
+      `<span class="h">${name}</span>` + ['', 'over', 'over press', 'focus', 'off'].map((st) => `<span><span class="b ${cls} ${st}">${label}</span></span>`).join('')).join('')}</div>`;
+  document.querySelector('[data-states]').innerHTML = fig(states('light'), '<b>Day.</b> The label kind has no shape at rest and takes the tint when hovered.') + fig(states('dark'), '<b>Night.</b> Tints are 20% and 28% of the label color.');
+
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
+  const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const show = (r) => `<span class="${r >= 4.5 ? 'ok' : 'bad'}">${r.toFixed(2)}:1</span>`;
+  const day = { card: hex('#ffffff'), fill: hex('#40a7e3'), on: hex('#ffffff'), link: hex('#168acd'), danger: hex('#d14e4e'), t: .14, over: .22, ink: hex('#000000') };
+  const night = { card: hex('#233141'), fill: hex('#2f6ea5'), on: hex('#ffffff'), link: hex('#6ab2f2'), danger: hex('#ec3942'), t: .20, over: .28, ink: hex('#ffffff') };
+  const toHex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const strong = (p, key) => { const ground = mix(p[key], p.card, p.over); for (let k = 0; k <= 20; k++) { const c = mix(p.ink, p[key], k * .05); if (ratio(c, ground) >= 4.5) return { c, k: k * 5 }; } return { c: p.ink, k: 100 }; };
+  for (const [cls, p] of [['light', day], ['dark', night]]) { p.linkStrong = strong(p, 'link'); p.dangerStrong = strong(p, 'danger'); }
+  document.head.insertAdjacentHTML('beforeend', `<style>${[['light', day], ['dark', night]].map(([cls, p]) => `.${cls}{--link-strong:${toHex(p.linkStrong.c)};--danger-strong:${toHex(p.dangerStrong.c)}}`).join('')}</style>`);
+  const line = (name, f, note) => `<tr><td><b>${name}</b></td><td>${show(f(day))}${note ? ' ' + note(day) : ''}</td><td>${show(f(night))}${note ? ' ' + note(night) : ''}</td></tr>`;
+  document.querySelector('[data-contrast]').innerHTML = '<tr><th>Label on</th><th>Day</th><th>Night</th></tr>'
+    + line('Filled: white on the button color (today and proposal)', (p) => ratio(p.on, p.fill))
+    + line('Label: the link color on the box (today and proposal)', (p) => ratio(p.link, p.card))
+    + line('Tinted, label color left as it is: on the hovered tint', (p) => ratio(p.link, mix(p.link, p.card, p.over)))
+    + line('Tinted, label moved toward the text color (proposal)', (p) => ratio(p.linkStrong.c, mix(p.link, p.card, p.over)), (p) => `${toHex(p.linkStrong.c)}, ${p.linkStrong.k}%`)
+    + line('Tinted red, label color left as it is: on the hovered tint', (p) => ratio(p.danger, mix(p.danger, p.card, p.over)))
+    + line('Tinted red, label moved toward the text color (proposal)', (p) => ratio(p.dangerStrong.c, mix(p.danger, p.card, p.over)), (p) => `${toHex(p.dangerStrong.c)}, ${p.dangerStrong.k}%`);
+
+  const sizes = [
+    ['Corner radius', '4 (sign-in 6)', '10', 'One toolkit value, <code>buttonRadius</code>, used by every button that sets none of its own and read in 21 places in code.'],
+    ['Default height', '34', '32', '<code>defaultActiveButton</code>; the 120 button styles inherit it unless they set their own.'],
+    ['Default side padding', '17 (box buttons 15)', '16 (labels 12)', 'The negative <code>width</code> of the same styles: label width plus the value.'],
+    ['Large height', '40 to 52 in 28 styles', '36', 'Each style sets its own; sign-in and lock share <code>introNextButton</code>.'],
+    ['Large width', '300 sign-in, 225 lock, full width elsewhere', 'Label plus 24 each side, at least 160', 'Fixed widths are style values. Full width is set in code: 47 calls to <code>setFullWidth</code>.'],
+    ['Smallest width', 'None', '72', 'So "OK" is not a dot.'],
+    ['Label', '13 px semibold; 14 px in boxes and on large buttons', 'Unchanged', ''],
+    ['Tinted fill', 'None: buttons are solid or bare labels', 'Label color at 14% day, 20% night; 22% and 28% hovered; label darkened or lightened to 4.5:1', 'A resting fill for the light button styles; needs new palette entries with fallbacks, or colors computed from the label color.'],
+    ['Conversation action', '46 px strip, no fill under Soft Panels', 'A tinted capsule drawn inside the same strip', '<code>softPanelsComposeButton</code>; the strip keeps its size and click area.'],
+  ];
+  document.querySelector('[data-sizes]').innerHTML = '<tr><th>Value</th><th>Today</th><th>Option 2</th><th>Where it lives</th></tr>'
+    + sizes.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="${r[2] === 'Unchanged' ? '' : 'chg'}">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

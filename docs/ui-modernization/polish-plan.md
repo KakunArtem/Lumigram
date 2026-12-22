@@ -28,7 +28,7 @@ added to the [component plans index](plans/README.md).
 
 | Order | ID | Workstream | Size | Starts when |
 | --- | --- | --- | --- | --- |
-| 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Plan written](plans/2026-12-22-polish-buttons.md) and approved |
+| 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Built](plans/2026-12-22-polish-buttons.md), waiting for the user's look |
 | 2 | V2 | Shape scale | Small: three style values | With or right after V8 |
 | 3 | V1 | Depth and edges | Medium: painting only | The user picks the composer shadow and the highlight |
 | 4 | V6 | Header picture | Small: one condition and a style | Any time; nothing depends on it |
@@ -237,7 +237,7 @@ New names are proposals; the workstream plan fixes them.
   the user: option 2, 10 px.
 - **Plan:** [buttons](plans/2026-12-22-polish-buttons.md), written
   2026-12-22: five tasks.
-- **Depends on:** the user's word on the reach.
+- **Depends on:** nothing left; the user confirmed the reach on 2026-12-22.
 - **Produces:** 10 px corners on every `RoundButton` that sets none of its
   own; sign-in and lock buttons 36 px high and as wide as the label, at least
   160 px; a tinted fill on a box's confirming button, at least 72 px wide,
@@ -258,9 +258,9 @@ New names are proposals; the workstream plan fixes them.
   explain both.
 - **Not in this workstream:** the filled button's own color. White on the
   default day button is 2.67:1 today, and that is the theme's.
-- **Left to its check task:** what the toolkit draws on a button with
-  keyboard focus, which the sheet did not check. No focus drawing was found
-  in the button code.
+- **Checked:** [record](checks/polish-buttons.md), with the list of buttons
+  left for later. The toolkit draws nothing on a button with keyboard focus,
+  and buttons take that focus only while a screen reader is active.
 
 ### 2. V2 Shape scale
 
@@ -409,7 +409,7 @@ the component plans and adds:
 
 | ID | Workstream | Plan | Reference | Tasks done | Status |
 | --- | --- | --- | --- | --- | --- |
-| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22; the corner, the sizes, the box tint and the conversation capsule are done; the final checks and record are left |
+| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22 and built; [checked](checks/polish-buttons.md) without an account; the user's look in a real window is left |
 | V2 | Shape scale | Not written | [reference](polish-references/v2-shape-scale/README.md) | 0 | Grouped |
 | V1 | Depth and edges | Not written | [reference](polish-references/v1-depth-edges/README.md) | 0 | Grouped |
 | V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |

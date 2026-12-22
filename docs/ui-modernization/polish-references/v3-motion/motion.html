@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 Motion Reference</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+:root { --page-bg: #eef1f5; --page-fg: #1b2735; --page-muted: #4a5868; --page-line: #d5dce5; --page-card: #ffffff; --mark: #d9480f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.sheet { width: 1240px; padding: 20px 24px 24px; }
+.sheet > h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.sheet > p { margin: 0 0 14px; color: var(--page-muted); }
+.panel { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 14px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .lead { margin: 0 0 12px; color: var(--page-muted); font-size: 12px; }
+code { font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; }
+figure { margin: 0; }
+figcaption { margin-top: 4px; font-size: 11.5px; color: var(--page-muted); text-align: center; }
+.tag { font: 10.5px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #fff; background: #5b6b7d; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.prop { background: var(--mark); }
+.play { float: right; font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--page-line); background: var(--page-bg); color: var(--page-fg); cursor: pointer; }
+.strip { display: flex; gap: 8px; align-items: flex-start; }
+.group { padding: 8px; border-radius: 8px; background: #f4f6f9; border: 1px solid var(--page-line); }
+.group > b { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.group > div { display: flex; gap: 8px; }
+.group.live { background: #fff7f2; border-color: #f3c9b2; }
+
+.light { --conv: #dfe7f0; --s: #ffffff; --text: #132335; --secondary: #3a4b5f; --accent: #004a8f; --edge: rgba(19, 35, 53, .12); --hover: rgba(21, 38, 58, .07); --selected: #c6e5f7; --popup: #ffffff; }
+.dark { --conv: #1b2838; --s: #233141; --text: #f2f6fb; --secondary: #c2cfdd; --accent: #9ad3ff; --edge: rgba(242, 246, 251, .12); --hover: rgba(238, 243, 249, .08); --selected: #294058; --popup: #233141; }
+.app { font: 12.5px/1.35 "App Sans", "Segoe UI", sans-serif; color: var(--text); background: var(--conv); border-radius: 8px; overflow: hidden; position: relative; }
+
+.list { width: 138px; height: 184px; padding: 4px; }
+.list .sel { position: absolute; left: 4px; right: 4px; height: 44px; border-radius: 10px; background: var(--selected); }
+.list .r { position: relative; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+.list .r em { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #6f9fd0, #b9d4ec); }
+.list .r:nth-child(3) em { background: linear-gradient(135deg, #9b86c9, #d9d1e8); }
+.list .r:nth-child(4) em { background: linear-gradient(135deg, #6fa392, #ccdeda); }
+.list .r:nth-child(5) em { background: linear-gradient(135deg, #c0926a, #e7d6c7); }
+.list .r strong { font-weight: 600; white-space: nowrap; }
+
+.menuwrap { width: 112px; height: 140px; padding: 0; background: #16212f; display: grid; place-items: start; }
+.menu { width: 104px; margin: 4px; padding: 4px; border-radius: 12px; background: var(--popup); box-shadow: inset 0 0 0 1px var(--edge), 0 4px 14px rgba(0, 0, 0, .35); transform-origin: 0 0; }
+.menu div div { height: 30px; padding: 0 8px; display: flex; align-items: center; border-radius: 8px; }
+.menu div div:first-child { background: var(--hover); }
+
+.top { width: 128px; height: 150px; }
+.top .head { height: 36px; padding: 4px 10px; line-height: 1.15; }
+.top .head strong { display: block; font-weight: 600; }
+.top .head span { color: var(--secondary); font-size: 11px; }
+.top .clip { overflow: hidden; }
+.top .bar { height: 36px; margin: 0 6px 4px; padding: 3px 8px; border-radius: 9px; background: var(--s); box-shadow: inset 0 0 0 1px var(--edge); line-height: 1.2; font-size: 11.5px; }
+.top .bar strong { display: block; color: var(--accent); font-weight: 600; }
+.top .bubble { margin: 6px 8px; padding: 5px 8px; border-radius: 12px 12px 12px 4px; background: var(--s); font-size: 11.5px; }
+
+.dgrid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+.dgrid svg { width: 100%; height: auto; display: block; }
+svg text { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; font-size: 11px; fill: #4a5868; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--page-line); vertical-align: top; }
+th { border-top: 0; color: var(--page-muted); font-weight: 600; }
+ul.rules { margin: 10px 0 0; padding-left: 18px; font-size: 12px; color: var(--page-muted); }
+ul.rules b { color: var(--page-fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>V3 Motion: visual reference</h1>
+  <p>Soft Panels added no motion of its own: durations and easings are upstream's. This proposal adds one new movement, gives two existing ones a curve, and writes down the timing set. Each strip shows the frames; the HTML sheet also plays them.</p>
+
+  <section class="panel">
+    <button class="play" data-play>Play the live cells</button>
+    <h2>A. Selection glide: the selected pill moves between rows</h2>
+    <p class="lead">Opening another chat, or another folder in the rail, moves the selected fill instead of switching it. 180 ms on the move curve; the new chat opens at once, the fill only follows. Rows are drawn shorter than Telegram's 62 px.</p>
+    <div class="strip" data-glide></div>
+  </section>
+
+  <section class="panel">
+    <h2>B. Menu opening</h2>
+    <p class="lead">With menu transparency on, menus now appear complete in one frame, because the native backdrop cannot fade. The proposal keeps the window instant and lets only the items fade in and rise 6 px over 120 ms. Without menu transparency the upstream reveal stays.</p>
+    <div class="strip" data-menu></div>
+  </section>
+
+  <section class="panel">
+    <h2>C. Bars and strips: the same 150 ms on a curve</h2>
+    <p class="lead">The pinned bar, reply strip and other sliding rows open with <code>SlideWrap</code>, 150 ms, linear. On the move curve the bar is nearly open by the first third and settles, so the messages below stop moving sooner.</p>
+    <div class="strip" data-bar></div>
+  </section>
+
+  <section class="panel">
+    <h2>D. Timing set</h2>
+    <p class="lead">Durations are in milliseconds. Only the glide is new; the rest name what the toolkit already uses.</p>
+    <div class="dgrid">
+      <svg viewBox="0 0 380 250" data-curves></svg>
+      <div>
+        <table data-timing></table>
+        <ul class="rules">
+          <li><b>Interface animations off means none of this runs.</b> Every animation honors <code>PowerSaving::kAnimations</code> and jumps to its end state, as upstream does.</li>
+          <li><b>State first, motion after.</b> The click takes effect at once; the fill, the items or the bar only catch up. Nothing waits for an animation.</li>
+          <li><b>No loops and no idle motion.</b> Nothing moves unless the user or a message caused it.</li>
+          <li><b>One curve for movement, linear for opacity.</b> No overshoot or bounce.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const bezier = (x1, y1, x2, y2) => (x) => {
+    let t = x;
+    for (let i = 0; i < 12; i += 1) {
+      const cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t - x;
+      const dx = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      t -= cx / dx;
+    }
+    return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  };
+  const move = bezier(.2, 0, 0, 1);
+  const fig = (inner, caption) => `<figure>${inner}<figcaption>${caption}</figcaption></figure>`;
+  const group = (title, cells, cls = '') => `<div class="group ${cls}"><b>${title}</b><div>${cells.join('')}</div></div>`;
+
+  const names = ['Sofia', 'Maya', 'James', 'Oliver'];
+  const list = (p, id = '') => `<div class="app light list"><i class="sel" ${id} style="top:${4 + 88 * p}px"></i>${names.map((n) => `<div class="r"><em></em><strong>${n}</strong></div>`).join('')}</div>`;
+  document.querySelector('[data-glide]').innerHTML = [
+    group('<span class="tag">today</span>Switches in one frame', [fig(list(0), 'Click'), fig(list(1), 'Next frame')]),
+    group('<span class="tag prop">proposal</span>180 ms, move curve', [0, 60, 120, 180].map((ms) => fig(list(move(ms / 180)), `${ms} ms · ${Math.round(move(ms / 180) * 100)}%`))),
+    group('Live', [fig(list(0, 'data-live-glide'), 'Press Play')], 'live'),
+  ].join('');
+
+  const items = ['Reply', 'Copy text', 'Forward', 'Pin'].map((t) => `<div>${t}</div>`).join('');
+  const menu = (style, inner = '', id = '') => `<div class="app dark menuwrap"><div class="menu" style="${style}"><div ${id} style="${inner}">${items}</div></div></div>`;
+  const reveal = (p) => `clip-path: inset(0 ${Math.round((1 - p) * 100)}% ${Math.round((1 - p) * 100)}% 0 round 12px); opacity:${Math.min(1, p * 1.4).toFixed(2)}`;
+  const rise = (p) => `opacity:${p.toFixed(2)}; transform: translateY(${(6 * (1 - move(p))).toFixed(1)}px)`;
+  document.querySelector('[data-menu]').innerHTML = [
+    group('<span class="tag">today</span>Transparent menu', [fig(menu(''), 'First frame')]),
+    group('Upstream reveal, 150 ms', [50, 100, 150].map((ms) => fig(menu(reveal(ms / 150)), `${ms} ms`))),
+    group('<span class="tag prop">proposal</span>Items fade and rise, 120 ms', [0, 40, 80, 120].map((ms) => fig(menu('', rise(ms / 120)), `${ms} ms · ${Math.round(ms / 1.2)}%`))),
+    group('Live', [fig(menu('', rise(0), 'data-live-menu'), 'Press Play')], 'live'),
+  ].join('');
+
+  const top = (p, id = '') => `<div class="app light top"><div class="head"><strong>Weekend crew</strong><span>5 members</span></div>
+    <div class="clip" ${id} style="height:${(40 * p).toFixed(1)}px"><div class="bar"><strong>Pinned message</strong>Saturday · 09:30</div></div>
+    <div class="bubble">Found a quieter trail by the lake.</div><div class="bubble">About 2 hours.</div></div>`;
+  document.querySelector('[data-bar]').innerHTML = [
+    group('<span class="tag">today</span>Linear', [50, 100, 150].map((ms) => fig(top(ms / 150), `${ms} ms · ${Math.round(ms / 1.5)}%`))),
+    group('<span class="tag prop">proposal</span>Move curve', [50, 100, 150].map((ms) => fig(top(move(ms / 150)), `${ms} ms · ${Math.round(move(ms / 150) * 100)}%`))),
+    group('Live', [fig(top(0, 'data-live-bar'), 'Press Play')], 'live'),
+  ].join('');
+
+  const X = 44, Y = 20, W = 316, H = 190;
+  const path = (fn) => Array.from({ length: 61 }, (_, i) => `${i ? 'L' : 'M'}${(X + W * i / 60).toFixed(1)} ${(Y + H - H * fn(i / 60)).toFixed(1)}`).join(' ');
+  document.querySelector('[data-curves]').innerHTML = `
+    <rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#f7f9fb" stroke="#d5dce5"/>
+    ${[.25, .5, .75].map((f) => `<path d="M${X + W * f} ${Y}v${H}M${X} ${Y + H * f}h${W}" stroke="#e4e9ef"/>`).join('')}
+    <path d="${path((t) => t)}" fill="none" stroke="#7d8b9b" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="${path(move)}" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+    <text x="${X + W - 8}" y="${Y + H - 28}" text-anchor="end" style="fill:#d9480f">move: cubic-bezier(.2, 0, 0, 1)</text>
+    <text x="${X + W - 8}" y="${Y + H - 10}" text-anchor="end" fill="#7d8b9b">linear (today's slides, opacity)</text>
+    <text x="${X}" y="${Y + H + 16}">0</text><text x="${X + W}" y="${Y + H + 16}" text-anchor="end">duration</text>
+    <text x="${X - 6}" y="${Y + H}" text-anchor="end">0</text><text x="${X - 6}" y="${Y + 10}" text-anchor="end">1</text>
+    <text x="${X + W / 2}" y="${Y + H + 32}" text-anchor="middle">time</text>`;
+
+  const timing = [
+    ['Fast', '120', 'Linear', 'Hover, toggles, the send button changing state', 'Today: <code>universalDuration</code>'],
+    ['Items', '120', 'Opacity linear, rise on the move curve', 'Menu items appearing', 'New (panel B)'],
+    ['Slide', '150', 'Move curve', 'Bars and strips opening and closing', 'Today: <code>slideWrapDuration</code>, linear'],
+    ['Glide', '180', 'Move curve', 'Selected pill in the chat list and the rail', 'New (panel A)'],
+    ['Fade', '200', 'Linear', 'Fading wrappers', 'Today: <code>fadeWrapDuration</code>'],
+    ['Section', '240', 'Unchanged', 'Section and folder slides', 'Today: <code>slideDuration</code>'],
+  ];
+  document.querySelector('[data-timing]').innerHTML = '<tr><th>Name</th><th>ms</th><th>Curve</th><th>Used for</th><th>Status</th></tr>'
+    + timing.map((t) => `<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td></tr>`).join('');
+
+  let open = false;
+  const run = (duration, step) => {
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      step(open ? t : 1 - t);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  document.querySelector('[data-play]').addEventListener('click', () => {
+    open = !open;
+    const glide = document.querySelector('[data-live-glide]');
+    const menuItems = document.querySelector('[data-live-menu]');
+    const bar = document.querySelector('[data-live-bar]');
+    run(180, (t) => { glide.style.top = `${4 + 88 * move(t)}px`; });
+    run(120, (t) => { menuItems.style.opacity = t; menuItems.style.transform = `translateY(${6 * (1 - move(t))}px)`; });
+    run(150, (t) => { bar.style.height = `${40 * move(t)}px`; });
+  });
+})();
+</script>
+</body>
+</html>

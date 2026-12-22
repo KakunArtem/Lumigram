@@ -96,3 +96,13 @@ rows of the [verification matrix](../implementation-plan.md#verification-matrix-
 | States | Every state the plan lists is shown, screenshotted and still reachable by mouse and keyboard. |
 | Scale | Screenshots at 100%, 125%, 150% and 200% show no clipped text, misaligned shapes or 1 px seams. |
 | RTL | The same screens with an RTL language mirror correctly. |
+
+## Polish plans
+
+Plans for the workstreams of the [visual polish plan](../polish-plan.md),
+which sets their order and tracks their progress. They come after C1 to C19
+and follow the same ground rules.
+
+| Order | Workstream | Plan |
+| --- | --- | --- |
+| 1 | V8 Buttons | [2026-12-22-polish-buttons.md](2026-12-22-polish-buttons.md) |
