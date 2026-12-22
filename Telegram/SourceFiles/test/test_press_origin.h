@@ -49,7 +49,7 @@ class Runner;
 // - a Ui::RoundButton on a copy of st::defaultActiveButton: square,
 //   padding 0, empty text, textBg #ffffff and textBgOver #d8d8d8 (so a
 //   hover highlight would change every pixel of it); its origin subtracts
-//   the padding and its mask is the rect rounded by st::buttonRadius;
+//   the padding and its mask is the rect rounded by Ui::ButtonRadius();
 //   ripple #2050c0;
 // - a Ui::IconButton on a copy of st::defaultIconButton: empty icon, no
 //   hover animation, a centred ripple area A = 2S / 3; its origin subtracts

@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/shadow.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/wrap/fade_wrap.h"
 #include "ui/painter.h"
 #include "ui/ui_material.h"
@@ -1209,9 +1210,7 @@ void TopBarWidget::updateControlsGeometry() {
 	{
 		const auto large = st::topBarActionButtonLargeRadius;
 		const auto &buttonSt = st::defaultActiveButton;
-		const auto small = buttonSt.radius
-			? buttonSt.radius
-			: st::buttonRadius;
+		const auto small = Ui::ButtonRadius(buttonSt.radius, buttonSt.height);
 		const auto buttons = std::array{
 			_forward.data(),
 			_sendNow.data(),

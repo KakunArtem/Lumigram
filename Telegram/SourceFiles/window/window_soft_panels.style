@@ -15,6 +15,7 @@ softPanelsBorderWidth: 1px;
 softPanelsTopBarHeight: 56px;
 softPanelsBarMargins: margins(12px, 0px, 12px, 4px);
 softPanelsBarRadius: 9px;
+softPanelsButtonRadius: 10px;
 
 materialTitleMinimize: icon {{ "title_button_minimize", titleButtonFg }};
 materialTitleMinimizeActive: icon {{ "title_button_minimize", titleButtonFgActive }};

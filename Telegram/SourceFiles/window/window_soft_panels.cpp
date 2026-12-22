@@ -192,6 +192,9 @@ void RefreshSoftControls() {
 	Ui::SetSeparatePanelRadius(Ui::Material::SoftPanels()
 		? Ui::PopupPanelRadius()
 		: 0);
+	Ui::SetSoftButtonRadius(Ui::Material::SoftPanels()
+		? st::softPanelsButtonRadius
+		: 0);
 	if (Ui::SoftControls()) {
 		auto hover = st::windowFg->c;
 		hover.setAlphaF(Ui::IsDarkPalette(*style::main_palette::get())

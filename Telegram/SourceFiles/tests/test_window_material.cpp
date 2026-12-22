@@ -648,6 +648,21 @@ void TestControlFill() {
 	Check(!Ui::SoftControls(), "soft controls are off by default");
 }
 
+void TestButtonRadius() {
+	Check(Ui::ResolveButtonRadius(0, 34, 0, 4) == 4,
+		"an unset hook keeps the toolkit radius");
+	Check(Ui::ResolveButtonRadius(6, 42, 0, 4) == 6,
+		"an unset hook keeps a style radius");
+	Check(Ui::ResolveButtonRadius(0, 34, 10, 4) == 10,
+		"the soft radius replaces the toolkit radius");
+	Check(Ui::ResolveButtonRadius(6, 42, 10, 4) == 6,
+		"a style radius wins over the soft radius");
+	Check(Ui::ResolveButtonRadius(20, 40, 10, 4) == 20,
+		"a pill style stays a pill");
+	Check(Ui::ResolveButtonRadius(0, 16, 10, 4) == 8,
+		"the soft radius never exceeds half the height");
+}
+
 void TestIconHoverStronger() {
 	const auto white = QColor(0xff, 0xff, 0xff);
 	const auto rest = ReadableOver(
@@ -726,6 +741,7 @@ int main(int argc, char *argv[]) {
 	TestContentGrabs();
 	TestAnimationBackgroundDensity();
 	TestControlFill();
+	TestButtonRadius();
 	TestIconHoverStronger();
 	TestRowHoverTextReads();
 	std::cout << "Checks: " << TotalChecks

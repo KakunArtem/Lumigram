@@ -57,7 +57,7 @@ namespace {
 	} else if (const auto round = dynamic_cast<Ui::RoundButton*>(widget)) {
 		const auto &st = round->st();
 		args.shape = HighlightShape::Rect;
-		args.radius = st.radius ? st.radius : st::buttonRadius;
+		args.radius = Ui::ButtonRadius(st.radius, st.height);
 	}
 	return args;
 }
