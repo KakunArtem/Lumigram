@@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/soft_controls.h"
 #include "ui/wrap/padding_wrap.h"
 #include "ui/wrap/vertical_layout.h"
+#include "window/window_material_fills.h"
 
 #include <QtGui/QPaintEvent>
 #include <QtGui/QPainter>
@@ -55,6 +56,35 @@ base::options::toggle LayoutOption({
 	.scope = base::options::windows,
 	.restartRequired = true,
 });
+
+// Everything a tinted button can sit on: a box, or the composer strip.
+[[nodiscard]] std::vector<QColor> TintGrounds(bool dark) {
+	using Ui::Material::Surface;
+	if (!Ui::Material::Active()) {
+		return {
+			st::windowBg->c,
+			st::boxBg->c,
+			st::historyReplyBg->c,
+		};
+	}
+	const auto range = Material::AcrylicRange(dark);
+	auto result = std::vector<QColor>();
+	for (const auto role : { Surface::Popup, Surface::Composer }) {
+		const auto fill = Ui::Material::Fill(role);
+		result.push_back(Material::Composite(fill, range.darkest));
+		result.push_back(Material::Composite(fill, range.brightest));
+	}
+	return result;
+}
+
+[[nodiscard]] Ui::SoftButtonTint ResolveButtonTint(const QColor &label) {
+	const auto dark = Ui::IsDarkPalette(*style::main_palette::get());
+	const auto tint = Material::ComputeButtonTint(
+		label,
+		TintGrounds(dark),
+		dark);
+	return { .rest = tint.rest, .over = tint.over, .label = tint.label };
+}
 
 [[nodiscard]] QRect VisibleRect(
 		not_null<QWidget*> widget,
@@ -195,6 +225,9 @@ void RefreshSoftControls() {
 	Ui::SetSoftButtonRadius(Ui::Material::SoftPanels()
 		? st::softPanelsButtonRadius
 		: 0);
+	Ui::SetSoftButtonTint(Ui::Material::SoftPanels()
+		? Fn<Ui::SoftButtonTint(const QColor&)>(ResolveButtonTint)
+		: nullptr);
 	if (Ui::SoftControls()) {
 		auto hover = st::windowFg->c;
 		hover.setAlphaF(Ui::IsDarkPalette(*style::main_palette::get())

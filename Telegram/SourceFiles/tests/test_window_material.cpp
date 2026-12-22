@@ -663,6 +663,49 @@ void TestButtonRadius() {
 		"the soft radius never exceeds half the height");
 }
 
+void TestButtonTint() {
+	using namespace Window::Material;
+	struct Case {
+		const char *name;
+		QColor label;
+		QColor ground;
+		bool dark;
+	};
+	const auto cases = std::array{
+		Case{ "day link", QColor(0x16, 0x8a, 0xcd), QColor(0xff, 0xff, 0xff), false },
+		Case{ "night link", QColor(0x6a, 0xb2, 0xf2), QColor(0x23, 0x31, 0x41), true },
+		Case{ "day red", QColor(0xd1, 0x4e, 0x4e), QColor(0xff, 0xff, 0xff), false },
+		Case{ "night red", QColor(0xec, 0x39, 0x42), QColor(0x23, 0x31, 0x41), true },
+		Case{ "green on cream", QColor(0x2e, 0x9d, 0x4a), QColor(0xff, 0xf8, 0xe7), false },
+		Case{ "yellow on plum", QColor(0xf2, 0xc9, 0x4c), QColor(0x1f, 0x1a, 0x2e), true },
+	};
+	for (const auto &c : cases) {
+		const auto tint = ComputeButtonTint(c.label, { c.ground }, c.dark);
+		Check(Near(tint.rest.alphaF(), c.dark ? 0.20 : 0.14), c.name);
+		Check(Near(tint.over.alphaF(), c.dark ? 0.28 : 0.22), c.name);
+		Check(tint.rest.rgb() == c.label.rgb(), c.name);
+		Check(tint.over.rgb() == c.label.rgb(), c.name);
+		Check(
+			Ui::CountContrast(tint.label, Composite(tint.over, c.ground))
+				>= 4.5,
+			c.name);
+	}
+	const auto white = QColor(0xff, 0xff, 0xff);
+	const auto link = QColor(0x16, 0x8a, 0xcd);
+	Check(ComputeButtonTint(link, { white }, false).label != link,
+		"a weak label is moved");
+	const auto black = QColor(0, 0, 0);
+	Check(ComputeButtonTint(black, { white }, false).label == black,
+		"a readable label is kept");
+	const auto grey = QColor(0xc0, 0xc0, 0xc0);
+	const auto both = ComputeButtonTint(link, { white, grey }, false);
+	Check(
+		Ui::CountContrast(both.label, Composite(both.over, white)) >= 4.5
+			&& Ui::CountContrast(both.label, Composite(both.over, grey))
+				>= 4.5,
+		"the label reads on every ground");
+}
+
 void TestIconHoverStronger() {
 	const auto white = QColor(0xff, 0xff, 0xff);
 	const auto rest = ReadableOver(
@@ -742,6 +785,7 @@ int main(int argc, char *argv[]) {
 	TestAnimationBackgroundDensity();
 	TestControlFill();
 	TestButtonRadius();
+	TestButtonTint();
 	TestIconHoverStronger();
 	TestRowHoverTextReads();
 	std::cout << "Checks: " << TotalChecks

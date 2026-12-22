@@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtGui/QColor>
 
+#include <vector>
+
 namespace Window::Material {
 
 using Ui::Material::Surface;
@@ -51,6 +53,12 @@ struct ChatColors {
 	QColor unreadFg;
 };
 
+struct ButtonTint {
+	QColor rest;
+	QColor over;
+	QColor label;
+};
+
 inline constexpr auto kDefaultTransparency = 0.5;
 
 [[nodiscard]] float64 Floor(Surface surface, bool dark);
@@ -71,5 +79,12 @@ void SetTransparency(float64 value);
 	Surface role,
 	bool dark,
 	float64 target = 4.5);
+
+// The fills are the label's own color; the label is then moved until it
+// reads on the stronger fill over each ground the button can sit on.
+[[nodiscard]] ButtonTint ComputeButtonTint(
+	const QColor &label,
+	const std::vector<QColor> &grounds,
+	bool dark);
 
 } // namespace Window::Material

@@ -18,6 +18,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 namespace Window::Material {
 namespace {
 
+constexpr auto kButtonTintLight = 0.14;
+constexpr auto kButtonTintDark = 0.20;
+constexpr auto kButtonTintOverLight = 0.22;
+constexpr auto kButtonTintOverDark = 0.28;
+constexpr auto kButtonLabelContrast = 4.5;
+
 auto TransparencyValue = kDefaultTransparency;
 
 [[nodiscard]] float64 ContrastOver(
@@ -157,6 +163,29 @@ QColor ReadableOver(
 		Composite(fill, range.darkest),
 		Composite(fill, range.brightest),
 	}, target);
+}
+
+ButtonTint ComputeButtonTint(
+		const QColor &label,
+		const std::vector<QColor> &grounds,
+		bool dark) {
+	auto rest = label;
+	rest.setAlphaF(dark ? kButtonTintDark : kButtonTintLight);
+	auto over = label;
+	over.setAlphaF(dark ? kButtonTintOverDark : kButtonTintOverLight);
+	auto backgrounds = std::vector<QColor>();
+	backgrounds.reserve(grounds.size());
+	for (const auto &ground : grounds) {
+		backgrounds.push_back(Composite(over, ground));
+	}
+	return {
+		.rest = rest,
+		.over = over,
+		.label = Ui::EnsureTextContrast(
+			label,
+			backgrounds,
+			kButtonLabelContrast),
+	};
 }
 
 } // namespace Window::Material
