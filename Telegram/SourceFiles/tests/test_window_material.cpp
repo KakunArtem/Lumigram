@@ -680,7 +680,9 @@ void TestButtonTint() {
 		Case{ "yellow on plum", QColor(0xf2, 0xc9, 0x4c), QColor(0x1f, 0x1a, 0x2e), true },
 	};
 	for (const auto &c : cases) {
-		const auto tint = ComputeButtonTint(c.label, { c.ground }, c.dark);
+		const auto computed = ComputeButtonTint(c.label, { c.ground }, c.dark);
+		Check(computed.has_value(), c.name);
+		const auto tint = computed.value_or(ButtonTint());
 		Check(Near(tint.rest.alphaF(), c.dark ? 0.20 : 0.14), c.name);
 		Check(Near(tint.over.alphaF(), c.dark ? 0.28 : 0.22), c.name);
 		Check(tint.rest.rgb() == c.label.rgb(), c.name);
@@ -692,18 +694,20 @@ void TestButtonTint() {
 	}
 	const auto white = QColor(0xff, 0xff, 0xff);
 	const auto link = QColor(0x16, 0x8a, 0xcd);
-	Check(ComputeButtonTint(link, { white }, false).label != link,
+	Check(ComputeButtonTint(link, { white }, false)->label != link,
 		"a weak label is moved");
 	const auto black = QColor(0, 0, 0);
-	Check(ComputeButtonTint(black, { white }, false).label == black,
+	Check(ComputeButtonTint(black, { white }, false)->label == black,
 		"a readable label is kept");
 	const auto grey = QColor(0xc0, 0xc0, 0xc0);
-	const auto both = ComputeButtonTint(link, { white, grey }, false);
+	const auto both = *ComputeButtonTint(link, { white, grey }, false);
 	Check(
 		Ui::CountContrast(both.label, Composite(both.over, white)) >= 4.5
 			&& Ui::CountContrast(both.label, Composite(both.over, grey))
 				>= 4.5,
 		"the label reads on every ground");
+	Check(!ComputeButtonTint(link, { white, black }, false),
+		"no tint where no label can read");
 }
 
 void TestIconHoverStronger() {

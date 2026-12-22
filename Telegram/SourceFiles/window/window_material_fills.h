@@ -80,9 +80,8 @@ void SetTransparency(float64 value);
 	bool dark,
 	float64 target = 4.5);
 
-// The fills are the label's own color; the label is then moved until it
-// reads on the stronger fill over each ground the button can sit on.
-[[nodiscard]] ButtonTint ComputeButtonTint(
+// Empty when no label color reads on the stronger fill over every ground.
+[[nodiscard]] std::optional<ButtonTint> ComputeButtonTint(
 	const QColor &label,
 	const std::vector<QColor> &grounds,
 	bool dark);

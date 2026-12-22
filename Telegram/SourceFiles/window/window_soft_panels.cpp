@@ -77,13 +77,21 @@ base::options::toggle LayoutOption({
 	return result;
 }
 
-[[nodiscard]] Ui::SoftButtonTint ResolveButtonTint(const QColor &label) {
+[[nodiscard]] std::optional<Ui::SoftButtonTint> ResolveButtonTint(
+		const QColor &label) {
 	const auto dark = Ui::IsDarkPalette(*style::main_palette::get());
 	const auto tint = Material::ComputeButtonTint(
 		label,
 		TintGrounds(dark),
 		dark);
-	return { .rest = tint.rest, .over = tint.over, .label = tint.label };
+	if (!tint) {
+		return std::nullopt;
+	}
+	return Ui::SoftButtonTint{
+		.rest = tint->rest,
+		.over = tint->over,
+		.label = tint->label,
+	};
 }
 
 [[nodiscard]] QRect VisibleRect(
@@ -226,7 +234,7 @@ void RefreshSoftControls() {
 		? st::softPanelsButtonRadius
 		: 0);
 	Ui::SetSoftButtonTint(Ui::Material::SoftPanels()
-		? Fn<Ui::SoftButtonTint(const QColor&)>(ResolveButtonTint)
+		? Ui::SoftButtonTintResolver(ResolveButtonTint)
 		: nullptr);
 	if (Ui::SoftControls()) {
 		auto hover = st::windowFg->c;

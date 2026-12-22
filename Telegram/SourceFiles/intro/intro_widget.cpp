@@ -762,8 +762,7 @@ void Widget::setupNextButton() {
 			st::slideDuration);
 	}, _stepLifetime);
 
-	// WHY: under Soft Panels the button is as wide as its label, which can
-	// change between steps without anything else causing a layout.
+	// WHY: a label can change between steps without anything causing a layout.
 	_next->widthValue() | rpl::on_next([=] {
 		updateControlsGeometry();
 	}, _stepLifetime);

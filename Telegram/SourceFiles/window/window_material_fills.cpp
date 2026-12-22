@@ -165,7 +165,7 @@ QColor ReadableOver(
 	}, target);
 }
 
-ButtonTint ComputeButtonTint(
+std::optional<ButtonTint> ComputeButtonTint(
 		const QColor &label,
 		const std::vector<QColor> &grounds,
 		bool dark) {
@@ -178,14 +178,16 @@ ButtonTint ComputeButtonTint(
 	for (const auto &ground : grounds) {
 		backgrounds.push_back(Composite(over, ground));
 	}
-	return {
-		.rest = rest,
-		.over = over,
-		.label = Ui::EnsureTextContrast(
-			label,
-			backgrounds,
-			kButtonLabelContrast),
-	};
+	const auto readable = Ui::EnsureTextContrast(
+		label,
+		backgrounds,
+		kButtonLabelContrast);
+	for (const auto &background : backgrounds) {
+		if (Ui::CountContrast(readable, background) < kButtonLabelContrast) {
+			return std::nullopt;
+		}
+	}
+	return ButtonTint{ .rest = rest, .over = over, .label = readable };
 }
 
 } // namespace Window::Material
