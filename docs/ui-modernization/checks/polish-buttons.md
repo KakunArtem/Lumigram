@@ -5,8 +5,9 @@ checks, the survey and an independent review are done, and the user has not yet
 looked at the buttons in a real window. Plan: [buttons](../plans/2026-12-22-polish-buttons.md).
 Reference: [V8 record](../polish-references/v8-buttons/README.md).
 
-Commit: `29684ceef3`, with `lib_ui` `4576376`. The 125%, 150% and
-right-to-left runs were made before the review's fixes, at `390f115259`. Windows: 11 Pro, build 26300.
+Commit: `cdc8f1af75`, with `lib_ui` `2a3dc83`, on Telegram 7.5.3 with Qt 6.12.1.
+The rows below were first run on 7.4.7; see [after the merge](#after-the-merge).
+Windows: 11 Pro, build 26300.
 Interface scale: 100%, 125%, 150% and 200%, set with `-scale`.
 
 ## How it was checked
@@ -71,6 +72,8 @@ ends, or the one solid ground, at rest / hovered.
 | "Join channel" | 6.05 / 5.29 `#005583` | 5.83 / 4.70 `#a1d2ff` | 5.04 / 4.58 `#00689f` | 5.49 / 4.57 `#73bdfd` |
 | "Unblock" | 5.07 / 4.56 `#b02e33` | 5.03 / 4.54 `#ff7975` | 5.08 / 4.57 `#b33236` | 5.06 / 4.51 `#ff6f6c` |
 | Filled (the theme's) | 2.67 / 2.77 `#ffffff` | 5.39 / 4.85 `#ffffff` | 2.67 / 2.77 `#ffffff` | 5.39 / 4.85 `#ffffff` |
+| "Add to News" | 6.05 / 5.29 `#005583` | 5.83 / 4.70 `#a1d2ff` | 5.04 / 4.58 `#00689f` | 5.49 / 4.57 `#73bdfd` |
+| The other News labels | 14.45 / 11.79 `#000000` | 7.52 / 5.76 `#f5f5f5` | 15.02 / 12.29 `#000000` | 8.13 / 6.12 `#f5f5f5` |
 | "Select messages", nothing selected (no tint) | 7.66 `#505050` | 9.48 `#b9cfe6` | **2.82** `#999999` | **4.23** `#708499` |
 
 The sheet's label colors were `#11689a` by day, `#9ecdf7` at night, `#a73e3e`
@@ -122,6 +125,24 @@ Left as they are:
 - A button that gains or loses its tint after it is shown keeps its width until
   its text changes, at most 22 px off.
 - The tint is computed again on every paint of a tinted button.
+
+## After the merge
+
+On 2026-12-22 and 23 the branch was merged with Telegram 7.5.3 and every
+scenario check ran again at 100%, 125%, 150% and 200% and with the forced
+right-to-left flag. All pass. Qt 6.12.1 sets text slightly tighter, with the
+layout on and off alike, so most captures differ from those before the merge;
+a sample of six places compared by eye shows the same buttons.
+
+Telegram 7.5 draws the bottom button of a channel that uses News in its own
+class, `ChannelBarButton`, which skipped the capsule. It now has one in all
+five looks: "Add to News", "Add to Chats", "Added to News" and "Added to Chats"
+with sound on and muted. The icons and the arrow take the label's color, and
+the capsule keeps clear of the gift and message buttons. The new check failed
+in all five looks, day and night, before the change. With the layout off the
+captures are identical before and after it, except the sign-in QR code. The
+clicks, the menu and the change from one look to the next need an account and
+were not run.
 
 ## Differences from the sheet
 

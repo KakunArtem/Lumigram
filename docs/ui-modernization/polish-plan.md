@@ -242,7 +242,7 @@ New names are proposals; the workstream plan fixes them.
   own; sign-in and lock buttons 36 px high and as wide as the label, at least
   160 px; a tinted fill on a box's confirming button, at least 72 px wide,
   with a label that passes contrast; the conversation's bottom action as a
-  32 px tinted capsule.
+  32 px tinted capsule, and so does the News button of a channel.
 - **Approach:** a `lib_ui` hook for the corner, read where `RoundButton`
   falls back to `buttonRadius` today, leaving that value alone for the text
   insets. Parallel styles for the sizes. The tint as the label color at 14%
