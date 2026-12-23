@@ -67,7 +67,6 @@ private:
 	void refreshShape();
 
 	Corners _corners = Corners::All;
-	QPainterPath _shape;
 	QPainterPath _outside;
 	QPainterPath _outline;
 	QRect _inner;

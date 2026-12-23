@@ -26,7 +26,6 @@ protected:
 	QImage prepareRippleMask() const override;
 	QPoint prepareRippleStartPosition() const override;
 
-	void paintTopHighlight(QPainter &p);
 
 private:
 	const style::TwoIconButton &_st;

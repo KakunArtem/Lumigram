@@ -179,12 +179,6 @@ void PaintPreparedDate(
 			Ui::HistoryServiceMsgRadius());
 	}
 	ServiceMessagePainter::PaintBubble(p, bg, corners, bubble);
-	if (floating) {
-		const auto radius = Ui::HistoryServiceMsgRadius();
-		auto shape = QPainterPath();
-		shape.addRoundedRect(bubble, radius, radius);
-		Ui::Material::PaintTopHighlight(p, shape);
-	}
 
 	p.setFont(st::msgServiceFont);
 	p.setPen(fg);

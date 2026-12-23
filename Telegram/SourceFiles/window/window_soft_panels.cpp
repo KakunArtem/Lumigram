@@ -385,8 +385,7 @@ void PanelFrame::refreshShape() {
 	const auto bounds = QRectF(rect());
 	auto outside = QPainterPath();
 	outside.addRect(bounds);
-	_shape = PanelShape(bounds, radius, _corners);
-	_outside = outside.subtracted(_shape);
+	_outside = outside.subtracted(PanelShape(bounds, radius, _corners));
 	const auto inset = st::softPanelsBorderWidth / 2.;
 	const auto open = (_corners == Corners::Left); // Its neighbor has the seam.
 	_outline = PanelShape(
@@ -415,7 +414,6 @@ void PanelFrame::paintEvent(QPaintEvent *event) {
 		st::softPanelsBorderWidth));
 	p.setBrush(Qt::NoBrush);
 	p.drawPath(_outline);
-	Ui::Material::PaintTopHighlight(p, _shape);
 }
 
 } // namespace Window::SoftPanels

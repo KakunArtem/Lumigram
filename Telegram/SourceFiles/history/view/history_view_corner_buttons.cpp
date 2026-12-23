@@ -138,7 +138,6 @@ void StashButton::paintEvent(QPaintEvent *e) {
 		p,
 		_st.iconPosition,
 		width());
-	paintTopHighlight(p);
 	paintRipple(p, _st.rippleAreaPosition.x(), _st.rippleAreaPosition.y());
 
 	const auto value = _frozen.value_or(_animation.value(1.));

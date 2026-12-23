@@ -24,7 +24,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 namespace Ui::Material {
 namespace {
 
-constexpr auto kTopHighlightAlpha = 51;
 
 [[nodiscard]] const style::color &RowSolid(Surface surface) {
 	return (surface == Surface::Navigation) ? st::dialogsBg : st::windowBg;
@@ -49,7 +48,6 @@ struct FloatingShadowLayers {
 
 void PaintPillOutline(QPainter &p, const QRect &pill) {
 	PaintSurfaceOutline(p, pill, st::softPanelsBarRadius, Surface::Bar);
-	PaintTopHighlight(p, PillShape(pill));
 }
 
 } // namespace
@@ -178,23 +176,6 @@ void PaintSurfaceOutline(
 		QRectF(rect).adjusted(inset, inset, -inset, -inset),
 		inner,
 		inner);
-	p.restore();
-	if (surface != Surface::Bar) { // The search field is a Bar, but not raised.
-		auto shape = QPainterPath();
-		shape.addRoundedRect(QRectF(rect), radius, radius);
-		PaintTopHighlight(p, shape);
-	}
-}
-
-void PaintTopHighlight(QPainter &p, const QPainterPath &shape) {
-	if (!SoftPanels() || !IsDarkPalette(*style::main_palette::get())) {
-		return;
-	}
-	p.save();
-	p.setRenderHint(QPainter::Antialiasing);
-	p.fillPath(
-		shape.subtracted(shape.translated(0, st::softPanelsBorderWidth)),
-		QColor(255, 255, 255, kTopHighlightAlpha));
 	p.restore();
 }
 
