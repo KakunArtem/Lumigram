@@ -920,6 +920,22 @@ topBarNameRightPadding: 3px;
 topBarClearButton: RoundButton(defaultLightButton) {
 	width: -18px;
 }
+topBarSoftAction: RoundButton(defaultActiveButton) {
+	width: -26px;
+	height: 28px;
+	textTop: 6px;
+	numbersSkip: 4px;
+	style: TextStyle(semiboldTextStyle) {
+		font: font(12px semibold);
+	}
+}
+topBarSoftClear: RoundButton(topBarClearButton) {
+	height: 28px;
+	textTop: 6px;
+	style: TextStyle(semiboldTextStyle) {
+		font: font(12px semibold);
+	}
+}
 topBarSearch: IconButton {
 	width: 40px;
 	height: topBarHeight;

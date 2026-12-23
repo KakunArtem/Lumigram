@@ -110,6 +110,18 @@ QString TopBarNameText(
 		- st::dialogsTextFont->height;
 }
 
+[[nodiscard]] const style::RoundButton &ActionButtonStyle() {
+	return Ui::Material::SoftPanels()
+		? st::topBarSoftAction
+		: st::defaultActiveButton;
+}
+
+[[nodiscard]] const style::RoundButton &ClearButtonStyle() {
+	return Ui::Material::SoftPanels()
+		? st::topBarSoftClear
+		: st::topBarClearButton;
+}
+
 } // namespace
 
 struct TopBarWidget::EmojiInteractionSeenAnimation {
@@ -129,10 +141,10 @@ TopBarWidget::TopBarWidget(
 : RpWidget(parent)
 , _controller(controller)
 , _primaryWindow(controller->isPrimary())
-, _clear(this, tr::lng_selected_clear(), st::topBarClearButton)
-, _forward(this, tr::lng_selected_forward(), st::defaultActiveButton)
-, _sendNow(this, tr::lng_selected_send_now(), st::defaultActiveButton)
-, _delete(this, tr::lng_selected_delete(), st::defaultActiveButton)
+, _clear(this, tr::lng_selected_clear(), ClearButtonStyle())
+, _forward(this, tr::lng_selected_forward(), ActionButtonStyle())
+, _sendNow(this, tr::lng_selected_send_now(), ActionButtonStyle())
+, _delete(this, tr::lng_selected_delete(), ActionButtonStyle())
 , _back(this, st::historyTopBarBack)
 , _cancelChoose(this, st::topBarCloseChoose)
 , _call(this, st::topBarCall)
@@ -145,10 +157,13 @@ TopBarWidget::TopBarWidget(
 	Ui::Material::SetOpaquePaint(this, true);
 	Ui::Material::RepaintOnFillsChanged(this);
 
-	_clear->setTextTransform(Ui::RoundButtonTextTransform::ToUpper);
-	_forward->setTextTransform(Ui::RoundButtonTextTransform::ToUpper);
-	_sendNow->setTextTransform(Ui::RoundButtonTextTransform::ToUpper);
-	_delete->setTextTransform(Ui::RoundButtonTextTransform::ToUpper);
+	if (!Ui::Material::SoftPanels()) {
+		const auto upper = Ui::RoundButtonTextTransform::ToUpper;
+		_clear->setTextTransform(upper);
+		_forward->setTextTransform(upper);
+		_sendNow->setTextTransform(upper);
+		_delete->setTextTransform(upper);
+	}
 
 	Lang::Updated(
 	) | rpl::on_next([=] {
@@ -1213,7 +1228,7 @@ void TopBarWidget::updateControlsGeometry() {
 
 	auto widthLeft = std::min(
 		width() - buttonsWidth,
-		-2 * st::defaultActiveButton.width);
+		-2 * ActionButtonStyle().width);
 	auto buttonFullWidth = std::min(-(widthLeft / 2), 0);
 	_forward->setFullWidth(buttonFullWidth);
 	_sendNow->setFullWidth(buttonFullWidth);
@@ -1232,10 +1247,10 @@ void TopBarWidget::updateControlsGeometry() {
 	}
 
 	_delete->moveToLeft(buttonsLeft, selectedButtonsTop);
-	{
-		const auto &buttonSt = st::defaultActiveButton;
-		const auto small = Ui::ButtonRadius(buttonSt.radius, buttonSt.height);
-		const auto large = std::max(st::topBarActionButtonLargeRadius, small);
+	const auto &buttonSt = ActionButtonStyle();
+	const auto small = Ui::ButtonRadius(buttonSt.radius, buttonSt.height);
+	const auto large = std::max(st::topBarActionButtonLargeRadius, small);
+	if (small < large) {
 		const auto buttons = std::array{
 			_forward.data(),
 			_sendNow.data(),
