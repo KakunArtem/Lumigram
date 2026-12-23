@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "data/data_chat_filters.h"
 #include "ui/emoji_config.h"
+#include "ui/ui_material.h"
 
 #include "styles/style_filter_icons.h"
 
@@ -275,12 +276,58 @@ const auto kIcons = std::vector<FilterIcons>{
 	}
 };
 
+const auto kLineIcons = std::vector<not_null<const style::icon*>>{
+	&st::foldersLineCat,
+	&st::foldersLineBook,
+	&st::foldersLineMoney,
+	&st::foldersLineGame,
+	&st::foldersLineLight,
+	&st::foldersLineLike,
+	&st::foldersLineNote,
+	&st::foldersLinePalette,
+	&st::foldersLineTravel,
+	&st::foldersLineSport,
+	&st::foldersLineFavorite,
+	&st::foldersLineStudy,
+	&st::foldersLineAirplane,
+	&st::foldersLinePrivate,
+	&st::foldersLineGroups,
+	&st::foldersLineAll,
+	&st::foldersLineUnread,
+	&st::foldersLineBots,
+	&st::foldersLineCrown,
+	&st::foldersLineFlower,
+	&st::foldersLineHome,
+	&st::foldersLineLove,
+	&st::foldersLineMask,
+	&st::foldersLineParty,
+	&st::foldersLineTrade,
+	&st::foldersLineWork,
+	&st::foldersLineUnmuted,
+	&st::foldersLineChannels,
+	&st::foldersLineCustom,
+	&st::foldersLineSetup,
+	&st::foldersLineEdit,
+};
+
+[[nodiscard]] std::vector<FilterIcons> WithLineIcons() {
+	Expects(kLineIcons.size() == kIcons.size());
+
+	auto result = kIcons;
+	for (auto i = 0; i != int(result.size()); ++i) {
+		result[i].normal = kLineIcons[i];
+	}
+	return result;
+}
+
 } // namespace
 
 const FilterIcons &LookupFilterIcon(FilterIcon icon) {
 	Expects(static_cast<int>(icon) < kIcons.size());
 
-	return kIcons[static_cast<int>(icon)];
+	static const auto kSoftIcons = WithLineIcons();
+	const auto &icons = Material::SoftPanels() ? kSoftIcons : kIcons;
+	return icons[static_cast<int>(icon)];
 }
 
 std::optional<FilterIcon> LookupFilterIconByEmoji(const QString &emoji) {

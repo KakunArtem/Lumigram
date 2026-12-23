@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/labels.h"
 #include "ui/painter.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 
 #include "styles/style_chat_helpers.h" // defaultEmojiSuggestions
@@ -189,11 +190,14 @@ private:
 	const auto &st = st::windowFiltersButton;
 	const auto skip = st.style.font->spacew;
 	const auto available = column - 2 * skip;
-	const auto iconWidth = st::foldersAll.width();
-	const auto iconHeight = st::foldersAll.height();
+	const auto &allIcon = Material::SoftPanels()
+		? st::foldersLineAll
+		: st::foldersAll;
+	const auto iconWidth = allIcon.width();
+	const auto iconHeight = allIcon.height();
 	const auto iconLeft = (column - iconWidth) / 2;
 	const auto allIconTop = st::filterLinkPreviewAllBottom - iconHeight;
-	st::foldersAll.paint(p, iconLeft, allIconTop, size);
+	allIcon.paint(p, iconLeft, allIconTop, size);
 	const auto myIconTop = st::filterLinkPreviewMyBottom - iconHeight;
 	icon->paint(p, iconLeft, myIconTop, size);
 

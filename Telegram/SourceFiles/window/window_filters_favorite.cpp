@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/basic_click_handlers.h"
 #include "ui/dynamic_image.h"
 #include "ui/dynamic_thumbnails.h"
+#include "ui/filter_icons.h"
 #include "ui/painter.h"
 #include "ui/ui_material.h"
 #include "window/window_session_controller.h"
@@ -329,7 +330,8 @@ void FolderFavoriteButton::setLink(const QString &link) {
 		break;
 	case Category::ChatFolder:
 		apply({
-			.thumbnail = Ui::MakeIconThumbnail(st::foldersCustom),
+			.thumbnail = Ui::MakeIconThumbnail(
+				*Ui::LookupFilterIcon(Ui::FilterIcon::Custom).normal),
 			.label = tr::lng_filters_title(tr::now),
 		});
 		break;
@@ -395,9 +397,10 @@ void FolderFavoriteButton::resolveInvite(const QString &hash) {
 				thumbnail = Ui::MakePhotoThumbnail(photo, FullMsgId());
 			} else {
 				const auto icon = data.is_broadcast()
-					? &st::foldersChannels
-					: &st::foldersGroups;
-				thumbnail = Ui::MakeIconThumbnail(*icon);
+					? Ui::FilterIcon::Channels
+					: Ui::FilterIcon::Groups;
+				thumbnail = Ui::MakeIconThumbnail(
+					*Ui::LookupFilterIcon(icon).normal);
 			}
 			apply({
 				.thumbnail = std::move(thumbnail),
@@ -483,7 +486,8 @@ void FolderFavoriteButton::apply(Presentation presentation) {
 
 void FolderFavoriteButton::showGeneric() {
 	apply({
-		.thumbnail = Ui::MakeIconThumbnail(st::foldersFavorite),
+		.thumbnail = Ui::MakeIconThumbnail(
+			*Ui::LookupFilterIcon(Ui::FilterIcon::Favorite).normal),
 		.label = tr::lng_info_link_label(tr::now),
 	});
 }
