@@ -107,20 +107,18 @@ A surface takes one level. Built by the
 
 | Level | Surfaces | Edge | Shadow |
 | --- | --- | --- | --- |
-| E0 Panel | Navigation, conversation and third-column panels | Border; highlight at night | None |
-| E1 Resting | Bars inside a panel | Border; highlight at night | None |
-| E2 Floating | Message field, floating date, jump buttons | Border where there is one; highlight at night | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
-| E3 Popup | Emoji panel, autocomplete, folder icon panel, notification card; menus | Border; highlight at night, not on menus | As upstream, or drawn by Windows |
+| E0 Panel | Navigation, conversation and third-column panels | Border | None |
+| E1 Resting | Bars inside a panel | Border | None |
+| E2 Floating | Message field, floating date, jump buttons | Border where there is one | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
+| E3 Popup | Emoji panel, autocomplete, folder icon panel, notification card; menus | Border | As upstream, or drawn by Windows |
 | E4 Layer | Boxes over the dimmed window | Unchanged | Unchanged |
 
 - **Shadow.** Two black layers from `Ui::Material::PaintFloatingShadow`:
   contact, blur 2 px, offset 0, 1; wide, blur 16 px, offset 0, 6. Opacity is
   0.06 and 0.10 by day, 0.30 and 0.32 at night.
-- **Highlight.** 1 px along the top edge and into the corners, white at 0.20,
-  from `Ui::Material::PaintTopHighlight`, at night only. By day the border is
-  the same on all four sides: a white line there at 0.80 was built first and
-  the user found it too noticeable.
-- The search field takes no highlight: it is an input set into the panel.
+- **No light top edge.** The border is the same on all four sides, day and
+  night. A 1 px white line along the top was built first, at 0.80 by day and
+  0.20 at night; the user found it too noticeable and had both removed.
 
 ## Brand color
 

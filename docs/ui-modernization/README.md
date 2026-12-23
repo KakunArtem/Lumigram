@@ -72,8 +72,10 @@ Windows 11 as the design target.
   menus at 12. The fork's radii and insets are kept as a list in
   [DESIGN.md](DESIGN.md).
 - Depth and edges (2026-12-23): a two-layer shadow under the message field,
-  the floating date and the jump button, and at night a light line along the top
-  edge of panels and bars. The chat list is a full container. Built from the
+  the floating date and the jump button. The chat list is a full container. A
+  light line along the top edge of panels and bars was built and then removed,
+  first by day and then at night, because the user found it too noticeable.
+  Built from the
   [depth and edges plan](plans/2026-12-23-polish-depth-edges.md); the
   user approved it after two fixes ([checks](checks/polish-depth-edges.md)).
 - Header picture (2026-12-23): the chat's picture left of its name in the

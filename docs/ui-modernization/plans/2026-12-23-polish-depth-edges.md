@@ -30,7 +30,8 @@ Changed after the user's first look, the same day, from
 [this picture](../polish-references/v1-depth-edges/fixes-first-look.png):
 
 - **No highlight by day.** It was too noticeable. The steps below still show
-  the first version; at night it stays.
+  the first version. The night one was removed later the same day, also at
+  the user's request.
 - **Two full containers.** The chat list gets its left side: a 6 px margin and
   four 14 px corners, with the folder column inside when it is shown.
 

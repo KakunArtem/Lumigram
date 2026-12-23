@@ -63,7 +63,8 @@ On 2026-12-23, from the two pictures above:
 - The top highlight: yes.
 
 Later the same day, after seeing it built: option A, no highlight by day, and
-the chat list as a full container with its left side.
+the chat list as a full container with its left side. In the evening the user
+asked for the same at night, so the highlight is gone.
 
 What the build changes from this sheet, popups above all, is listed in the
 [plan](../../plans/2026-12-23-polish-depth-edges.md#differences-from-the-sheet).

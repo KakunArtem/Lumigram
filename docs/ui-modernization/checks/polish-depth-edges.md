@@ -14,8 +14,8 @@ Interface scale: 100%, 125%, 150% and 200%.
 
 With the Soft Panels layout on, the message field, the floating date and the
 jump buttons have the two-layer shadow. At night panels, bars, popup outlines
-and those three also have a light line along the top edge; by day there is
-none.
+and those three also had a light line along the top edge, which was
+[removed later the same day](#no-light-line-at-night-2026-12-23).
 
 The chat list is a full container like the chat panel: a 6 px margin at the
 window's left edge, four 14 px corners and a border on every side. With the
@@ -140,3 +140,21 @@ column. Left as they are:
 - Forcing the toolkit's right-to-left flag still puts the column drag handles
   in the wrong place, as recorded in [shell layout](shell-layout.md). The app
   never sets it.
+
+## No light line at night (2026-12-23)
+
+After approving V4 the user marked the top of both panels in a screenshot of
+the dark theme and asked for what was done by day. The light line is now gone
+at night too, from panels, bars, the message field, the date, the jump buttons,
+the article viewer's button and popup outlines. The border is the same on all
+four sides. Shadows are unchanged. Approved by the user
+the same day ("Looks good").
+
+![Before and now, with the corner enlarged](images/polish-depth-edges/night-edge.png)
+
+| Row | Result |
+| --- | --- |
+| Night | Pass at 100% and 200%, with transparency on and off: the eight pictures of raised pieces differ only along their top edges. The search field is unchanged. |
+| Day, layout off | Pass: identical before and after. |
+| Main window | Pass in 4 runs at 150%, 124 to 135 checks each. The top edge is `#2F3842`, from `#585F68`. |
+| Unit test and clean build | Pass: `test_window_material`, 227 checks; no errors, and no test code in the app. |

@@ -114,6 +114,7 @@ Earlier documents the workstream plans also read:
 - 2026-12-23: for V1, the two-layer shadow under the message field, the date
   and the jump button, and the top highlight: yes. After seeing it built: no
   highlight by day, and the chat list becomes a full container.
+- 2026-12-23: no top highlight at night either, the same as by day.
 - 2026-12-23: for V6, the picture in the header: yes, at 38 px everywhere,
   narrow and separate windows included.
 - 2026-12-23: outside the workstreams, the open chat and the selected folder
