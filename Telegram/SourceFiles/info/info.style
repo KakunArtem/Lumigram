@@ -975,6 +975,11 @@ topBarInfoButton: UserpicButton(defaultUserpicButton) {
 	photoSize: topBarInfoButtonInnerSize;
 	photoPosition: topBarInfoButtonInnerPosition;
 }
+topBarSoftInfoButton: UserpicButton(topBarInfoButton) {
+	size: size(50px, topBarHeight);
+	photoSize: 38px;
+}
+topBarSoftInfoLeft: 10px;
 topBarCommunityInfoButton: UserpicButton(topBarInfoButton) {
 	size: size(44px, topBarHeight);
 	photoSize: 34px;

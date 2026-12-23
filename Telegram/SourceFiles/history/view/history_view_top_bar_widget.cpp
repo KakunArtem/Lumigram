@@ -1107,6 +1107,8 @@ bool TopBarWidget::communityUserpicShown() const {
 const style::UserpicButton &TopBarWidget::infoButtonStyle() const {
 	return communityChatsListBar()
 		? st::topBarCommunityInfoButton
+		: Ui::Material::SoftPanels()
+		? st::topBarSoftInfoButton
 		: st::topBarInfoButton;
 }
 
@@ -1134,6 +1136,7 @@ void TopBarWidget::refreshInfoButton() {
 	}
 	if (_info) {
 		_info->setAttribute(Qt::WA_TransparentForMouseEvents);
+		_info->setClickedCallback([=] { infoClicked(); });
 		_info->setAccessibleName(tr::lng_settings_section_info(tr::now));
 		if (_back && _info) {
 			QWidget::setTabOrder(_back.data(), _info.data());
@@ -1172,7 +1175,9 @@ void TopBarWidget::updateInfoButtonVisibility() {
 	}
 	const auto shown = (communityChatsListBar() && !rootChatsListBar())
 		? communityUserpicShown()
-		: (_controller->adaptive().isOneColumn() || !_primaryWindow);
+		: (Ui::Material::SoftPanels()
+			|| _controller->adaptive().isOneColumn()
+			|| !_primaryWindow);
 	_info->setVisible(!_chooseForReportReason && shown);
 }
 
@@ -1262,7 +1267,13 @@ void TopBarWidget::updateControlsGeometry() {
 		_cancelChoose->moveToLeft(_leftTaken, otherButtonsTop);
 		_leftTaken += _cancelChoose->width();
 	} else if (_back->isHidden()) {
-		_leftTaken = st::topBarArrowPadding.right();
+		const auto soft = Ui::Material::SoftPanels()
+			&& _info
+			&& !_info->isHidden()
+			&& !communityChatsListBar();
+		_leftTaken = soft
+			? st::topBarSoftInfoLeft
+			: st::topBarArrowPadding.right();
 	} else {
 		_leftTaken = anim::interpolate(
 			0,

@@ -140,7 +140,9 @@ FixedBar::FixedBar(
 	_backButton->setWidget(Ui::CreateChild<Ui::UserpicButton>(
 		_backButton.get(),
 		channel,
-		st::topBarInfoButton));
+		Ui::Material::SoftPanels()
+			? st::topBarSoftInfoButton
+			: st::topBarInfoButton));
 }
 
 void FixedBar::applyFilter(const FilterValue &value) {
