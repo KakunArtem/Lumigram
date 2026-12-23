@@ -268,8 +268,6 @@ void FiltersMenu::setup() {
 		height = std::max(0, height
 			- (softPanels ? st::softPanelsFrame.bottom() : 0));
 		const auto width = FiltersMenuWidth();
-		const auto scrollTop = _menu.height()
-			+ (softPanels ? st::windowFiltersSoftPanelsScrollTop : 0);
 		const auto scrollBottom = softPanels
 			? st::windowFiltersSoftPanelsScrollBottom
 			: 0;
@@ -282,6 +280,8 @@ void FiltersMenu::setup() {
 		}
 		_menu.resizeToWidth(width);
 		_menu.move(0, 0);
+		const auto scrollTop = _menu.height()
+			+ (softPanels ? st::windowFiltersSoftPanelsScrollTop : 0);
 		_scroll.setGeometry(
 			{ 0, scrollTop, width, height - scrollTop - scrollBottom });
 		_container->resizeToWidth(width);
