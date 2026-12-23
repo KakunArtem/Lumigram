@@ -40,7 +40,8 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 
 - **Buttons:** `softPanelsButtonRadius` is never more than half a button's
   height, and a button style that sets its own `radius` keeps it. The 32 px
-  capsule of the conversation action uses it too.
+  capsule of the conversation action uses it too, and so do the 28 px buttons
+  over a conversation while messages are selected.
 - **Share box comment:** `shareSoftComment` has 18 px as its `borderRadius`,
   like the search field above it.
 - **Search field of the chat list:** `dialogsFilterSoftPanels` repeats the
@@ -121,10 +122,24 @@ A surface takes one level. Built by the
   the user found it too noticeable.
 - The search field takes no highlight: it is an input set into the panel.
 
+## Brand color
+
+The app's own colors, a gradient from cyan `#3EE6D6` to violet `#A96AF0`, are
+constants in `Ui::Brand` (`SourceFiles/ui/ui_brand.cpp`), not theme colors.
+They appear on the sign-in start screen and in the About box, nowhere else:
+everyday controls keep the theme's accent. Text on the gradient is `#0F1C26`,
+at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `96px` | `introBrandMark` | `SourceFiles/intro/intro.style` | The icon on the start screen |
+| `72px` | `aboutBrandMark` | `SourceFiles/boxes/boxes.style` | The icon in the About box |
+| `18px` | `softPanelsEmptyLetterSkip` | `SourceFiles/chat_helpers/chat_helpers.style` | Between the letter and its label |
+
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `38 rows checked`:
+file, then `41 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"

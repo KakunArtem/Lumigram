@@ -110,3 +110,4 @@ and follow the same ground rules.
 | 3 | V1 Depth and edges | [2026-12-23-polish-depth-edges.md](2026-12-23-polish-depth-edges.md) |
 | 4 | V6 Header picture | [2026-12-23-polish-header-picture.md](2026-12-23-polish-header-picture.md) |
 | 5 | V3 Motion | [2026-12-23-polish-motion.md](2026-12-23-polish-motion.md) |
+| 6 | V4 Branded surfaces | [2026-12-23-polish-branded-surfaces.md](2026-12-23-polish-branded-surfaces.md) |

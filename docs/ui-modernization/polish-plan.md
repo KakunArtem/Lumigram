@@ -119,6 +119,11 @@ Earlier documents the workstream plans also read:
 - 2026-12-23: outside the workstreams, the open chat and the selected folder
   get a [light tint](checks/chat-list.md#light-tint-2026-12-23) in place of the
   solid light blue. V3's gliding selection moves this tint.
+- 2026-12-23: for V4, the full start screen (1A), the faint letter with no chat
+  open (2B) and always the Lumigram icon in the About box (3A), under Soft
+  Panels only.
+- 2026-12-23: smaller Forward and Delete buttons while messages are selected.
+  Built with V4 as a follow-up to V8.
 - 2026-12-23: for V3, the selection glide at 180 ms and the settling bars at
   their 150 ms. Menus stay instant.
 
@@ -132,9 +137,6 @@ only.
 | --- | --- | --- | --- |
 | V6 | A heading above the chat list | No: the single row stays | Nothing; no work follows from "no" |
 | V3 | Which motions | The slide curve and the selection glide. The menu fade only after its prototype | The V3 plan is written |
-| V4 | Where the new start step shows | Only under Soft Panels, so other platforms and the upstream look keep the plane | The V4 plan is written |
-| V4 | Which mark | The default app icon's, not the icon chosen in Settings | The V4 plan is written |
-| V4 | Gradient start button | Yes, on the start step only, with dark text | The V4 plan is written |
 | V7 | How far | Outline versions of the rail's folder icons only | Artwork starts |
 | V5 | Pursue it at all | A prototype and a contrast record first; nothing ships before the user says go | The V5 prototype ends |
 
@@ -427,7 +429,7 @@ the component plans and adds:
 | V1 | Depth and edges | [plan](plans/2026-12-23-polish-depth-edges.md) | [reference](polish-references/v1-depth-edges/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-depth-edges.md); approved by the user on 2026-12-23 |
 | V6 | Header picture | [plan](plans/2026-12-23-polish-header-picture.md) | [reference](polish-references/v6-header-heading/README.md) | 2 / 2 | Done: built, reviewed and [checked](checks/polish-header-picture.md); approved by the user on 2026-12-23 |
 | V3 | Motion | [plan](plans/2026-12-23-polish-motion.md) | [try it](polish-references/v3-motion/motion-live.html) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-motion.md); approved by the user on 2026-12-23 |
-| V4 | Branded surfaces | Not written | [reference](polish-references/v4-branded-surfaces/README.md) | 0 | Grouped |
+| V4 | Branded surfaces | [plan](plans/2026-12-23-polish-branded-surfaces.md) | [reference](polish-references/v4-branded-surfaces/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-branded-surfaces.md); approved by the user on 2026-12-23 |
 | V7 | Rail icons | Not written | [reference](polish-references/v7-icons/README.md) | 0 | Grouped |
 | V5 | Ambient color | Not written | [reference](polish-references/v5-ambient-color/README.md) | 0 | Grouped |
 

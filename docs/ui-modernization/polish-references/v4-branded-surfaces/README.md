@@ -1,6 +1,8 @@
 # V4 Branded surfaces: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: [planned](../../plans/2026-12-23-polish-branded-surfaces.md)
+on 2026-12-23 and [built](../../checks/polish-branded-surfaces.md) the same
+day with the user's choices 1A, 2B and 3A. Index:
 [visual polish references](../README.md).
 
 The rename to Lumigram changed names and icons, not the screens that introduce
@@ -16,6 +18,13 @@ stays on the theme's accent.
   (7.4.5 beta 11) started with an empty profile folder on 2026-12-22.
 - [Screenshot](branded-surfaces.png) of the sheet, rendered at 100% by headless
   Chrome on Windows.
+
+- Choices, 2026-12-23, at 200%: [start screen](choice-start.png),
+  [no chat open](choice-empty.png) and [About box](choice-about.png), from
+  [one page](choices.html). They use the app's sizes after V8 and replace the
+  sheet where they differ. Today's start screen in them is captured from the
+  app ([day](today-start-day.png), [night](today-start-night.png)); the rest is
+  drawn.
 
 ## Panels
 

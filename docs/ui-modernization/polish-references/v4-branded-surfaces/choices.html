@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>V4 choices</title><style>
+@font-face{font-family:"App Sans";font-weight:400;src:url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf)}
+@font-face{font-family:"App Sans";font-weight:600;src:url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1b2735;font:14px/1.4 "Segoe UI",sans-serif}
+section{width:1240px;padding:18px 20px 20px;display:none}section.on{display:block}h1{font-size:19px;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}figure{margin:0}figcaption{margin-top:6px;color:#4a5868}figcaption b{color:#1b2735}
+.v{--win:#ebeef3;--card:#fefefe;--conv:#e9eef4;--edge:rgba(19,35,53,.10);--title:#222;--sub:#686e75;--text:#111;--accent:#0c6da6;--g1:.34;--g2:.30;--halo:.62;--btn:#40a7e3;--tint:rgba(12,109,166,.14);--pill:rgba(255,255,255,.82);--pillfg:#3a4b5f}
+.n{--win:#1f2731;--card:#17212b;--conv:#1b2836;--edge:rgba(242,246,251,.10);--title:#f2f3f5;--sub:#93a5b5;--text:#f0f3f6;--accent:#7cc0f0;--g1:.24;--g2:.26;--halo:.62;--btn:#2f6ea5;--tint:rgba(124,192,240,.20);--pill:rgba(35,49,65,.85);--pillfg:#c2cfdd}
+.frame{width:389px;height:292px;overflow:hidden;border-radius:5px;box-shadow:0 0 0 1px #b9c2cc}
+.frame img.shot{width:389px;display:block}
+.w{width:800px;height:600px;zoom:.48625;position:relative;background:var(--win);font-family:"App Sans"}
+.glow .w{background:radial-gradient(ellipse 480px 270px at 0 312px,rgba(62,230,214,var(--g1)),rgba(62,230,214,0)),radial-gradient(ellipse 520px 430px at 800px 480px,rgba(169,106,240,var(--g2)),rgba(169,106,240,0)),var(--win)}
+.caps{position:absolute;right:8px;top:1px;color:var(--sub);font:15px "Segoe UI Symbol";word-spacing:14px}
+.card{position:absolute;left:186px;top:151px;width:428px;height:322px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);text-align:center}
+.mark{position:absolute;left:166px;top:22px;width:96px;height:96px}
+.mark img{position:relative;width:100%;height:100%;display:block}
+.halo:before{content:"";position:absolute;inset:-24%;background:radial-gradient(ellipse 42% 42% at 42% 42%,rgba(62,230,214,var(--halo)),rgba(62,230,214,0)),radial-gradient(ellipse 42% 42% at 58% 58%,rgba(169,106,240,var(--halo)),rgba(169,106,240,0))}
+.card h3{position:absolute;left:0;right:0;top:135px;margin:0;font-size:22px;line-height:30px;font-weight:600;color:var(--title)}
+.card p{position:absolute;left:0;right:0;top:174px;margin:0;font-size:15px;line-height:24px;color:var(--sub)}
+.cta{position:absolute;left:134px;top:266px;width:160px;height:36px;border-radius:10px;font-size:14px;font-weight:600;line-height:36px;background:var(--btn);color:#fff}
+.brand{background:linear-gradient(90deg,#3ee6d6,#86d2ee 30%,#a9bdf2 58%,#ae96f2 82%,#a96af0);color:#0f1c26}
+.pane{height:250px;border-radius:6px;background:var(--win);padding:0 8px 8px;padding-top:14px}.conv{height:100%;border-radius:14px;background:var(--conv);box-shadow:inset 0 0 0 1px var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px "App Sans";color:var(--pillfg)}
+.hint{position:relative;padding:3px 11px;border-radius:12px;background:var(--pill)}
+.gl{position:relative;height:72px;margin-bottom:18px}.gl svg{height:72px;position:relative;display:block}.gl.halo:before{inset:-55%}
+.faint svg{opacity:.28}
+.dim{border-radius:6px;background:#83868c;padding:20px 0;display:grid;place-items:center;height:476px}.n.dim{background:#10161d}
+.about{width:390px;zoom:.93;border-radius:8px;background:var(--card);color:var(--text);padding:20px 24px 14px;font:13px/22px "App Sans";box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.about h3{margin:0;font-size:17px;font-weight:600;color:var(--title)}.about .ver{color:var(--sub);margin:0 0 16px}.about p{margin:0 0 12px}.about a{color:var(--accent)}
+.close{margin:4px 0 0 auto;width:66px;height:34px;border-radius:10px;text-align:center;line-height:34px;font-weight:600;color:var(--accent);background:var(--tint)}
+.hd{text-align:center;margin-bottom:14px}.hd .mark{position:relative;left:auto;top:auto;width:72px;height:72px;margin:4px auto 12px}.hd h3{font-size:20px;line-height:28px}.vp{display:inline-block;margin-top:6px;padding:0 12px;height:24px;line-height:24px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:12px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="280" y1="254" x2="756" y2="762"><stop offset="0" stop-color="#3EE6D6"/><stop offset=".3" stop-color="#86D2EE"/><stop offset=".58" stop-color="#A9BDF2"/><stop offset=".82" stop-color="#AE96F2"/><stop offset="1" stop-color="#A96AF0"/></linearGradient></defs></svg>
+<section id="start"><h1>1. Sign-in start screen</h1><div class="g"></div></section>
+<section id="empty"><h1>2. No chat open</h1><div class="g"></div></section>
+<section id="about"><h1>3. About box</h1><div class="g"></div></section>
+<script>
+const art='../../../../Telegram/Resources/art/',def=art+'logo_256_no_margin.png',alt=art+'app_icons/bloom_ember_256_no_margin.png';
+const fig=(x,c)=>`<figure>${x}<figcaption>${c}</figcaption></figure>`;
+const mark=(src,halo)=>`<div class="mark ${halo?'halo':''}"><img src="${src}"></div>`;
+const win=(m,full)=>`<div class="frame v ${m} ${full?'glow':''}"><div class="w"><div class="caps">— ☐ ✕</div><div class="card">${mark(def,true)}<h3>Lumigram</h3><p>Welcome to Lumigram, an unofficial Telegram app.<br>It's fast and secure.</p><div class="cta ${full?'brand':''}">Start Messaging</div></div></div></div>`;
+const shot=f=>`<div class="frame"><img class="shot" src="${f}"></div>`;
+start.lastChild.innerHTML=fig(shot('today-start-day.png'),'<b>Today, by day.</b> From the app.')+fig(win('',1),'<b>A. Full.</b> Glow in the window, gradient button.')+fig(win('',0),'<b>B. Quiet.</b> Plain window, your theme\'s button.')
++fig(shot('today-start-night.png'),'<b>Today, at night.</b> From the app.')+fig(win('n',1),'<b>A. Full,</b> at night.')+fig(win('n',0),'<b>B. Quiet,</b> at night.');
+const L='M280 329A95 95 0 0 1 375 234A95 95 0 0 1 470 329V554A18 18 0 0 0 488 572H661A95 95 0 0 1 756 667A95 95 0 0 1 661 762H392A112 112 0 0 1 280 650Z';
+const gl=k=>k?`<div class="gl ${k==1?'halo':'faint'}"><svg viewBox="280 234 476 528"><path d="${L}" fill="${k==1?'url(#b)':'currentColor'}"/></svg></div>`:'';
+const pane=(m,k)=>`<div class="pane v ${m}"><div class="conv">${gl(k)}<div class="hint">Select a chat to start messaging</div></div></div>`;
+empty.lastChild.innerHTML=fig(pane('',0),'<b>Today, by day.</b> Drawn.')+fig(pane('',1),'<b>A. In color,</b> with a soft glow.')+fig(pane('',2),'<b>B. Faint.</b> One color from your theme.')+fig(pane('n',0),'<b>Today, at night.</b> Drawn.')+fig(pane('n',1),'<b>A. In color,</b> at night.')+fig(pane('n',2),'<b>B. Faint,</b> at night.');
+const body='<p>Unofficial free messaging app based on <a>Telegram API</a><br>for speed and security.</p><p>This software is licensed under <a>GNU GPL</a> version 3.<br>Source code is available on <a>GitHub</a>.</p><p>Visit the <a>Telegram FAQ</a> for more info.</p><div class="close">Close</div>';
+const ab=(m,src,h)=>`<div class="dim v ${m}"><div class="about">${src?`<div class="hd">${mark(src,h)}<h3>Lumigram</h3><span class="vp">version 7.4.7 x64</span></div>`:'<h3>Lumigram</h3><div class="ver">version 7.4.7 x64</div>'}${body}</div></div>`;
+about.lastChild.innerHTML=fig(ab('',0),'<b>Today, by day.</b> Drawn.')+fig(ab('',def,1),'<b>A. Always the Lumigram icon,</b> with its glow.')+fig(ab('',alt,0),'<b>B. The icon picked in Settings,</b> no glow. One example.')+fig(ab('n',0),'<b>Today, at night.</b> Drawn.')+fig(ab('n',def,1),'<b>A,</b> at night.')+fig(ab('n',alt,0),'<b>B,</b> at night.');
+document.getElementById(location.hash.slice(1)||'start').classList.add('on');
+</script></body></html>

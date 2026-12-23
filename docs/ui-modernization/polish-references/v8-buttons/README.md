@@ -16,6 +16,11 @@ is this sheet's, not the user's wording.
 - [Reference sheet](buttons.html): standalone, needs the checkout for the font.
 - [Screenshot](buttons.png) of the sheet, rendered at 100% by headless Chrome
   on Windows.
+- [Selection buttons](selection-buttons.png), from
+  [this page](selection-buttons.html): Forward, Delete and Cancel while
+  messages are selected, before and after. The user asked for them to be
+  smaller on 2026-12-23. [Built](../../checks/polish-branded-surfaces.md#selection-buttons)
+  with V4.
 
 ## Panels
 

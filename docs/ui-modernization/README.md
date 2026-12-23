@@ -88,6 +88,11 @@ Windows 11 as the design target.
   180 ms, and sliding bars start fast and settle; menus stay instant. Built from
   the [motion plan](plans/2026-12-23-polish-motion.md) and approved by the user
   ([checks](checks/polish-motion.md)).
+- Branded screens (2026-12-23): Lumigram's own icon on the sign-in start screen
+  and in the About box, and a faint letter with no chat open; smaller Forward
+  and Delete buttons while messages are selected. The user chose the looks;
+  built from the [V4 plan](plans/2026-12-23-polish-branded-surfaces.md)
+  and approved by them ([checks](checks/polish-branded-surfaces.md)).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and
