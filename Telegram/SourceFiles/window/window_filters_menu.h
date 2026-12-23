@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/animations.h"
 #include "ui/widgets/scroll_area.h"
 #include "ui/widgets/side_bar_button.h"
+#include "ui/ui_selection_glide.h"
 
 namespace Data {
 struct ChatFilterTitle;
@@ -41,7 +42,9 @@ class PanelFrame;
 [[nodiscard]] int FiltersMenuWidth();
 [[nodiscard]] const style::SideBarButton &FiltersButtonStyle(
 	Ui::ChatsFiltersTabsMode mode);
-void SetupFiltersButton(not_null<Ui::SideBarButton*> button);
+void SetupFiltersButton(
+	not_null<Ui::SideBarButton*> button,
+	Fn<bool()> gliding = nullptr);
 
 class FiltersMenu final {
 public:
@@ -72,6 +75,8 @@ private:
 		bool locked = false,
 		bool toBeginning = false,
 		const Ui::FilterTitleIcon *titleIcon = nullptr);
+	[[nodiscard]] std::optional<QRect> activeRect() const;
+	[[nodiscard]] std::optional<QRect> glideRect() const;
 	void setupMainMenuIcon();
 	void showMenu(QPoint position, FilterId id);
 	void scrollToButton(not_null<Ui::RpWidget*> widget);
@@ -112,6 +117,7 @@ private:
 	} _drag;
 
 	Ui::Animations::Simple _scrollToAnimation;
+	Ui::SelectionGlide _glide;
 
 };
 

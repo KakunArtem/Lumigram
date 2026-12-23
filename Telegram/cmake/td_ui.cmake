@@ -14,6 +14,8 @@ PRIVATE
     ui/ui_material.h
     ui/ui_material_bars.cpp
     ui/ui_material_bars.h
+    ui/ui_selection_glide.cpp
+    ui/ui_selection_glide.h
 )
 
 include(lib_ui/cmake/generate_styles.cmake)

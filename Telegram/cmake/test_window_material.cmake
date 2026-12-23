@@ -33,6 +33,8 @@ PRIVATE
     ui/chat/chat_theme_readability.h
     ui/ui_material.cpp
     ui/ui_material.h
+    ui/ui_selection_glide.cpp
+    ui/ui_selection_glide.h
     tests/test_window_material.cpp
 )
 

@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_material_fills.h"
 #include "window/window_soft_panels_layout.h"
 #include "ui/ui_material.h"
+#include "ui/ui_selection_glide.h"
 #include "ui/ui_utility.h"
 #include "ui/widgets/soft_controls.h"
 #include "ui/color_contrast.h"
@@ -828,6 +829,23 @@ rpl::producer<> on_main_update_requests() {
 
 } // namespace crl
 
+void TestSelectionGlideRect() {
+	const auto from = QRect(0, 62, 300, 62);
+	const auto to = QRect(0, 310, 300, 80);
+	Check(
+		Ui::SelectionGlideRect(from, to, 0.) == from,
+		"glide starts at the old row");
+	Check(
+		Ui::SelectionGlideRect(from, to, 1.) == to,
+		"glide ends at the new row");
+	Check(
+		Ui::SelectionGlideRect(from, to, 0.5) == QRect(0, 186, 300, 71),
+		"glide moves and resizes halfway");
+	Check(
+		Ui::SelectionGlideRect(to, from, 0.5) == QRect(0, 186, 300, 71),
+		"glide works upwards");
+}
+
 int main(int argc, char *argv[]) {
 	const auto application = QApplication(argc, argv);
 	TestDecide();
@@ -854,6 +872,7 @@ int main(int argc, char *argv[]) {
 	TestIconHoverStronger();
 	TestRowHoverTextReads();
 	TestSelectedTintTextReads();
+	TestSelectionGlideRect();
 	std::cout << "Checks: " << TotalChecks
 		<< ", failures: " << FailedChecks << std::endl;
 	return FailedChecks ? 1 : 0;

@@ -58,6 +58,7 @@ struct TopicJumpCache {
 
 struct PaintContext {
 	RightButton *rightButton = nullptr;
+	const QRect *selectionGlide = nullptr;
 	std::vector<QImage*> *chatsFilterTags = nullptr;
 	QuickActionContext *quickActionContext = nullptr;
 	not_null<const style::DialogRow*> st;

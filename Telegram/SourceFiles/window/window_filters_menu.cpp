@@ -101,32 +101,37 @@ public:
 	}
 };
 
+void PaintFiltersSelection(QPainter &p, const QRect &rect) {
+	const auto pill = rect.marginsRemoved(st::windowFiltersSoftPanelsPill);
+	const auto radius = st::windowFiltersSoftPanelsRadius;
+	auto hq = PainterHighQualityEnabler(p);
+	p.setPen(Qt::NoPen);
+	p.setBrush(Ui::Material::SelectedFill());
+	p.drawRoundedRect(pill, radius, radius);
+
+	const auto marker = st::windowFiltersSoftPanelsMarker;
+	const auto markerRadius = st::windowFiltersSoftPanelsMarkerRadius;
+	p.setBrush(st::windowBgActive->c);
+	p.drawRoundedRect(
+		QRect(
+			0,
+			rect.y() + (rect.height() - marker.height()) / 2,
+			marker.width(),
+			marker.height()),
+		markerRadius,
+		markerRadius);
+}
+
 void PaintFiltersPill(
 		QPainter &p,
 		const QRect &rect,
-		bool active,
 		bool over,
 		bool focused) {
 	const auto pill = rect.marginsRemoved(st::windowFiltersSoftPanelsPill);
 	const auto radius = st::windowFiltersSoftPanelsRadius;
 	auto hq = PainterHighQualityEnabler(p);
 	p.setPen(Qt::NoPen);
-	if (active) {
-		p.setBrush(Ui::Material::SelectedFill());
-		p.drawRoundedRect(pill, radius, radius);
-
-		const auto marker = st::windowFiltersSoftPanelsMarker;
-		const auto markerRadius = st::windowFiltersSoftPanelsMarkerRadius;
-		p.setBrush(st::windowBgActive->c);
-		p.drawRoundedRect(
-			QRect(
-				0,
-				rect.y() + (rect.height() - marker.height()) / 2,
-				marker.width(),
-				marker.height()),
-			markerRadius,
-			markerRadius);
-	} else if (over) {
+	if (over) {
 		p.setBrush(Ui::ControlFill(st::windowBgOver));
 		p.drawRoundedRect(pill, radius, radius);
 	}
@@ -142,14 +147,19 @@ void PaintFiltersPill(
 	}
 }
 
-void SetupFiltersPill(not_null<Ui::SideBarButton*> button) {
+void SetupFiltersPill(
+		not_null<Ui::SideBarButton*> button,
+		Fn<bool()> gliding = nullptr) {
 	const auto raw = button.get();
 	button->setBackgroundPainter([=](
 			QPainter &p,
 			const QRect &rect,
 			bool active,
 			bool over) {
-		PaintFiltersPill(p, rect, active, over, raw->hasFocus());
+		if (active && (!gliding || !gliding())) {
+			PaintFiltersSelection(p, rect);
+		}
+		PaintFiltersPill(p, rect, over && !active, raw->hasFocus());
 	});
 }
 
@@ -179,9 +189,11 @@ const style::SideBarButton &FiltersButtonStyle(Ui::ChatsFiltersTabsMode mode) {
 	return soft ? st::windowFiltersButtonSoftPanels : st::windowFiltersButton;
 }
 
-void SetupFiltersButton(not_null<Ui::SideBarButton*> button) {
+void SetupFiltersButton(
+		not_null<Ui::SideBarButton*> button,
+		Fn<bool()> gliding) {
 	if (Ui::Material::SoftPanels()) {
-		SetupFiltersPill(button);
+		SetupFiltersPill(button, std::move(gliding));
 		button->setIconColors(&st::menuIconFg, &st::windowActiveTextFg);
 	}
 }
@@ -201,7 +213,12 @@ FiltersMenu::FiltersMenu(
 , _scroll(&_outer)
 , _container(
 	_scroll.setOwnedWidget(
-		object_ptr<Ui::VerticalLayout>(&_scroll))) {
+		object_ptr<Ui::VerticalLayout>(&_scroll)))
+, _glide([=] {
+	if (const auto active = activeRect()) {
+		_container->update(_glide.area(*active));
+	}
+}) {
 
 	_drag.timer.setCallback([=] {
 		if (_drag.filterId >= 0) {
@@ -288,6 +305,13 @@ void FiltersMenu::setup() {
 		_container->move(0, 0);
 	}, _outer.lifetime());
 
+	_container->paintRequest() | rpl::on_next([=] {
+		if (const auto rect = glideRect()) {
+			auto p = QPainter(_container);
+			PaintFiltersSelection(p, *rect);
+		}
+	}, _container->lifetime());
+
 	auto premium = Data::AmPremiumValue(&_session->session());
 
 	const auto filters = &_session->session().data().chatsFilters();
@@ -307,6 +331,8 @@ void FiltersMenu::setup() {
 			_activeFilterId = id;
 			return;
 		}
+		const auto gliding = glideRect();
+		const auto from = gliding ? gliding : activeRect();
 		const auto i = _filters.find(_activeFilterId);
 		if (i != end(_filters)) {
 			i->second->setActive(false);
@@ -318,6 +344,12 @@ void FiltersMenu::setup() {
 			scrollToButton(j->second);
 		}
 		_reorder->finishReordering();
+		if (Ui::Material::SoftPanels() && from && activeRect()) {
+			_glide.start(*from);
+		} else if (_glide.animating()) {
+			_glide.stop();
+			_container->update();
+		}
 	}, _outer.lifetime());
 
 	_menu.setClickedCallback([=] {
@@ -364,6 +396,18 @@ void FiltersMenu::setupDragAndDrop() {
 				button->setForceRippled(id == filterId);
 			}
 		});
+}
+
+std::optional<QRect> FiltersMenu::activeRect() const {
+	const auto i = _filters.find(_activeFilterId);
+	return (i != end(_filters))
+		? Ui::MapFrom(_container, i->second.get(), i->second->rect())
+		: std::optional<QRect>();
+}
+
+std::optional<QRect> FiltersMenu::glideRect() const {
+	const auto active = activeRect();
+	return active ? _glide.rect(*active) : std::nullopt;
 }
 
 void FiltersMenu::setupMainMenuIcon() {
@@ -491,6 +535,7 @@ void FiltersMenu::refresh() {
 	if (!filters->has() || _ignoreRefresh) {
 		return;
 	}
+	_glide.stop();
 	const auto oldTop = _scroll.scrollTop();
 	const auto reorderAll = premium();
 	if (!_list) {
@@ -727,7 +772,9 @@ base::unique_qptr<Ui::SideBarButton> FiltersMenu::prepareButton(
 	prepared->setIsListItem(listItem);
 	prepared->setShowIcon(mode != Ui::ChatsFiltersTabsMode::TextOnly);
 	prepared->setShowText(mode != Ui::ChatsFiltersTabsMode::IconsOnly);
-	SetupFiltersButton(prepared.data());
+	SetupFiltersButton(prepared.data(), [=] {
+		return glideRect().has_value();
+	});
 	auto added = toBeginning
 		? container->insert(0, std::move(prepared))
 		: container->add(std::move(prepared));

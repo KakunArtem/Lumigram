@@ -22,6 +22,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/dragging_scroll_manager.h"
 #include "ui/rows_scroll_cache.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_selection_glide.h"
 #include "ui/userpic_view.h"
 
 class QPainter;
@@ -357,6 +358,13 @@ private:
 	bool chooseHashtag();
 	ChosenRow computeChosenRow() const;
 	bool isRowActive(not_null<Row*> row, const RowDescriptor &entry) const;
+	[[nodiscard]] Row *shownActiveRow(const RowDescriptor &entry) const;
+	[[nodiscard]] QRect shownRowRect(not_null<Row*> row) const;
+	[[nodiscard]] std::optional<QRect> selectionGlideRect() const;
+	void startSelectionGlide(
+		const RowDescriptor &previous,
+		const RowDescriptor &next);
+	void repaintSelectionGlide();
 	bool isSearchResultActive(
 		not_null<FakeRow*> result,
 		const RowDescriptor &entry) const;
@@ -662,6 +670,7 @@ private:
 		_rowsScrollCache.markScrolling();
 		update(0, _visibleTop, width(), _visibleBottom - _visibleTop);
 	}};
+	Ui::SelectionGlide _selectionGlide{[this] { repaintSelectionGlide(); }};
 	bool _selectedChatTypeFilter = false;
 	bool _pressedChatTypeFilter = false;
 	bool _selectedMorePosts = false;

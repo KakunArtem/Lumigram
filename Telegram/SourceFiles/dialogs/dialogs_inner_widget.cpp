@@ -655,6 +655,7 @@ InnerWidget::InnerWidget(
 				updateDialogRow(descriptor);
 			}
 		};
+		startSelectionGlide(previous, next);
 		update(previous);
 		update(next);
 	}, lifetime());
@@ -1205,6 +1206,8 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 		// We translate painter down, but it'll be cropped below rect.
 		p.fillRect(rect(), context.currentBg);
 	});
+	const auto glide = selectionGlideRect();
+	auto rowGlide = QRect();
 	const auto paintRow = [&](
 			not_null<Row*> row,
 			bool selected,
@@ -1254,6 +1257,12 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 
 		context.st = (forum || monoforum) ? &st::forumDialogRow : _st.get();
 
+		const auto gliding = mayBeActive && glide.has_value();
+		if (gliding) {
+			rowGlide = glide->translated(0, -row->top());
+		}
+		context.selectionGlide = gliding ? &rowGlide : nullptr;
+
 		const auto videoUserpic = validateVideoUserpic(row);
 		const auto cacheRatio = style::DevicePixelRatio();
 		const auto cacheKey = RowsCacheKey(row->entry());
@@ -1267,6 +1276,7 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 			&& _rowsScrollCache.scrolling()
 			&& (!videoUserpic || !context.narrow)
 			&& !active
+			&& !gliding
 			&& !cacheSelected
 			&& !context.quickActionContext
 			&& !context.rightButton
@@ -2126,6 +2136,71 @@ bool InnerWidget::isRowActive(
 		return key.history() && key.history() == sublist->owningHistory();
 	}
 	return false;
+}
+
+Row *InnerWidget::shownActiveRow(const RowDescriptor &entry) const {
+	const auto find = [&](Key key) -> Row* {
+		const auto row = key ? _shownList->getRow(key) : nullptr;
+		return (row && isRowActive(row, entry)) ? row : nullptr;
+	};
+	if (const auto row = find(entry.key)) {
+		return row;
+	} else if (const auto topic = entry.key.topic()) {
+		return find(Key(topic->owningHistory()));
+	} else if (const auto sublist = entry.key.sublist()) {
+		return find(Key(sublist->owningHistory()));
+	}
+	return nullptr;
+}
+
+QRect InnerWidget::shownRowRect(not_null<Row*> row) const {
+	return QRect(0, row->top(), width(), row->height());
+}
+
+std::optional<QRect> InnerWidget::selectionGlideRect() const {
+	if (_state != WidgetState::Default || !_pinnedRows.empty()) {
+		return std::nullopt;
+	}
+	const auto row = shownActiveRow(_controller->activeChatEntryCurrent());
+	return row ? _selectionGlide.rect(shownRowRect(row)) : std::nullopt;
+}
+
+void InnerWidget::startSelectionGlide(
+		const RowDescriptor &previous,
+		const RowDescriptor &next) {
+	const auto was = shownActiveRow(previous);
+	const auto now = shownActiveRow(next);
+	if (was && was == now) {
+		return;
+	}
+	const auto visible = [&](const QRect &rect) {
+		const auto top = dialogsOffset() + rect.y();
+		return (top < _visibleBottom) && (top + rect.height() > _visibleTop);
+	};
+	if (was
+		&& now
+		&& Ui::Material::SoftPanels()
+		&& _state == WidgetState::Default
+		&& _pinnedRows.empty()) {
+		const auto wasRect = shownRowRect(was);
+		const auto from = _selectionGlide.rect(wasRect).value_or(wasRect);
+		if (visible(from) && visible(shownRowRect(now))) {
+			_selectionGlide.start(from);
+			return;
+		}
+	}
+	if (_selectionGlide.animating()) {
+		_selectionGlide.stop();
+		update();
+	}
+}
+
+void InnerWidget::repaintSelectionGlide() {
+	const auto row = shownActiveRow(_controller->activeChatEntryCurrent());
+	if (row) {
+		const auto area = _selectionGlide.area(shownRowRect(row));
+		update(area.translated(0, dialogsOffset()));
+	}
 }
 
 bool InnerWidget::isSearchResultActive(
@@ -4168,6 +4243,7 @@ void InnerWidget::refreshShownList() {
 		: session().data().chatsList(_openedFolder)->indexed();
 	if (_shownList != list) {
 		clearPressed();
+		_selectionGlide.stop();
 		_shownList->unfreeze();
 		_shownList = list;
 		_shownList->updateHeights(_narrowRatio);
