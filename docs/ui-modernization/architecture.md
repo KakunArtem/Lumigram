@@ -447,7 +447,8 @@ are style values, so they follow the interface scale.
 ### Element styling (C9–C15)
 
 - Change existing `.style` values or add new style objects in the owning
-  area's `.style` file. Never hardcode sizes.
+  area's `.style` file. Never hardcode sizes. Pick radii and insets from
+  [DESIGN.md](DESIGN.md), and update it when a value changes.
 - Where Soft Panels needs a different value than upstream, add a parallel
   style object (for example `dialogsRowSoftPanels`) and choose between them by
   `SoftPanels()` at the one place the style is passed in. Do not branch inside

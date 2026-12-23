@@ -68,6 +68,9 @@ Windows 11 as the design target.
   implementation plan with the references linked. The choices inside the
   other references are still open; the [polish plan](polish-plan.md) lists
   them.
+- Shape scale (2026-12-23): the 9 px corners become 10 px. Boxes stay at 8 and
+  menus at 12. The fork's radii and insets are kept as a list in
+  [DESIGN.md](DESIGN.md).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and
@@ -127,6 +130,9 @@ This brief is the entry point for the redesign documentation. Current documents:
   raising the visual quality of the finished build, each beside today's look.
 - [Visual polish plan](polish-plan.md): the roadmap that turns those
   proposals into workstreams, with their order, open decisions and progress.
+- [Design values](DESIGN.md): the radii, insets and row sizes Soft Panels
+  uses. Pick from it before adding a new number. The [shape scale
+  checks](checks/polish-shape-scale.md) record its last change.
 - [Shared controls, foundations and separate windows](shared-elements.md):
   the elements no plan covered, grouped as C17 to C19, each with a plan.
 - [Windows runbook](windows-runbook.md): the first steps on the Windows

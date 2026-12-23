@@ -1,0 +1,113 @@
+# Design values
+
+The sizes and corners Soft Panels uses, at 100% interface scale. The style
+files are the source; this list follows them. Colors and fills are in the
+[architecture](architecture.md#material-fills-c3).
+
+For new work, pick a step from this list. If none fits, add the new number here
+with its reason. Change a value in its style file and here together, then run
+the [check](#checking-this-list).
+
+File paths are relative to `Telegram/`.
+
+## Radius
+
+The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
+2026-12-23 to keep this scale and to move the last 9 px corners to 10.
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `8px` | `boxRadius` | `lib_ui/ui/layers/layers.style` | Boxes; the same with Soft Panels off |
+| `8px` | `menuSoftItemRadius` | `lib_ui/ui/widgets/widgets.style` | The highlight of a menu item |
+| `8px` | `mainMenuSoftPanelsRowRadius` | `SourceFiles/window/window.style` | Main menu rows |
+| `8px` | `peerListSoftPillRadius` | `SourceFiles/boxes/boxes.style` | Rows of the forward list |
+| `8px` | `softPanelsAutocompleteRowRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Rows of the mention, hashtag and command lists |
+| `10px` | `softPanelsBarRadius` | `SourceFiles/window/window_soft_panels.style` | Bars above a conversation and in the chat list |
+| `10px` | `softPanelsButtonRadius` | `SourceFiles/window/window_soft_panels.style` | Buttons |
+| `10px` | `dialogsSoftPanelsSearchRadius` | `SourceFiles/dialogs/dialogs.style` | Search field of the chat list |
+| `10px` | `dialogsSoftPanelsRowRadius` | `SourceFiles/dialogs/dialogs.style` | Chat rows |
+| `10px` | `windowFiltersSoftPanelsRadius` | `SourceFiles/window/window.style` | Folder pills in the rail |
+| `10px` | `themeEditorSoftSampleRadius` | `SourceFiles/window/window.style` | Color samples in the theme editor |
+| `12px` | `softPanelsNavigationRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation panel |
+| `12px` | `softPanelsPopupRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Popups, settings and menu cards, sign-in and lock cards, notifications, separate panels |
+| `12px` | `popupMenuSoftRadius` | `lib_ui/ui/widgets/widgets.style` | Menus |
+| `12px` | `themeEditorSoftRowRadius` | `SourceFiles/window/window.style` | Rows of the theme editor |
+| `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Conversation and third panels |
+| `14px` | `bubbleRadiusSoftPanels` | `SourceFiles/ui/chat/chat.style` | Message bubbles |
+| `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu drawer |
+| `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer |
+| `18px` | `themeEditorSoftSearchRadius` | `SourceFiles/window/window.style` | Search field of the theme editor |
+| `18px` | `shareSoftSearchRadius` | `SourceFiles/boxes/share_box.style` | Search field of the share and forward boxes |
+
+- **Buttons:** `softPanelsButtonRadius` is never more than half a button's
+  height, and a button style that sets its own `radius` keeps it. The 32 px
+  capsule of the conversation action uses it too.
+- **Share box comment:** `shareSoftComment` has 18 px as its `borderRadius`,
+  like the search field above it.
+- **Search field of the chat list:** `dialogsFilterSoftPanels` repeats the
+  10 px as its `borderRadius`. The field draws nothing itself; keep the two
+  equal.
+- **Full pill:** `themeEditorSoftSave`, 20 px at 40 px high.
+- **Drawings, not steps:** the rail's marker (2 px) and the monitor in the
+  notification settings (6 px).
+
+**Nested corners.** A shape 4 px inside another takes the outer radius less 4:
+a 12 px menu holds 8 px items, and so does an autocomplete list. Elsewhere
+use the step for that kind of element, as chat rows do: 10 px, 2 px from the
+rounded side of the 12 px navigation panel.
+
+Telegram's own 9 px corners, such as toasts, tooltips and the media viewer,
+are the same with Soft Panels off and are not part of this scale.
+
+## Border
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `1px` | `softPanelsBorderWidth` | `SourceFiles/window/window_soft_panels.style` | The outline of panels, bars, the search field, the composer and popups: the border color of the [surface role](architecture.md#surface-roles-c4), or `shadowFg` with transparency off. The focused search field's outline is `activeLineFg` |
+
+## Panel frame
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `4px` | `softPanelsGap` | `SourceFiles/window/window_soft_panels.style` | Gap between panels |
+| `margins(0px, 0px, 6px, 6px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge |
+| `56px` | `softPanelsTopBarHeight` | `SourceFiles/window/window_soft_panels.style` | Headers and the search row |
+| `64px` | `windowFiltersSoftPanelsWidth` | `SourceFiles/window/window.style` | Rail |
+
+## Insets
+
+Margins are left, top, right, bottom.
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `margins(12px, 0px, 12px, 4px)` | `softPanelsBarMargins` | `SourceFiles/window/window_soft_panels.style` | A bar in its row |
+| `margins(16px, 0px, 16px, 14px)` | `softPanelsComposeMargins` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer in the conversation |
+| `12px` | `settingsCardInset` | `SourceFiles/info/info.style` | Cards in settings, from each side |
+| `margins(24px, 22px, 24px, 20px)` | `introSoftPanelsCard` | `SourceFiles/intro/intro.style` | Content in the sign-in card |
+| `margins(24px, 22px, 24px, 20px)` | `lockSoftPanelsCard` | `SourceFiles/window/window_lock_widgets.style` | Content in the lock card |
+| `4px` | `menuSoftItemMargin` | `lib_ui/ui/widgets/widgets.style` | Item highlight in a menu |
+
+## Rows
+
+| Value | Style name | File | Used for |
+| --- | --- | --- | --- |
+| `62px` | `dialogsRowHeight` | `SourceFiles/dialogs/dialogs.style` | Chat row; Telegram's own |
+| `margins(6px, 1px, 2px, 1px)` | `dialogsSoftPanelsRowMargins` | `SourceFiles/dialogs/dialogs.style` | Highlight in a chat row |
+| `margins(4px, 1px, 4px, 1px)` | `dialogsSoftPanelsNarrowRowMargins` | `SourceFiles/dialogs/dialogs.style` | The same in the narrow list |
+| `margins(6px, 2px, 6px, 2px)` | `windowFiltersSoftPanelsPill` | `SourceFiles/window/window.style` | Pill in a rail button |
+| `margins(12px, 0px, 12px, 0px)` | `mainMenuSoftPanelsRowMargins` | `SourceFiles/window/window.style` | Highlight in a main menu row |
+| `margins(11px, 8px, 11px, 8px)` | `msgPadding` | `SourceFiles/ui/chat/chat.style` | Text in a bubble; Telegram's own |
+
+## Elevation
+
+Not built. [Depth and edges](polish-references/v1-depth-edges/README.md) (V1)
+will add its levels here.
+
+## Checking this list
+
+It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
+file, then `38 rows checked`:
+
+```powershell
+$n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"
+```

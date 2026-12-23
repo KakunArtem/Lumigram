@@ -1,6 +1,8 @@
 # V2 Shape scale: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: minimal chosen by the user on 2026-12-23;
+[built](../../checks/polish-shape-scale.md) that day from its
+[plan](../../plans/2026-12-23-polish-shape-scale.md). Index:
 [visual polish references](../README.md).
 
 The Soft Panels plans set each element's corner radius on its own, so the
@@ -44,7 +46,11 @@ It also drafts the token list a `DESIGN.md` for the fork would hold.
 - **Spacing has no odd values worth changing.** Insets are 12, 14 and 16,
   frame gaps 4 and 6. Panel D records them and proposes nothing.
 
-## Needs from the user
+## User decisions
+
+On 2026-12-23 the user chose minimal and to keep the token list as
+[DESIGN.md](../../DESIGN.md).
+The questions were:
 
 - Leave as is, minimal, or full. The differences are 1 to 2 px except for
   boxes (8 to 14) and buttons (4 to 6).

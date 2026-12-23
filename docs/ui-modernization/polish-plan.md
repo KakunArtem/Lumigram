@@ -29,7 +29,7 @@ added to the [component plans index](plans/README.md).
 | Order | ID | Workstream | Size | Starts when |
 | --- | --- | --- | --- | --- |
 | 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Built](plans/2026-12-22-polish-buttons.md), waiting for the user's look |
-| 2 | V2 | Shape scale | Small: three style values | With or right after V8 |
+| 2 | V2 | Shape scale | Small: four style literals and a token list | [Done](plans/2026-12-23-polish-shape-scale.md) |
 | 3 | V1 | Depth and edges | Medium: painting only | The user picks the composer shadow and the highlight |
 | 4 | V6 | Header picture | Small: one condition and a style | Any time; nothing depends on it |
 | 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | The user picks which motions |
@@ -109,6 +109,8 @@ Earlier documents the workstream plans also read:
   Wide box buttons and the other tall buttons come later, screen by screen,
   for the reasons in the
   [V8 plan](plans/2026-12-22-polish-buttons.md#differences-from-the-sheet).
+- 2026-12-23: for V2, minimal: 9 becomes 10, and boxes stay at 8. The token
+  list is kept as [DESIGN.md](DESIGN.md) in this directory.
 
 ### Open, with what this plan assumes
 
@@ -118,8 +120,6 @@ only.
 
 | ID | Decision | Plan assumes | Needed before |
 | --- | --- | --- | --- |
-| V2 | Leave, minimal or full | Minimal: 9 becomes 10. Boxes stay at 8, as the transient surfaces outcome recorded | The V2 plan is written |
-| V2 | Keep the token list as a document | Yes, as `DESIGN.md` in this directory | The V2 plan is written |
 | V1 | Composer shadow: none, the mockup's or two layers | Two layers. This also answers the architecture's one [open decision](architecture.md#open-decisions) | The V1 plan is written |
 | V1 | Top highlight | Yes, where it can be seen: translucent panels by day, every raised surface at night | The V1 plan is written |
 | V6 | Picture in the header | Yes | The V6 plan is written |
@@ -199,7 +199,7 @@ are relative to `Telegram/`. The sheets' records hold more.
 | Conversation action | `ComposeButtonStyle()` (`chat_helpers/message_field.cpp`) returns `softPanelsComposeButton`, a `FlatButton` with transparent fills. `FlatButton` has no corner radius. | The pill inside the strip needs its own painting; the strip keeps the click. |
 | Runtime fills | `Ui::ControlFill` and `Ui::SetSoftControlHover` (`lib_ui/ui/widgets/soft_controls.h`) already map a palette fill to a computed one under Soft Panels. `Window::Material::ReadableOver` (`window/window_material_fills.h`) raises a text color to a target contrast. | The tint and its label follow this pattern; the contrast code is reused. |
 | Tests | `tests/test_window_material.cpp` with `cmake/test_window_material.cmake` tests the fill and contrast code. | Tint and label math gets unit tests there. |
-| Odd radius | Three Soft Panels values are 9 px: `softPanelsBarRadius`, `dialogsSoftPanelsSearchRadius`, `themeEditorSoftSampleRadius`. | The minimal scale is three style values. |
+| Odd radius | Three Soft Panels values are 9 px: `softPanelsBarRadius`, `dialogsSoftPanelsSearchRadius`, `themeEditorSoftSampleRadius`. | The minimal scale is these three and the search field's own `borderRadius`, which draws nothing today. |
 | Shadows | `Ui::BoxShadow` (`lib_ui/ui/widgets/shadow.h`) blurs a shadow from a `BoxShadow` style (blur radius, offset, opacity) and caches it. Popup menus already paint their shadow with it, from the `PopupMenu` style's `shadow`. | V1 adds style values and paint calls, not a new shadow painter. |
 | Composer | Painted in three places: `HistoryWidget`, the chat section in `history/view/history_view_chat_section.cpp`, and `ComposeControls::paintBackground`. `softPanelsComposeMargins` leaves 0 px above and 14 px below. | A composer shadow covers all three, and something outside the composer has to paint the part above it. |
 | Header picture | `TopBarWidget::refreshInfoButton` creates the picture for every chat and shows it only in the one-column layout or outside the primary window. | V6 is one condition and a style. |
@@ -217,7 +217,8 @@ New names are proposals; the workstream plan fixes them.
 | `lib_ui/ui/widgets/buttons.cpp`, `lib_ui/ui/widgets/soft_controls.{h,cpp}` | V8 | A button corner hook and a tinted fill for light buttons under soft controls |
 | `SourceFiles/window/window_material_fills.{h,cpp}`, `SourceFiles/tests/test_window_material.cpp` | V8 | Tint and readable label colors from the palette, with tests |
 | `SourceFiles/intro/intro.style`, `SourceFiles/window/window_lock_widgets.style`, `SourceFiles/chat_helpers/chat_helpers.style`, `lib_ui/ui/layers/box_layer_widget.cpp` and the code that passes those styles in | V8 | Parallel Soft Panels button styles, the box's tinted button, the conversation capsule |
-| `SourceFiles/window/window_soft_panels.style`, `SourceFiles/dialogs/dialogs.style`, `SourceFiles/window/window.style` | V2 | The three 9 px values |
+| `SourceFiles/window/window_soft_panels.style`, `SourceFiles/dialogs/dialogs.style`, `SourceFiles/window/window.style` | V2 | The 9 px values |
+| `docs/ui-modernization/DESIGN.md` | V2 | The token list |
 | `SourceFiles/window/window_soft_panels.{style,cpp}`, `SourceFiles/ui/ui_material_bars.{h,cpp}` | V1 | Elevation styles, the highlight on panel and bar outlines |
 | `SourceFiles/history/` composer, date pill and corner button paint sites | V1 | The floating shadow |
 | `SourceFiles/history/view/history_view_top_bar_widget.cpp` and its style | V6 | Picture in the header |
@@ -265,16 +266,19 @@ New names are proposals; the workstream plan fixes them.
 ### 2. V2 Shape scale
 
 - **Reference:** [record](polish-references/v2-shape-scale/README.md),
-  [screenshot](polish-references/v2-shape-scale/shape-scale.png).
+  [screenshot](polish-references/v2-shape-scale/shape-scale.png). Decided by
+  the user: minimal, with the token list.
+- **Plan:** [shape scale](plans/2026-12-23-polish-shape-scale.md), written
+  2026-12-23: two tasks.
 - **Depends on:** nothing. Runs with or right after V8.
 - **Produces:** the three 9 px values at 10, so the build's radii are 8, 10,
   12, 14 and 18 with buttons at 10; the token list of panel D kept as
   `DESIGN.md` in this directory, where later work reads its radii and insets.
 - **Tests:** captures of the search field, a conversation bar and the theme
   editor sample before and after; parity with the layout switch off.
-- **If the user chooses "full" instead:** boxes go from 8 to 14, which
-  reverses a recorded outcome, and menus move by 2. That becomes its own
-  plan.
+- **Not taken:** the full scale. Boxes would go from 8 to 14, which
+  reverses a recorded outcome, and menus would move by 2. It would need its
+  own plan.
 
 ### 3. V1 Depth and edges
 
@@ -391,7 +395,9 @@ the component plans and adds:
 - **Contrast** with `tools/Measure-Contrast.ps1` on native captures.
 - **The user's look in a real, focused window**, in their everyday theme,
   before the workstream is called done. Captures do not show how Acrylic
-  composes, and an unfocused window shows it flat.
+  composes, and an unfocused window shows it flat. Send the user the
+  reference pictures of how each place should look with the request (asked
+  for by the user on 2026-12-23).
 
 ## Risks
 
@@ -410,7 +416,7 @@ the component plans and adds:
 | ID | Workstream | Plan | Reference | Tasks done | Status |
 | --- | --- | --- | --- | --- | --- |
 | V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22 and built; [checked](checks/polish-buttons.md) without an account and reviewed; the user's look in a real window is left |
-| V2 | Shape scale | Not written | [reference](polish-references/v2-shape-scale/README.md) | 0 | Grouped |
+| V2 | Shape scale | [plan](plans/2026-12-23-polish-shape-scale.md) | [reference](polish-references/v2-shape-scale/README.md) | 2 / 2 | Done: built and [checked](checks/polish-shape-scale.md); approved by the user on 2026-12-23 |
 | V1 | Depth and edges | Not written | [reference](polish-references/v1-depth-edges/README.md) | 0 | Grouped |
 | V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |
 | V3 | Motion | Not written | [reference](polish-references/v3-motion/README.md) | 0 | Grouped |

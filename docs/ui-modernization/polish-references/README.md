@@ -14,7 +14,7 @@ drawing it.
 | ID | Proposal | Reference | Size | Needs from the user |
 | --- | --- | --- | --- | --- |
 | V1 | Depth and edges | [depth and edges](v1-depth-edges/README.md) | Small: painting only | The composer shadow option; highlight yes or no |
-| V2 | Shape scale | [shape scale](v2-shape-scale/README.md) | Small: style values | Minimal, full, or leave as is |
+| V2 | Shape scale | [shape scale](v2-shape-scale/README.md) | Small: style values | Built: minimal, with the [token list](../DESIGN.md). [Record](../checks/polish-shape-scale.md) |
 | V3 | Motion | [motion](v3-motion/README.md) | Medium: one new animation, two curves | Which of the three to build |
 | V4 | Branded surfaces | [branded surfaces](v4-branded-surfaces/README.md) | Medium: three screens | Scope across platforms; the mark and the chosen app icon |
 | V5 | Ambient color | [ambient color](v5-ambient-color/README.md) | Medium, with a readability risk | Whether to pursue it at all |
@@ -32,6 +32,8 @@ drawing it.
 - 2026-12-22: for V8 the user chose option 2 with 10 px corners.
 - 2026-12-22: the user asked for a high-level implementation plan with these
   references linked. It is the [polish plan](../polish-plan.md).
+- 2026-12-23: for V2 the user chose the minimal scale and to keep the token
+  list as `DESIGN.md`.
 
 ## Where the ideas came from
 
