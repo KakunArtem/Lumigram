@@ -95,6 +95,10 @@ Windows 11 as the design target.
   and Delete buttons while messages are selected. The user chose the looks;
   built from the [V4 plan](plans/2026-12-23-polish-branded-surfaces.md)
   and approved by them ([checks](checks/polish-branded-surfaces.md)).
+- Folder icons (2026-12-23): 2 px line icons in the folder column, with the open
+  folder filled. The user chose both; built from the
+  [V7 plan](plans/2026-12-23-polish-rail-icons.md) and approved by them
+  ([checks](checks/polish-rail-icons.md)).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

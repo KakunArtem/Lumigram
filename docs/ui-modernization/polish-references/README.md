@@ -19,7 +19,7 @@ drawing it.
 | V4 | Branded surfaces | [branded surfaces](v4-branded-surfaces/README.md) | Medium: three screens | Built: 1A, 2B and 3A. [Record](../checks/polish-branded-surfaces.md) |
 | V5 | Ambient color | [ambient color](v5-ambient-color/README.md) | Medium, with a readability risk | Whether to pursue it at all |
 | V6 | Header and heading | [header and heading](v6-header-heading/README.md) | Small for the header picture | Built: 38 px everywhere. [Record](../checks/polish-header-picture.md) |
-| V7 | Icons | [icons](v7-icons/README.md) | Large if taken whole | Rail icons only, or nothing |
+| V7 | Icons | [icons](v7-icons/README.md) | Small: 31 folder icons | Built: 1A and 2A. [Record](../checks/polish-rail-icons.md) |
 | V8 | Buttons | [buttons](v8-buttons/README.md) | Small for the corner, medium for sizes | Built: option 2, 10 px. [Record](../checks/polish-buttons.md) |
 
 ## User feedback

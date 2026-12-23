@@ -1,6 +1,8 @@
 # V7 Icons: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: built on 2026-12-23 with 2 px lines (1A) and
+a filled open folder (2A). [Plan](../../plans/2026-12-23-polish-rail-icons.md),
+[checks](../../checks/polish-rail-icons.md). Index:
 [visual polish references](../README.md).
 
 The foundations plan kept Telegram's icon shapes and raised only their colors.
@@ -14,6 +16,12 @@ replacement would involve.
   icon files from `Telegram/Resources/icons` and `Telegram/lib_ui/icons`.
 - [Screenshot](icons.png) of the sheet, rendered at 100% by headless Chrome on
   Windows.
+
+- Choices, 2026-12-23: [line weight](choice-weight.png), [the open
+  folder](choice-selected.png) and [the whole set](icon-set.png), from
+  [this page](choices.html). The icons here are the real drawings, the filled
+  ones are the app's files, and sizes and colors are measured in the build.
+  The megaphone's sound wave was shortened after the review.
 
 ## Panels
 
@@ -44,8 +52,9 @@ replacement would involve.
 
 ## Needs from the user
 
-- Suggested: outline versions of the 81 folder icons only, which makes the
-  rail match the rest, and nothing else.
+- Suggested: outline versions of the folder icons only, which makes the rail
+  match the rest, and nothing else. The plan counted 31 of them; the other
+  files here are unused or lines already.
 - Or leave the icons alone. Replacing the whole set is not suggested.
 
 ## Notes

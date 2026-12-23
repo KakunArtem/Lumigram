@@ -111,3 +111,4 @@ and follow the same ground rules.
 | 4 | V6 Header picture | [2026-12-23-polish-header-picture.md](2026-12-23-polish-header-picture.md) |
 | 5 | V3 Motion | [2026-12-23-polish-motion.md](2026-12-23-polish-motion.md) |
 | 6 | V4 Branded surfaces | [2026-12-23-polish-branded-surfaces.md](2026-12-23-polish-branded-surfaces.md) |
+| 7 | V7 Rail icons | [2026-12-23-polish-rail-icons.md](2026-12-23-polish-rail-icons.md) |

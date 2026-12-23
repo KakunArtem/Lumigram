@@ -34,7 +34,7 @@ added to the [component plans index](plans/README.md).
 | 4 | V6 | Header picture | Small: one condition and a style | [Done](plans/2026-12-23-polish-header-picture.md) |
 | 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | The user picks which motions |
 | 6 | V4 | Branded surfaces | Medium: three screens | After V8; the user sets the scope |
-| 7 | V7 | Rail icons | Artwork: 39 icons | The user approves sample icons |
+| 7 | V7 | Rail icons | Artwork: 31 icons | The user picks from the drawn set |
 | 8 | V5 | Ambient color | Prototype first, then go or no-go | After V1; the user says go |
 
 Reasons for the order:
@@ -127,6 +127,8 @@ Earlier documents the workstream plans also read:
   Built with V4 as a follow-up to V8.
 - 2026-12-23: for V3, the selection glide at 180 ms and the settling bars at
   their 150 ms. Menus stay instant.
+- 2026-12-23: for V7, line icons of 2 px (1A), with the open folder filled
+  (2A), under Soft Panels only.
 
 ### Open, with what this plan assumes
 
@@ -138,7 +140,6 @@ only.
 | --- | --- | --- | --- |
 | V6 | A heading above the chat list | No: the single row stays | Nothing; no work follows from "no" |
 | V3 | Which motions | The slide curve and the selection glide. The menu fade only after its prototype | The V3 plan is written |
-| V7 | How far | Outline versions of the rail's folder icons only | Artwork starts |
 | V5 | Pursue it at all | A prototype and a contrast record first; nothing ships before the user says go | The V5 prototype ends |
 
 ## Global Constraints
@@ -216,7 +217,7 @@ are relative to `Telegram/`. The sheets' records hold more.
 | Selection | The open chat's fill is painted per row in `dialogs/ui/dialogs_layout.cpp` from `Ui::Material::SelectedFill()`; the rail's pill is painted in `window/window_filters_menu.cpp`. Neither is animated. | The glide is a new animation owned by the list and by the rail. |
 | Slides | `SlideWrap` (`lib_ui/ui/wrap/slide_wrap.cpp`) animates with `anim::linear` over `slideWrapDuration`. `anim::transition` is a plain function type. | The curve is a toolkit hook; a custom curve needs no new machinery. |
 | First screens | The start step's cover is `Step::paintCover` with `introCoverIcon` (`intro/`). The empty conversation's pill is painted by `HistoryWidget`. The About box is `boxes/about_box.cpp`. Sign-in and lock already draw a card with `Window::SoftPanels::PaintCard`. | V4 is three local edits. |
-| Rail icons | `ui/filter_icons.style` names 39 icons from `Resources/icons/folders/`. Upstream also ships the same 39 as 18 px SVG in `folders/svg/` for the folder tabs strip. | V7's set is 39 icons. Whether the 18 px shapes can be reused is the first thing its plan checks. |
+| Rail icons | `ui/filter_icons.style` names 39 icons from `Resources/icons/folders/`. Upstream also ships the same 39 as 18 px SVG in `folders/svg/` for the folder tabs strip. | V7's set is the 31 filled ones; the other eight, settings shortcuts, are lines already. The 18 px shapes are the same filled files, so they cannot be reused. |
 
 ## File structure
 
@@ -363,11 +364,10 @@ New names are proposals; the workstream plan fixes them.
 - **Reference:** [record](polish-references/v7-icons/README.md),
   [screenshot](polish-references/v7-icons/icons.png), panels B and C.
 - **Depends on:** artwork. The sheet's drawings are stand-ins.
-- **Produces:** outline versions of the 39 folder icons the rail can show,
+- **Produces:** outline versions of the 31 filled folder icons the rail can show,
   used under Soft Panels; the filled set stays for everything else.
 - **Approach:** SVG files beside the existing ones and a parallel set of
-  icon styles. Three sample icons go to the user before the other 36 are
-  drawn.
+  icon styles. All 31 are drawn for the user's choice.
 - **Tests:** every icon in the rail and in the folder editor's icon picker,
   normal and active, day and night, at 100%, 125% and 150%; 3:1 against the
   rail.
@@ -417,7 +417,7 @@ the component plans and adds:
 | Smaller buttons are harder to hit. | 32 px is the smallest height; the conversation strip keeps its whole area. The user judges it in a real window before the sizes spread past the first places. |
 | A shadow above the composer is painted by another widget and smears while scrolling. | The V1 plan names the painter and checks scrolling first; "no shadow" stays available. |
 | Menus with the native backdrop may not allow content animation or an app-painted shadow. | Prototype and survey before any plan promises them. |
-| Upstream redraws or adds folder icons. | Only 39 icons are replaced, and a missing outline falls back to the filled icon. |
+| Upstream redraws or adds folder icons. | Only 31 icons are replaced, and a missing outline falls back to the filled icon. |
 | Ambient color costs readability. | Contrast is computed before anything is built, behind a stop rule and an off switch. |
 | More `lib_ui` hooks make upstream merges harder. | Three hooks at most (corner, tint, slide curve), each a few lines, each listed in the hooks table. |
 
@@ -431,7 +431,7 @@ the component plans and adds:
 | V6 | Header picture | [plan](plans/2026-12-23-polish-header-picture.md) | [reference](polish-references/v6-header-heading/README.md) | 2 / 2 | Done: built, reviewed and [checked](checks/polish-header-picture.md); approved by the user on 2026-12-23 |
 | V3 | Motion | [plan](plans/2026-12-23-polish-motion.md) | [try it](polish-references/v3-motion/motion-live.html) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-motion.md); approved by the user on 2026-12-23 |
 | V4 | Branded surfaces | [plan](plans/2026-12-23-polish-branded-surfaces.md) | [reference](polish-references/v4-branded-surfaces/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-branded-surfaces.md); approved by the user on 2026-12-23 |
-| V7 | Rail icons | Not written | [reference](polish-references/v7-icons/README.md) | 0 | Grouped |
+| V7 | Rail icons | [plan](plans/2026-12-23-polish-rail-icons.md) | [choices](polish-references/v7-icons/choice-weight.png) | 2 / 2 | Done: built with 1A and 2A, reviewed and [checked](checks/polish-rail-icons.md); approved by the user on 2026-12-23 |
 | V5 | Ambient color | Not written | [reference](polish-references/v5-ambient-color/README.md) | 0 | Grouped |
 
 Update a row when its plan is written and whenever one of its tasks commits.
