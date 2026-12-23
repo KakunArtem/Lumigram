@@ -350,13 +350,13 @@ dialogsFilterSoftPanels: InputField(dialogsFilter) {
 	borderFg: transparent;
 	borderFgActive: transparent;
 
-	borderRadius: 9px;
+	borderRadius: 10px;
 
 	heightMin: 34px;
 }
 dialogsSoftPanelsSearchLeft: 10px;
 dialogsSoftPanelsSearchRight: 8px;
-dialogsSoftPanelsSearchRadius: 9px;
+dialogsSoftPanelsSearchRadius: 10px;
 dialogsSoftPanelsSearchIcon: icon {{ "box_search", dialogsMenuIconFg }};
 dialogsSoftPanelsRowMargins: margins(6px, 1px, 2px, 1px);
 dialogsSoftPanelsNarrowRowMargins: margins(4px, 1px, 4px, 1px);

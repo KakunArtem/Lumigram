@@ -172,7 +172,7 @@ themeEditorSoftSearchMargins: margins(12px, 4px, 12px, 4px);
 themeEditorSoftSearchRadius: 18px;
 themeEditorSoftRowMargins: margins(6px, 3px, 6px, 3px);
 themeEditorSoftRowRadius: 12px;
-themeEditorSoftSampleRadius: 9px;
+themeEditorSoftSampleRadius: 10px;
 themeEditorSoftSavePadding: 12px;
 themeEditorSoftSave: RoundButton(defaultActiveButton) {
 	height: 40px;
