@@ -20,7 +20,7 @@ drawing it.
 | V5 | Ambient color | [ambient color](v5-ambient-color/README.md) | Medium, with a readability risk | Whether to pursue it at all |
 | V6 | Header and heading | [header and heading](v6-header-heading/README.md) | Small for the header picture | Picture in the header; heading or not |
 | V7 | Icons | [icons](v7-icons/README.md) | Large if taken whole | Rail icons only, or nothing |
-| V8 | Buttons | [buttons](v8-buttons/README.md) | Small for the corner, medium for sizes | Built: option 2, 10 px. [Record](../checks/polish-buttons.md). Open: the user's look |
+| V8 | Buttons | [buttons](v8-buttons/README.md) | Small for the corner, medium for sizes | Built: option 2, 10 px. [Record](../checks/polish-buttons.md) |
 
 ## User feedback
 

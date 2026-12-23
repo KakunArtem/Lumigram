@@ -1,8 +1,8 @@
 # V8 Buttons: visual reference
 
 Date: 2026-12-22. Status: built by the
-[plan](../../plans/2026-12-22-polish-buttons.md); the user has not yet seen it in
-a real window. Index:
+[plan](../../plans/2026-12-22-polish-buttons.md) and approved by the user on
+2026-12-23. Index:
 [visual polish references](../README.md).
 
 The user asked on 2026-12-22 for the buttons to be redesigned: "a bit softer,

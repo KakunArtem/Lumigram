@@ -1,8 +1,7 @@
 # V8 buttons checks
 
-Date: 2026-12-22. Tasks 1 to 4 are committed. Task 5 is partial: the automated
-checks, the survey and an independent review are done, and the user has not yet
-looked at the buttons in a real window. Plan: [buttons](../plans/2026-12-22-polish-buttons.md).
+Date: 2026-12-22. Done: all five tasks are complete, and the user approved the
+buttons on 2026-12-23. Plan: [buttons](../plans/2026-12-22-polish-buttons.md).
 Reference: [V8 record](../polish-references/v8-buttons/README.md).
 
 Commit: `cdc8f1af75`, with `lib_ui` `2a3dc83`, on Telegram 7.5.3 with Qt 6.12.1.
@@ -219,9 +218,12 @@ not counted.
 | The frozen-account bar in the chat list | `historyComposeButton` |
 | Contact status bar, "Mark as read" in the chat preview | `historyContactStatusButton`, `previewMarkRead`, both derived from it |
 
-## Pending: the user's look
+## The user's look
 
-To be done in `out\Debug\Lumigram.exe`, focused, in the user's everyday theme:
+On 2026-12-23 the user was sent the two pictures above, confirmed that their
+"all good" covered these buttons too, and asked to mark the workstream done.
+They did not name the places one by one. These were on the list to look at, and
+none is recorded as checked on its own:
 
 - sign-in, lock, a confirming box and the conversation action, judged for shape
   and size over the real desktop;
@@ -231,5 +233,3 @@ To be done in `out\Debug\Lumigram.exe`, focused, in the user's everyday theme:
 - the selection bar's Forward and Delete, and a settings search that highlights
   a button;
 - a real delete-chat box and a sticker set box.
-
-The workstream is not done before this.

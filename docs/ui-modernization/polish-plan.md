@@ -28,7 +28,7 @@ added to the [component plans index](plans/README.md).
 
 | Order | ID | Workstream | Size | Starts when |
 | --- | --- | --- | --- | --- |
-| 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Built](plans/2026-12-22-polish-buttons.md), waiting for the user's look |
+| 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Done](plans/2026-12-22-polish-buttons.md) |
 | 2 | V2 | Shape scale | Small: four style literals and a token list | [Done](plans/2026-12-23-polish-shape-scale.md) |
 | 3 | V1 | Depth and edges | Medium: painting only | The user picks the composer shadow and the highlight |
 | 4 | V6 | Header picture | Small: one condition and a style | Any time; nothing depends on it |
@@ -415,7 +415,7 @@ the component plans and adds:
 
 | ID | Workstream | Plan | Reference | Tasks done | Status |
 | --- | --- | --- | --- | --- | --- |
-| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 5 | In progress: approved by the user on 2026-12-22 and built; [checked](checks/polish-buttons.md) without an account and reviewed; the user's look in a real window is left |
+| V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 5 / 5 | Done: built, reviewed and [checked](checks/polish-buttons.md); approved by the user on 2026-12-23 |
 | V2 | Shape scale | [plan](plans/2026-12-23-polish-shape-scale.md) | [reference](polish-references/v2-shape-scale/README.md) | 2 / 2 | Done: built and [checked](checks/polish-shape-scale.md); approved by the user on 2026-12-23 |
 | V1 | Depth and edges | Not written | [reference](polish-references/v1-depth-edges/README.md) | 0 | Grouped |
 | V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |
