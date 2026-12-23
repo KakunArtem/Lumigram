@@ -109,3 +109,4 @@ and follow the same ground rules.
 | 2 | V2 Shape scale | [2026-12-23-polish-shape-scale.md](2026-12-23-polish-shape-scale.md) |
 | 3 | V1 Depth and edges | [2026-12-23-polish-depth-edges.md](2026-12-23-polish-depth-edges.md) |
 | 4 | V6 Header picture | [2026-12-23-polish-header-picture.md](2026-12-23-polish-header-picture.md) |
+| 5 | V3 Motion | [2026-12-23-polish-motion.md](2026-12-23-polish-motion.md) |

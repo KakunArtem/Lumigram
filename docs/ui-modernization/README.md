@@ -84,6 +84,10 @@ Windows 11 as the design target.
   chat and the selected folder, in place of the solid light blue the user found
   too bright. Built and approved by the user
   ([checks](checks/chat-list.md#light-tint-2026-12-23)).
+- Motion (2026-12-23): the highlight glides to the next chat or folder in
+  180 ms, and sliding bars start fast and settle; menus stay instant. Built from
+  the [motion plan](plans/2026-12-23-polish-motion.md) and approved by the user
+  ([checks](checks/polish-motion.md)).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

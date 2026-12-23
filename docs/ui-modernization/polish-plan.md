@@ -119,6 +119,8 @@ Earlier documents the workstream plans also read:
 - 2026-12-23: outside the workstreams, the open chat and the selected folder
   get a [light tint](checks/chat-list.md#light-tint-2026-12-23) in place of the
   solid light blue. V3's gliding selection moves this tint.
+- 2026-12-23: for V3, the selection glide at 180 ms and the settling bars at
+  their 150 ms. Menus stay instant.
 
 ### Open, with what this plan assumes
 
@@ -424,7 +426,7 @@ the component plans and adds:
 | V2 | Shape scale | [plan](plans/2026-12-23-polish-shape-scale.md) | [reference](polish-references/v2-shape-scale/README.md) | 2 / 2 | Done: built and [checked](checks/polish-shape-scale.md); approved by the user on 2026-12-23 |
 | V1 | Depth and edges | [plan](plans/2026-12-23-polish-depth-edges.md) | [reference](polish-references/v1-depth-edges/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-depth-edges.md); approved by the user on 2026-12-23 |
 | V6 | Header picture | [plan](plans/2026-12-23-polish-header-picture.md) | [reference](polish-references/v6-header-heading/README.md) | 2 / 2 | Done: built, reviewed and [checked](checks/polish-header-picture.md); approved by the user on 2026-12-23 |
-| V3 | Motion | Not written | [reference](polish-references/v3-motion/README.md) | 0 | Grouped |
+| V3 | Motion | [plan](plans/2026-12-23-polish-motion.md) | [try it](polish-references/v3-motion/motion-live.html) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-motion.md); approved by the user on 2026-12-23 |
 | V4 | Branded surfaces | Not written | [reference](polish-references/v4-branded-surfaces/README.md) | 0 | Grouped |
 | V7 | Rail icons | Not written | [reference](polish-references/v7-icons/README.md) | 0 | Grouped |
 | V5 | Ambient color | Not written | [reference](polish-references/v5-ambient-color/README.md) | 0 | Grouped |

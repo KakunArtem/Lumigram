@@ -1,6 +1,8 @@
 # V3 Motion: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: [planned](../../plans/2026-12-23-polish-motion.md);
+the user chose the glide at 180 ms and the bars, not the menu fade.
+[Built and approved](../../checks/polish-motion.md) on 2026-12-23. Index:
 [visual polish references](../README.md).
 
 The foundations plan checked that Soft Panels adds no motion, and it does not:
@@ -14,6 +16,11 @@ for two existing ones, and a written timing set. Everything stays behind the
   The "Play the live cells" button runs each animation in the page.
 - [Screenshot](motion.png) of the sheet, rendered at 100% by headless Chrome on
   Windows. It shows the frames; the live cells are at rest.
+
+- [Try it](motion-live.html), 2026-12-23: two small working windows side by
+  side, today and new, with a choice of speed and a slow view. It uses the light
+  tint and the app's row sizes. Its curve is the app's own `easeOutCubic`, as in
+  the plan. [Still picture](motion-live.png), one third into each movement.
 
 ## Panels
 
@@ -41,6 +48,9 @@ for two existing ones, and a written timing set. Everything stays behind the
 - **Percentages are computed.** The captions' progress values come from
   `cubic-bezier(.2, 0, 0, 1)` evaluated in the sheet: 73% at one third of the
   duration, 95% at two thirds.
+
+- **Correction, 2026-12-23: the reply strip does not slide.** Panel C names it,
+  but it appears at once today. The bars above the messages do slide.
 
 ## Needs from the user
 

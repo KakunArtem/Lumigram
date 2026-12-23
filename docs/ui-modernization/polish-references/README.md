@@ -15,7 +15,7 @@ drawing it.
 | --- | --- | --- | --- | --- |
 | V1 | Depth and edges | [depth and edges](v1-depth-edges/README.md) | Medium: painting only | Built: two layers, the highlight at night only, and a full chat list container. [Record](../checks/polish-depth-edges.md) |
 | V2 | Shape scale | [shape scale](v2-shape-scale/README.md) | Small: style values | Built: minimal, with the [token list](../DESIGN.md). [Record](../checks/polish-shape-scale.md) |
-| V3 | Motion | [motion](v3-motion/README.md) | Medium: one new animation, two curves | Which of the three to build |
+| V3 | Motion | [motion](v3-motion/README.md) | Medium: one new animation, two curves | Built: the glide at 180 ms and the settling bars, no menu fade. [Record](../checks/polish-motion.md) |
 | V4 | Branded surfaces | [branded surfaces](v4-branded-surfaces/README.md) | Medium: three screens | Scope across platforms; the mark and the chosen app icon |
 | V5 | Ambient color | [ambient color](v5-ambient-color/README.md) | Medium, with a readability risk | Whether to pursue it at all |
 | V6 | Header and heading | [header and heading](v6-header-heading/README.md) | Small for the header picture | Built: 38 px everywhere. [Record](../checks/polish-header-picture.md) |

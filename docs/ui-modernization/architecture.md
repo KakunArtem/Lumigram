@@ -466,6 +466,10 @@ are style values, so they follow the interface scale.
   light tint on 2026-12-23 in place of an opaque pill at 0.30, which they found
   too bright. Content on it keeps its normal, not its `*Active`, colors, from
   entries adjusted to 5.4:1 on the panel, which leaves 4.5:1 on the tint.
+  When the selection moves, the fill glides there in 180 ms (V3) with
+  `Ui::SelectionGlide`. The owner looks up the target on every paint and draws
+  the fill once; the chat list draws it in slices, each clipped to its row. An
+  owner that cancels a glide repaints what it covered.
 
 - A tinted button (V8) is the label color at alpha 0.14 in light palettes and
   0.20 in dark ones, 0.22 and 0.28 while hovered or pressed.
@@ -565,6 +569,7 @@ behavior unchanged.
 | `Ui::SetSoftButtonRadius(int)`, `Ui::ButtonRadius(int styleRadius, int height)`: the corner of every `RoundButton` whose style sets none, never more than half its height | `Window::SoftPanels::RefreshSoftControls()`, from `SoftPanels()`, with `softPanelsButtonRadius` | V8 |
 | `Ui::SetSoftButtonTint(resolver)`, `Ui::TintForButton(const QColor &label)`, `RoundButton::setSoftTinted(bool)`: a tint and a readable label for a box's first button, at least `softButtonMinWidth` wide | the same place; `BoxLayerWidget` marks the button | V8 |
 | Style fields `RoundButton.minWidth` and `FlatButton.capsuleHeight`, `capsulePadding`, all 0 upstream | the parallel sign-in, lock and compose styles, chosen under `SoftPanels()` | V8 |
+| No setter: `SlideWrap` opens and closes on `anim::easeOutCubic` in place of `anim::linear` when `Ui::SoftControls()` is set | startup, from `SoftPanels()` | V3 |
 
 ### Settings and switches
 
