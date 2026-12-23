@@ -46,6 +46,19 @@ QPainterPath PanelShape(QRectF rect, float64 radius, Corners corners) {
 		result.addRect(rect);
 	} else if (corners == Corners::All) {
 		result.addRoundedRect(rect, radius, radius);
+	} else if (corners == Corners::Left) {
+		const auto size = QSizeF(2 * radius, 2 * radius);
+		const auto topLeft = QRectF(rect.topLeft(), size);
+		const auto bottomLeft = topLeft.translated(
+			0,
+			rect.height() - size.height());
+		result.moveTo(rect.topRight());
+		result.lineTo(rect.left() + radius, rect.top());
+		result.arcTo(topLeft, 90, 90);
+		result.lineTo(rect.left(), rect.bottom() - radius);
+		result.arcTo(bottomLeft, 180, 90);
+		result.lineTo(rect.bottomRight());
+		result.closeSubpath();
 	} else {
 		const auto diameter = 2 * radius;
 		const auto topRight = QRectF(

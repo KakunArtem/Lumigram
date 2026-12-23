@@ -34,6 +34,10 @@ namespace Window {
 class SessionController;
 class FolderFavoriteButton;
 
+namespace SoftPanels {
+class PanelFrame;
+} // namespace SoftPanels
+
 [[nodiscard]] int FiltersMenuWidth();
 [[nodiscard]] const style::SideBarButton &FiltersButtonStyle(
 	Ui::ChatsFiltersTabsMode mode);
@@ -85,6 +89,7 @@ private:
 	Ui::SideBarButton _menu;
 	Ui::ScrollArea _scroll;
 	not_null<Ui::VerticalLayout*> _container;
+	base::unique_qptr<SoftPanels::PanelFrame> _frame;
 	Ui::VerticalLayout *_list = nullptr;
 	std::unique_ptr<Ui::VerticalLayoutReorder> _reorder;
 	base::unique_qptr<Ui::SideBarButton> _setup;

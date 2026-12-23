@@ -48,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_main_menu.h"
 #include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
+#include "window/window_soft_panels.h"
 
 #include "styles/style_window_soft_panels.h"
 
@@ -213,6 +214,9 @@ FiltersMenu::FiltersMenu(
 		&_session->session(),
 		buttonStyle(),
 		_scroll.geometryValue());
+	if (_frame) {
+		_frame->raise();
+	}
 }
 
 FiltersMenu::~FiltersMenu() = default;
@@ -228,6 +232,9 @@ void FiltersMenu::setup() {
 
 	Ui::Material::SetOpaquePaint(&_outer, true);
 	Ui::Material::RepaintOnFillsChanged(&_outer);
+	if (Ui::Material::SoftPanels()) {
+		_frame = base::make_unique_q<SoftPanels::PanelFrame>(&_outer);
+	}
 	_outer.show();
 
 	// Keep the sidebar's Tab chain in visual order: the main menu button
@@ -266,7 +273,13 @@ void FiltersMenu::setup() {
 		const auto scrollBottom = softPanels
 			? st::windowFiltersSoftPanelsScrollBottom
 			: 0;
-		_outer.setGeometry({ 0, 0, width, height });
+		const auto left = softPanels ? st::softPanelsFrame.left() : 0;
+		_outer.setGeometry({ left, 0, width, height });
+		if (_frame) {
+			_frame->setPanelGeometry(
+				{ 0, 0, width, height },
+				SoftPanels::Corners::Left);
+		}
 		_menu.resizeToWidth(width);
 		_menu.move(0, 0);
 		_scroll.setGeometry(

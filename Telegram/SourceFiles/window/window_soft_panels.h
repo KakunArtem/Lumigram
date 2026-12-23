@@ -56,15 +56,17 @@ void SetupCards(
 
 class PanelFrame final : public Ui::RpWidget {
 public:
-	PanelFrame(not_null<QWidget*> parent, Corners corners);
-	void setPanelGeometry(QRect panel);
+	explicit PanelFrame(not_null<QWidget*> parent);
+	void setPanelGeometry(QRect panel, Corners corners);
 
 protected:
 	void paintEvent(QPaintEvent *event) override;
 	void resizeEvent(QResizeEvent *event) override;
 
 private:
-	const Corners _corners;
+	void refreshShape();
+
+	Corners _corners = Corners::All;
 	QPainterPath _outside;
 	QPainterPath _outline;
 	QRect _inner;

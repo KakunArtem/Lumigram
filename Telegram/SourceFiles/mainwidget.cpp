@@ -2807,30 +2807,24 @@ void MainWidget::paintEvent(QPaintEvent *e) {
 			using namespace Window::SoftPanels;
 			auto outside = QPainterPath();
 			outside.addRect(rect());
-			const auto exclude = [&](QRect panel, int radius, Corners corners) {
-				outside = outside.subtracted(PanelShape(panel, radius, corners));
+			const auto exclude = [&](QRect panel, Corners corners) {
+				outside = outside.subtracted(
+					PanelShape(panel, st::softPanelsRadius, corners));
 			};
 			if (isOneColumn()) {
-				const auto navigation = _dialogs && !isMainSectionShown();
-				exclude(
-					rect(),
-					navigation ? st::softPanelsNavigationRadius : st::softPanelsRadius,
-					navigation ? Corners::Right : Corners::All);
+				exclude(rect(), firstPanelCorners());
 			} else {
 				if (_dialogs) {
 					exclude(
 						QRect(_dialogs->x(), 0, _dialogs->width(), height()),
-						st::softPanelsNavigationRadius,
-						Corners::Right);
+						firstPanelCorners());
 				}
 				exclude(
 					QRect(_history->x(), 0, _history->width(), height()),
-					st::softPanelsRadius,
 					Corners::All);
 				if (_thirdSection) {
 					exclude(
 						QRect(_thirdSection->x(), 0, _thirdSection->width(), height()),
-						st::softPanelsRadius,
 						Corners::All);
 				}
 			}
@@ -3145,6 +3139,11 @@ void MainWidget::updateControlsGeometry() {
 	floatPlayerUpdatePositions();
 }
 
+Window::SoftPanels::Corners MainWidget::firstPanelCorners() const {
+	using namespace Window::SoftPanels;
+	return _controller->filtersWidth() ? Corners::Right : Corners::All;
+}
+
 void MainWidget::updateSoftPanelsGeometry() {
 	using namespace Window::SoftPanels;
 	const auto one = isOneColumn();
@@ -3213,16 +3212,20 @@ void MainWidget::updateSoftPanelsGeometry() {
 			Corners corners,
 			bool visible) {
 		if (!owner && visible) {
-			owner = base::make_unique_q<PanelFrame>(this, corners);
+			owner = base::make_unique_q<PanelFrame>(this);
 		}
 		if (owner) {
-			owner->setPanelGeometry(geometry);
+			owner->setPanelGeometry(geometry, corners);
 			owner->setVisible(visible);
 		}
 	};
 	const auto navigation = _dialogs && (!one || !isMainSectionShown());
-	frame(_navigationFrame, panels.dialogs, Corners::Right, navigation);
-	frame(_conversationFrame, conversation, Corners::All, !one || !navigation);
+	frame(_navigationFrame, panels.dialogs, firstPanelCorners(), navigation);
+	frame(
+		_conversationFrame,
+		conversation,
+		one ? firstPanelCorners() : Corners::All,
+		!one || !navigation);
 	frame(_thirdFrame, panels.third, Corners::All, !panels.third.isEmpty());
 	refreshResizeAreas();
 	orderWidgets();

@@ -75,6 +75,7 @@ class SlideWrap;
 namespace Window {
 namespace SoftPanels {
 class PanelFrame;
+enum class Corners;
 } // namespace SoftPanels
 class SessionController;
 template <typename Inner>
@@ -258,6 +259,7 @@ private:
 	void updateMediaPlaylistPosition(int x);
 	void updateControlsGeometry();
 	void updateSoftPanelsGeometry();
+	[[nodiscard]] Window::SoftPanels::Corners firstPanelCorners() const;
 	void updateMainSectionShown();
 	void updateDialogsWidthAnimated();
 	[[nodiscard]] Window::AbstractSectionWidget *firstColumn() const;

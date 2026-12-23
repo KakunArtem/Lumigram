@@ -103,6 +103,12 @@ void TestPanelShape() {
 	}
 	Check(outline.pixelColor(14, 50).alpha() == 0,
 		"navigation outline has no internal seam");
+	const auto left = PanelShape(QRectF(0, 0, 100, 100), 14, Corners::Left);
+	Check(!left.contains(QPointF(1, 1)), "left shape rounds the top left");
+	Check(!left.contains(QPointF(1, 99)), "left shape rounds the bottom left");
+	Check(left.contains(QPointF(99, 1)), "left shape keeps the top right");
+	Check(left.contains(QPointF(99, 99)), "left shape keeps the bottom right");
+	Check(left.contains(QPointF(1, 50)), "left shape reaches the left edge");
 	const auto all = PanelShape(QRectF(10, 20, 100, 100), 14, Corners::All);
 	Check(!all.contains(QPointF(11, 21)), "conversation rounds top-left");
 	Check(all.contains(QPointF(60, 70)), "conversation keeps center");

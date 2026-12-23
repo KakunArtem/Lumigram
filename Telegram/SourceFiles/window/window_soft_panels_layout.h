@@ -32,6 +32,7 @@ struct Geometry {
 
 enum class Corners {
 	All,
+	Left,
 	Right,
 };
 

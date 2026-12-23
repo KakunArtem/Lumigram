@@ -358,9 +358,8 @@ void ClipToListCard(QPainter &p, const QRectF &rect) {
 	p.setClipPath(shape, Qt::IntersectClip);
 }
 
-PanelFrame::PanelFrame(not_null<QWidget*> parent, Corners corners)
-: RpWidget(parent)
-, _corners(corners) {
+PanelFrame::PanelFrame(not_null<QWidget*> parent)
+: RpWidget(parent) {
 	setAttribute(Qt::WA_TransparentForMouseEvents);
 	Ui::Material::RepaintOnFillsChanged(this);
 	style::PaletteChanged() | rpl::on_next([=] {
@@ -368,21 +367,29 @@ PanelFrame::PanelFrame(not_null<QWidget*> parent, Corners corners)
 	}, lifetime());
 }
 
-void PanelFrame::setPanelGeometry(QRect panel) {
+void PanelFrame::setPanelGeometry(QRect panel, Corners corners) {
+	if (_corners != corners) {
+		_corners = corners;
+		refreshShape();
+		update();
+	}
 	setGeometry(panel);
 }
 
 void PanelFrame::resizeEvent(QResizeEvent *event) {
-	const auto radius = (_corners == Corners::Right)
-		? st::softPanelsNavigationRadius
-		: st::softPanelsRadius;
+	refreshShape();
+}
+
+void PanelFrame::refreshShape() {
+	const auto radius = st::softPanelsRadius;
 	const auto bounds = QRectF(rect());
 	auto outside = QPainterPath();
 	outside.addRect(bounds);
 	_outside = outside.subtracted(PanelShape(bounds, radius, _corners));
 	const auto inset = st::softPanelsBorderWidth / 2.;
+	const auto open = (_corners == Corners::Left); // Its neighbor has the seam.
 	_outline = PanelShape(
-		bounds.adjusted(inset, inset, -inset, -inset),
+		bounds.adjusted(inset, inset, open ? inset : -inset, -inset),
 		std::max(radius - inset, 0.),
 		_corners);
 	_inner = rect().marginsRemoved(QMargins(radius, radius, radius, radius));
