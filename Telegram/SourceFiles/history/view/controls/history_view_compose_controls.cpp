@@ -1347,6 +1347,14 @@ ComposeControls::ComposeControls(
 , _saveCloudDraftTimer([=] { saveCloudDraft(); }) {
 	if (_regularWindow) {
 		Ui::Material::RepaintOnFillsChanged(_wrap.get());
+		if (Ui::Material::SoftPanels()) {
+			_floatingShadow = std::make_unique<Ui::Material::FloatingShadow>(
+				_parent,
+				_st.radius);
+			_wrap->geometryValue() | rpl::on_next([=] {
+				updateFloatingShadow();
+			}, _wrap->lifetime());
+		}
 	}
 	if (_st.radius > 0) {
 		_backgroundRect.emplace(_st.radius, _st.bg);
@@ -1812,6 +1820,13 @@ void ComposeControls::resizeToWidth(int width) {
 
 QMargins ComposeControls::outerMargins() const {
 	return _st.outerMargins;
+}
+
+void ComposeControls::setFloatingShadowMargins(QMargins margins) {
+	if (_floatingShadowMargins != margins) {
+		_floatingShadowMargins = margins;
+		updateFloatingShadow();
+	}
 }
 
 void ComposeControls::setAutocompleteBoundingRect(QRect rect) {
@@ -2532,6 +2547,7 @@ void ComposeControls::showStarted() {
 	if (_writeRestricted) {
 		_writeRestricted->hide();
 	}
+	updateFloatingShadow();
 }
 
 void ComposeControls::showFinished() {
@@ -2559,6 +2575,10 @@ void ComposeControls::showFinished() {
 }
 
 void ComposeControls::raisePanels() {
+	if (_floatingShadow) {
+		_floatingShadow->raise();
+		_voiceRecordBar->orderControls();
+	}
 	if (_aiTooltipManager) {
 		_aiTooltipManager->showFinished();
 	}
@@ -4715,6 +4735,9 @@ void ComposeControls::initWriteRestriction() {
 	_writeRestricted = std::make_unique<Ui::RpWidget>(_parent);
 	_writeRestricted->move(_wrap->pos());
 	_writeRestricted->resizeToWidth(_wrap->widthNoMargins());
+	_writeRestricted->geometryValue() | rpl::on_next([=] {
+		updateFloatingShadow();
+	}, _writeRestricted->lifetime());
 	_writeRestricted->sizeValue() | rpl::on_next([=] {
 		if (_like && _like->parentWidget() == _writeRestricted.get()) {
 			updateControlsGeometry(_wrap->size());
@@ -5189,6 +5212,7 @@ void ComposeControls::updateWrappingVisibility() {
 		_writeRestricted->setVisible(!hidden && restricted);
 	}
 	_wrap->setVisible(!hidden && !restricted);
+	updateFloatingShadow();
 	updateControlsParents();
 	updateAiButtonVisibility();
 	updateSendAsFileVisibility();
@@ -5199,6 +5223,20 @@ void ComposeControls::updateWrappingVisibility() {
 		_wrap->raise();
 		raisePanels();
 	}
+}
+
+void ComposeControls::updateFloatingShadow() {
+	if (!_floatingShadow) {
+		return;
+	}
+	const auto shown = (_writeRestricted && !_writeRestricted->isHidden())
+		? _writeRestricted.get()
+		: !_wrap->isHidden()
+		? _wrap.get()
+		: nullptr;
+	_floatingShadow->setBody(shown
+		? shown->geometry().marginsAdded(_floatingShadowMargins)
+		: QRect());
 }
 
 auto ComposeControls::baseSendButtonType() const {
@@ -6114,6 +6152,10 @@ void ComposeControls::paintAnimationBackground(QPainter &p) {
 	const auto widget = restricted ? _writeRestricted.get() : _wrap.get();
 	p.save();
 	p.translate(widget->pos());
+	Ui::Material::PaintFloatingShadow(
+		p,
+		widget->rect().marginsAdded(_floatingShadowMargins),
+		_st.radius);
 	paintBackground(p, widget->rect(), widget->rect());
 	if (!restricted
 		&& !_header->isHidden()

@@ -16,6 +16,23 @@ softPanelsBarMargins: margins(12px, 0px, 12px, 4px);
 softPanelsBarRadius: 10px;
 softPanelsButtonRadius: 10px;
 
+softPanelsShadowContact: BoxShadow {
+	blurRadius: 2px;
+	offset: point(0px, 1px);
+	opacity: 0.06;
+}
+softPanelsShadowContactNight: BoxShadow(softPanelsShadowContact) {
+	opacity: 0.30;
+}
+softPanelsShadowWide: BoxShadow {
+	blurRadius: 16px;
+	offset: point(0px, 6px);
+	opacity: 0.10;
+}
+softPanelsShadowWideNight: BoxShadow(softPanelsShadowWide) {
+	opacity: 0.32;
+}
+
 materialTitleMinimize: icon {{ "title_button_minimize", titleButtonFg }};
 materialTitleMinimizeActive: icon {{ "title_button_minimize", titleButtonFgActive }};
 materialTitleMaximize: icon {{ "title_button_maximize", titleButtonFg }};

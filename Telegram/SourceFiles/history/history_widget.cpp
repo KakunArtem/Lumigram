@@ -293,6 +293,11 @@ HistoryWidget::HistoryWidget(
 , _scroll(
 	this,
 	controller->chatStyle()->value(lifetime(), st::historyScroll))
+, _composerShadow(Ui::Material::SoftPanels()
+	? std::make_unique<Ui::Material::FloatingShadow>(
+		this,
+		st::softPanelsComposeRadius)
+	: nullptr)
 , _updateHistoryItems([=] { updateHistoryItemsByTimer(); })
 , _cornerButtons(
 	_scroll.data(),
@@ -4435,6 +4440,7 @@ void HistoryWidget::updateControlsVisibility() {
 		if (fieldDisabledRemoved) {
 			_fieldDisabled = nullptr;
 		}
+		updateComposerShadow();
 	});
 	const auto hideField = [&] {
 		if (!_field->isHidden()) {
@@ -8003,6 +8009,7 @@ void HistoryWidget::moveFieldControls() {
 	if (_sendRestriction) {
 		_sendRestriction->setGeometry(fullWidthButtonRect);
 	}
+	updateComposerShadow();
 }
 
 void HistoryWidget::updateFieldSize() {
@@ -8704,6 +8711,7 @@ void HistoryWidget::updateControlsGeometry() {
 		_topBar->bottomNoMargins(),
 		width - topShadowLeft - topShadowRight,
 		Window::SoftPanels::TopBarShadowHeight());
+	updateComposerShadow();
 }
 
 void HistoryWidget::itemRemoved(not_null<const HistoryItem*> item) {
@@ -9019,6 +9027,7 @@ void HistoryWidget::updateHistoryGeometry(
 		_cornerButtons.updatePositions();
 		controller()->floatPlayerAreaUpdated();
 	}
+	updateComposerShadow();
 	if (_subsectionTabs) {
 		const auto tabsBottomSkip = _subsectionTabs->bottomSkip();
 		const auto scrollBottom = _scroll->y() + newScrollHeight;
@@ -12138,15 +12147,28 @@ void HistoryWidget::paintComposerBackground(
 	}
 }
 
+void HistoryWidget::updateComposerShadow() {
+	if (_composerShadow) {
+		_composerShadow->setBody(_showAnimation
+			? QRect()
+			: fieldBackgroundRect());
+	}
+}
+
 void HistoryWidget::paintAnimationBackground(QPainter &p) {
 	Ui::Material::PaintAnimationBackground(
 		p,
 		rect(),
 		Ui::Material::Surface::Conversation,
 		st::windowBg);
-	paintComposerBackground(
+	const auto composer = _showAnimation
+		? _showAnimationComposerRect
+		: fieldBackgroundRect();
+	Ui::Material::PaintFloatingShadow(
 		p,
-		_showAnimation ? _showAnimationComposerRect : fieldBackgroundRect());
+		composer,
+		st::softPanelsComposeRadius);
+	paintComposerBackground(p, composer);
 }
 
 bool HistoryWidget::paintShowAnimationFrame() {

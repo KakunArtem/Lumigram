@@ -9,11 +9,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "ui/chat/chat_style_radius.h"
 #include "ui/chat/chat_theme_readability.h"
+#include "ui/widgets/shadow.h"
 #include "ui/painter.h"
 #include "ui/rp_widget.h"
 #include "ui/ui_utility.h"
 #include "styles/palette.h"
 #include "styles/style_basic.h"
+#include "styles/style_widgets.h"
 #include "styles/style_window_soft_panels.h"
 
 #include <QtGui/QPainter>
@@ -34,6 +36,16 @@ constexpr auto kTopHighlightAlpha = 51;
 	auto result = QPainterPath();
 	result.addRoundedRect(QRectF(pill), radius, radius);
 	return result;
+}
+
+struct FloatingShadowLayers {
+	BoxShadow wide = BoxShadow(st::softPanelsShadowWide);
+	BoxShadow contact = BoxShadow(st::softPanelsShadowContact);
+};
+
+[[nodiscard]] const FloatingShadowLayers &LayersFor(int radius) {
+	static auto Cache = base::flat_map<int, FloatingShadowLayers>();
+	return Cache[radius];
 }
 
 void PaintPillOutline(QPainter &p, const QRect &pill) {
@@ -212,6 +224,59 @@ void PaintRoundedSurface(
 	if (!Grabbing()) {
 		PaintSurfaceOutline(p, rect, radius, surface);
 	}
+}
+
+QMargins FloatingShadowExtend() {
+	return SoftPanels()
+		? BoxShadow::ExtendFor(st::softPanelsShadowWide)
+		: QMargins();
+}
+
+void PaintFloatingShadow(QPainter &p, const QRect &body, int radius) {
+	if (!SoftPanels() || body.isEmpty()) {
+		return;
+	}
+	const auto dark = IsDarkPalette(*style::main_palette::get());
+	const auto &wide = dark
+		? st::softPanelsShadowWideNight
+		: st::softPanelsShadowWide;
+	const auto &contact = dark
+		? st::softPanelsShadowContactNight
+		: st::softPanelsShadowContact;
+	const auto &layers = LayersFor(radius);
+	layers.wide.paint(p, body, radius, wide.opacity);
+	layers.contact.paint(p, body, radius, contact.opacity);
+}
+
+FloatingShadow::FloatingShadow(not_null<QWidget*> parent, int radius)
+: RpWidget(parent)
+, _radius(radius) {
+	setAttribute(Qt::WA_TransparentForMouseEvents);
+	hide();
+	RepaintOnFillsChanged(this);
+	style::PaletteChanged() | rpl::on_next([=] {
+		update();
+	}, lifetime());
+}
+
+void FloatingShadow::setBody(QRect body) {
+	if (body.isEmpty()) {
+		hide();
+		return;
+	}
+	setGeometry(body.marginsAdded(FloatingShadowExtend()));
+	show();
+}
+
+void FloatingShadow::paintEvent(QPaintEvent *e) {
+	if (Active() && Grabbing()) {
+		return;
+	}
+	auto p = QPainter(this);
+	PaintFloatingShadow(
+		p,
+		rect().marginsRemoved(FloatingShadowExtend()),
+		_radius);
 }
 
 void PaintListCard(QPainter &p, const QRectF &rect, float64 radius) {

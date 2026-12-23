@@ -69,6 +69,10 @@ class Result;
 struct ResultSelected;
 } // namespace InlineBots
 
+namespace Ui::Material {
+class FloatingShadow;
+} // namespace Ui::Material
+
 namespace Ui {
 class AbstractButton;
 class SendButton;
@@ -195,6 +199,7 @@ public:
 	void move(int x, int y);
 	void resizeToWidth(int width);
 	[[nodiscard]] QMargins outerMargins() const;
+	void setFloatingShadowMargins(QMargins margins);
 	void setAutocompleteBoundingRect(QRect rect);
 	[[nodiscard]] rpl::producer<int> height() const;
 	[[nodiscard]] int heightCurrent() const;
@@ -407,6 +412,7 @@ private:
 	void updateAttachBotsMenu();
 	void updateHeight();
 	void updateWrappingVisibility();
+	void updateFloatingShadow();
 	void refreshSendGiftToggle();
 	void updateControlsVisibility();
 	void updateControlsGeometry(QSize size);
@@ -593,6 +599,8 @@ private:
 
 	const std::unique_ptr<Ui::RpWidget> _wrap;
 	std::unique_ptr<Ui::RpWidget> _writeRestricted;
+	std::unique_ptr<Ui::Material::FloatingShadow> _floatingShadow;
+	QMargins _floatingShadowMargins;
 	rpl::event_stream<FullReplyTo> _jumpToItemRequests;
 
 	std::optional<Ui::RoundRect> _backgroundRect;

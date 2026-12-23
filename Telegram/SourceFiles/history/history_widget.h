@@ -100,6 +100,10 @@ template <typename Widget>
 class SlideWrap;
 } // namespace Ui
 
+namespace Ui::Material {
+class FloatingShadow;
+} // namespace Ui::Material
+
 namespace Ui::Emoji {
 class SuggestionsController;
 } // namespace Ui::Emoji
@@ -679,6 +683,7 @@ private:
 	[[nodiscard]] int composerWidth() const;
 	[[nodiscard]] QRect composerButtonRect() const;
 	void paintComposerBackground(QPainter &p, const QRect &rect) const;
+	void updateComposerShadow();
 	void paintEditHeader(
 		QPainter &p,
 		const QRect &rect,
@@ -919,6 +924,7 @@ private:
 
 	object_ptr<HistoryView::TopBarWidget> _topBar;
 	object_ptr<Ui::ElasticScroll> _scroll;
+	const std::unique_ptr<Ui::Material::FloatingShadow> _composerShadow;
 	QPointer<HistoryInner> _list;
 	base::weak_ptr<ListRevealHold> _listRevealHold;
 	History *_migrated = nullptr;

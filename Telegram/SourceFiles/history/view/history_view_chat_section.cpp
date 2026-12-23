@@ -4804,6 +4804,12 @@ void ChatWidget::updateControlsGeometry() {
 	const auto scrollSize = QSize(innerWidth, scrollHeight);
 	// A resize may show a top bar and nest a relayout that must win.
 	_composeControls->move(0, composeTop);
+	_composeControls->setFloatingShadowMargins({
+		0,
+		_suggestOptions ? st::historyReplyHeight : 0,
+		0,
+		(_kbScroll && !_kbScroll->isHidden()) ? _kbScroll->height() : 0,
+	});
 	_composeControlsTop = composeTop;
 	_scroll->move(tabsLeftSkip, top);
 	if (_scroll->size() != scrollSize) {

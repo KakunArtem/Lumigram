@@ -7,13 +7,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #pragma once
 
+#include "ui/rp_widget.h"
 #include "ui/ui_material.h"
 
 #include <QtCore/QMargins>
-
-namespace Ui {
-class RpWidget;
-} // namespace Ui
 
 namespace Ui::Material {
 
@@ -47,6 +44,24 @@ void PaintRoundedSurface(
 	int radius,
 	Surface surface,
 	const style::color &solid);
+
+// Paints only around the body, so it may lie over what it belongs to.
+[[nodiscard]] QMargins FloatingShadowExtend();
+void PaintFloatingShadow(QPainter &p, const QRect &body, int radius);
+
+class FloatingShadow final : public RpWidget {
+public:
+	FloatingShadow(not_null<QWidget*> parent, int radius);
+
+	void setBody(QRect body);
+
+protected:
+	void paintEvent(QPaintEvent *e) override;
+
+private:
+	const int _radius = 0;
+
+};
 
 // A soft translucent card; a negative radius uses the popup panel radius.
 void PaintListCard(QPainter &p, const QRectF &rect, float64 radius = -1.);
