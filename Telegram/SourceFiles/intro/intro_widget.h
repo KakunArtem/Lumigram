@@ -130,6 +130,7 @@ private:
 	void createLanguageLink();
 	void checkUpdateStatus();
 	void setupNextButton();
+	void setupNextButtonColors();
 	void handleUpdates(const MTPUpdates &updates);
 	void handleUpdate(const MTPUpdate &update);
 	void backRequested();

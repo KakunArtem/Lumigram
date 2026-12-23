@@ -33,10 +33,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mtproto/mtproto_dc_options.h"
 #include "storage/localstorage.h"
 #include "ui/boxes/confirm_box.h"
+#include "ui/chat/chat_theme_readability.h"
 #include "ui/text/format_values.h" // Ui::FormatPhone
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/labels.h"
 #include "ui/wrap/fade_wrap.h"
+#include "ui/ui_brand.h"
 #include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "window/section_widget.h"
@@ -58,6 +60,12 @@ using namespace ::Intro::details;
 	return Ui::Material::SoftPanels()
 		? st::softPanelsIntroNext
 		: st::introNextButton;
+}
+
+[[nodiscard]] int CoverHeight(not_null<Step*> step) {
+	return (step->hasCover() && !Ui::Material::SoftPanels())
+		? st::introCoverHeight
+		: 0;
 }
 
 [[nodiscard]] QString ComputeNewAccountCountry() {
@@ -403,7 +411,7 @@ void Widget::historyMove(StackAction action, Animate animate) {
 	getStep()->prepareShowAnimated(wasStep);
 	if (wasStep->hasCover() != getStep()->hasCover()) {
 		_nextTopFrom = wasStep->contentTop() + st::introNextTop;
-		_controlsTopFrom = wasStep->hasCover() ? st::introCoverHeight : 0;
+		_controlsTopFrom = CoverHeight(wasStep);
 		_coverShownAnimation.start(
 			[this] { updateControlsGeometry(); },
 			0.,
@@ -740,6 +748,9 @@ void Widget::setupNextButton() {
 	) | rpl::filter([](const QString &text) {
 		return !text.isEmpty();
 	}));
+	if (Ui::Material::SoftPanels()) {
+		setupNextButtonColors(); // Showing the button grabs it for the fade.
+	}
 	getStep()->nextButtonText(
 	) | rpl::map([](const QString &text) {
 		return !text.isEmpty();
@@ -763,6 +774,29 @@ void Widget::setupNextButton() {
 	// WHY: a label can change between steps without anything causing a layout.
 	_next->widthValue() | rpl::on_next([=] {
 		updateControlsGeometry();
+	}, _stepLifetime);
+}
+
+void Widget::setupNextButtonColors() {
+	if (!getStep()->hasCover()) {
+		getStep()->nextButtonText() | rpl::filter([](const QString &text) {
+			return !text.isEmpty();
+		}) | rpl::on_next([=] {
+			_next->entity()->setTextFgOverride(std::nullopt);
+			_next->entity()->setRippleOverride(std::nullopt);
+			_next->entity()->setBrushOverride(std::nullopt);
+		}, _stepLifetime);
+		return;
+	}
+	const auto next = _next->entity();
+	next->setTextFgOverride(Ui::Brand::LabelColor());
+	next->setRippleOverride(Ui::Brand::RippleColor());
+	next->setBrushOverride(Ui::Brand::ButtonBrush(next->isOver()));
+	next->events() | rpl::filter([](not_null<QEvent*> e) {
+		return (e->type() == QEvent::Enter) || (e->type() == QEvent::Leave);
+	}) | rpl::on_next([=](not_null<QEvent*> e) {
+		next->setBrushOverride(
+			Ui::Brand::ButtonBrush(e->type() == QEvent::Enter));
 	}, _stepLifetime);
 }
 
@@ -825,6 +859,15 @@ void Widget::paintEvent(QPaintEvent *e) {
 		st::windowBg);
 	const auto card = cardRect();
 	if (!card.isEmpty()) {
+		const auto shown = _coverShownAnimation.value(1.);
+		const auto glow = getStep()->hasCover() ? shown : (1. - shown);
+		if (glow > 0.) {
+			Ui::Brand::PaintWindowGlow(
+				p,
+				rect(),
+				Ui::IsDarkPalette(*style::main_palette::get()),
+				glow);
+		}
 		Window::SoftPanels::PaintCard(p, card);
 	}
 }
@@ -835,7 +878,7 @@ QRect Widget::cardRect() const {
 		return QRect();
 	}
 	const auto top = step->contentTop() + (step->hasCover()
-		? st::introCoverTitleTop
+		? st::introSoftPanelsCard.top()
 		: st::introTitleTop);
 	auto bottom = top;
 	const auto include = [&](QWidget *widget) {
@@ -871,7 +914,7 @@ void Widget::updateControlsGeometry() {
 
 	const auto controlsTop = anim::interpolate(
 		_controlsTopFrom,
-		getStep()->hasCover() ? st::introCoverHeight : 0,
+		CoverHeight(getStep()),
 		shown);
 	_settings->moveToRight(skip, controlsTop + skip);
 	if (_testModeLabel) {

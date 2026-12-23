@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_utility.h"
 #include "ui/widgets/soft_controls.h"
 #include "ui/color_contrast.h"
+#include "ui/ui_brand.h"
 #include "ui/style/style_core_color.h"
 
 #include "rpl/lifetime.h"
@@ -717,6 +718,16 @@ void TestButtonTint() {
 		"no tint where no label can read");
 }
 
+void TestBrandButtonReads() {
+	for (const auto over : { false, true }) {
+		for (const auto &stop : Ui::Brand::GradientStops(over)) {
+			Check(
+				Ui::CountContrast(Ui::Brand::LabelColor(), stop.second) >= 4.5,
+				"the brand label reads on its gradient");
+		}
+	}
+}
+
 void TestIconHoverStronger() {
 	const auto white = QColor(0xff, 0xff, 0xff);
 	const auto rest = ReadableOver(
@@ -869,6 +880,7 @@ int main(int argc, char *argv[]) {
 	TestControlFill();
 	TestButtonRadius();
 	TestButtonTint();
+	TestBrandButtonReads();
 	TestIconHoverStronger();
 	TestRowHoverTextReads();
 	TestSelectedTintTextReads();

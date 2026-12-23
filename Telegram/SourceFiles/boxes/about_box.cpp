@@ -19,6 +19,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/buttons.h"
 #include "ui/wrap/vertical_layout.h"
 #include "ui/painter.h"
+#include "ui/ui_brand.h"
+#include "ui/ui_material.h"
 #include "ui/rect.h"
 #include "ui/vertical_list.h"
 
@@ -63,57 +65,105 @@ rpl::producer<TextWithEntities> Text3() {
 		tr::marked);
 }
 
+void OpenVersion(not_null<Ui::GenericBox*> box) {
+	if (cRealAlphaVersion()) {
+		auto url = u"https://tdesktop.com/"_q;
+		if (Platform::IsWindows32Bit()) {
+			url += u"win/%1.zip"_q;
+		} else if (Platform::IsWindows64Bit()) {
+			url += u"win64/%1.zip"_q;
+		} else if (Platform::IsWindowsARM64()) {
+			url += u"winarm/%1.zip"_q;
+		} else if (Platform::IsMac()) {
+			url += u"mac/%1.zip"_q;
+		} else if (Platform::IsLinux()) {
+			url += u"linux/%1.tar.xz"_q;
+		} else {
+			Unexpected("Platform value.");
+		}
+		url = url.arg(u"talpha%1_%2"_q
+			.arg(cRealAlphaVersion())
+			.arg(Core::countAlphaVersionSignature(cRealAlphaVersion())));
+
+		QGuiApplication::clipboard()->setText(url);
+
+		box->getDelegate()->show(
+			Ui::MakeInformBox(
+				"The link to the current private alpha "
+				"version of Lumigram was copied "
+				"to the clipboard."));
+	} else {
+		File::OpenUrl(Core::App().changelogLink());
+	}
+}
+
+void AddBrandHead(
+		not_null<Ui::GenericBox*> box,
+		const QString &version) {
+	const auto layout = box->verticalLayout();
+	const auto mark = layout->add(
+		object_ptr<Ui::RpWidget>(box));
+	mark->resize(
+		mark->width(),
+		st::aboutBrandMark + 2 * st::aboutBrandMarkSkip);
+	mark->paintRequest(
+	) | rpl::on_next([=] {
+		auto p = QPainter(mark);
+		Ui::Brand::PaintMark(p, QRect(
+			(mark->width() - st::aboutBrandMark) / 2,
+			st::aboutBrandMarkSkip,
+			st::aboutBrandMark,
+			st::aboutBrandMark));
+	}, mark->lifetime());
+
+	layout->add(
+		object_ptr<Ui::FlatLabel>(
+			box,
+			AppName.utf16(),
+			st::aboutBrandTitle),
+		st::boxRowPadding,
+		style::al_top);
+	const auto button = layout->add(
+		object_ptr<Ui::RoundButton>(
+			box,
+			rpl::single(version),
+			st::aboutBrandVersion),
+		QMargins(
+			st::boxRowPadding.left(),
+			st::aboutBrandVersionSkip,
+			st::boxRowPadding.right(),
+			0),
+		style::al_top);
+	button->setFullRadius(true);
+	button->setSoftTinted(true);
+	button->setClickedCallback([=] { OpenVersion(box); });
+}
+
 } // namespace
 
 void AboutBox(not_null<Ui::GenericBox*> box) {
-	box->setTitle(AppName.utf16());
+	const auto layout = box->verticalLayout();
+	const auto text = tr::lng_about_version(
+		tr::now,
+		lt_version,
+		currentVersionText());
+	if (Ui::Material::SoftPanels()) {
+		AddBrandHead(box, text);
+	} else {
+		box->setTitle(AppName.utf16());
 
-	auto layout = box->verticalLayout();
-
-	const auto version = layout->add(
-		object_ptr<Ui::LinkButton>(
-			box,
-			tr::lng_about_version(
-				tr::now,
-				lt_version,
-				currentVersionText()),
-			st::aboutVersionLink),
-		QMargins(
-			st::boxRowPadding.left(),
-			-st::lineWidth * 3,
-			st::boxRowPadding.right(),
-			st::boxRowPadding.bottom()));
-	version->setClickedCallback([=] {
-		if (cRealAlphaVersion()) {
-			auto url = u"https://tdesktop.com/"_q;
-			if (Platform::IsWindows32Bit()) {
-				url += u"win/%1.zip"_q;
-			} else if (Platform::IsWindows64Bit()) {
-				url += u"win64/%1.zip"_q;
-			} else if (Platform::IsWindowsARM64()) {
-				url += u"winarm/%1.zip"_q;
-			} else if (Platform::IsMac()) {
-				url += u"mac/%1.zip"_q;
-			} else if (Platform::IsLinux()) {
-				url += u"linux/%1.tar.xz"_q;
-			} else {
-				Unexpected("Platform value.");
-			}
-			url = url.arg(u"talpha%1_%2"_q
-				.arg(cRealAlphaVersion())
-				.arg(Core::countAlphaVersionSignature(cRealAlphaVersion())));
-
-			QGuiApplication::clipboard()->setText(url);
-
-			box->getDelegate()->show(
-				Ui::MakeInformBox(
-					"The link to the current private alpha "
-					"version of Lumigram was copied "
-					"to the clipboard."));
-		} else {
-			File::OpenUrl(Core::App().changelogLink());
-		}
-	});
+		const auto version = layout->add(
+			object_ptr<Ui::LinkButton>(
+				box,
+				text,
+				st::aboutVersionLink),
+			QMargins(
+				st::boxRowPadding.left(),
+				-st::lineWidth * 3,
+				st::boxRowPadding.right(),
+				st::boxRowPadding.bottom()));
+		version->setClickedCallback([=] { OpenVersion(box); });
+	}
 
 	Ui::AddSkip(layout, st::aboutTopSkip);
 

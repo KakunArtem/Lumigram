@@ -1829,6 +1829,8 @@ defaultComposeControls: ComposeControls {
 	chooseSendAs: defaultChooseSendAs;
 }
 
+softPanelsEmptyLetter: icon {{ "brand_letter-65x72", msgServiceFg }};
+softPanelsEmptyLetterSkip: 18px;
 softPanelsComposeMargins: margins(16px, 0px, 16px, 14px);
 softPanelsComposeRadius: 18px;
 softPanelsComposeField: InputField(historyComposeField) {

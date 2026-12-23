@@ -10,6 +10,8 @@ add_library(tdesktop::td_ui ALIAS td_ui)
 
 nice_target_sources(td_ui ${src_loc}
 PRIVATE
+    ui/ui_brand.cpp
+    ui/ui_brand.h
     ui/ui_material.cpp
     ui/ui_material.h
     ui/ui_material_bars.cpp

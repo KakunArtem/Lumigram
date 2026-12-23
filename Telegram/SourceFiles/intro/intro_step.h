@@ -200,6 +200,8 @@ private:
 
 	void prepareCoverMask();
 	void paintCover(QPainter &p, int top);
+	void paintBrandCover(QPainter &p, int top);
+	[[nodiscard]] int brandContentTop() const;
 
 	const not_null<Main::Account*> _account;
 	const not_null<Data*> _data;

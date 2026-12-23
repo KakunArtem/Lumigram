@@ -162,6 +162,23 @@ aboutVersionLink: LinkButton(defaultLinkButton) {
 	color: windowSubTextFg;
 	overColor: windowSubTextFg;
 }
+aboutBrandMark: 72px;
+aboutBrandMarkSkip: 18px;
+aboutBrandTitle: FlatLabel(defaultFlatLabel) {
+	textFg: boxTitleFg;
+	align: align(top);
+	style: TextStyle(semiboldTextStyle) {
+		font: font(20px semibold);
+		lineHeight: 28px;
+	}
+}
+aboutBrandVersion: RoundButton(defaultBoxButton) {
+	width: -24px;
+	height: 24px;
+	textTop: 3px;
+	style: defaultTextStyle;
+}
+aboutBrandVersionSkip: 6px;
 aboutTopSkip: 19px;
 aboutSkip: 14px;
 aboutLabel: FlatLabel(defaultFlatLabel) {

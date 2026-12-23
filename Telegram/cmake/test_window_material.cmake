@@ -31,6 +31,8 @@ PRIVATE
     ui/color_contrast.h
     ui/chat/chat_theme_readability.cpp
     ui/chat/chat_theme_readability.h
+    ui/ui_brand.cpp
+    ui/ui_brand.h
     ui/ui_material.cpp
     ui/ui_material.h
     ui/ui_selection_glide.cpp

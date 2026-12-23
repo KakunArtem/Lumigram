@@ -250,6 +250,7 @@ constexpr auto kFullDayInMs = 86400 * 1000;
 constexpr auto kSaveDraftTimeout = crl::time(1000);
 constexpr auto kSaveDraftAnywayTimeout = 5 * crl::time(1000);
 constexpr auto kSaveCloudDraftIdleTimeout = 14 * crl::time(1000);
+constexpr auto kEmptyLetterOpacity = 0.22;
 constexpr auto kRefreshSlowmodeLabelTimeout = crl::time(200);
 constexpr auto kCommonModifiers = 0
 	| Qt::ShiftModifier
@@ -12222,17 +12223,32 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 		const auto h = st::msgServiceFont->height
 			+ st::msgServicePadding.top()
 			+ st::msgServicePadding.bottom();
+		const auto available = height()
+			- fieldHeight()
+			- 2 * st::historySendPadding
+			- st::msgServiceMargin.top()
+			- st::msgServiceMargin.bottom();
+		const auto &letter = st::softPanelsEmptyLetter;
+		const auto added = letter.height() + st::softPanelsEmptyLetterSkip;
+		const auto letterShown = Ui::Material::SoftPanels()
+			&& (available >= h + added);
+		const auto shift = letterShown ? (added / 2) : 0;
 		const auto tr = QRect(
 			(width() - w) / 2,
-			st::msgServiceMargin.top() + (height()
-				- fieldHeight()
-				- 2 * st::historySendPadding
-				- h
-				- st::msgServiceMargin.top()
-				- st::msgServiceMargin.bottom()) / 2,
+			st::msgServiceMargin.top() + (available - h) / 2 + shift,
 			w,
 			h);
 		const auto st = controller()->chatStyle();
+		if (letterShown) {
+			p.setOpacity(kEmptyLetterOpacity);
+			letter.paint(
+				p,
+				(width() - letter.width()) / 2,
+				tr.top() - added,
+				width(),
+				st->msgServiceFg()->c);
+			p.setOpacity(1.);
+		}
 		HistoryView::ServiceMessagePainter::PaintBubble(p, st, tr);
 
 		p.setPen(st->msgServiceFg());

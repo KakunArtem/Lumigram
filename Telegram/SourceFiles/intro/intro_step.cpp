@@ -33,6 +33,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/slide_animation.h"
 #include "ui/widgets/labels.h"
 #include "ui/wrap/fade_wrap.h"
+#include "ui/ui_brand.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "window/window_controller.h"
 
@@ -74,9 +76,11 @@ Step::Step(
 	this,
 	object_ptr<Ui::FlatLabel>(
 		this,
-		_hasCover
-			? st::introCoverDescription
-			: st::introDescription)) {
+		!_hasCover
+			? st::introDescription
+			: Ui::Material::SoftPanels()
+			? st::introBrandDescription
+			: st::introCoverDescription)) {
 	hide();
 	style::PaletteChanged(
 	) | rpl::on_next([=] {
@@ -418,7 +422,7 @@ void Step::paintContentSnapshot(QPainter &p, const QPixmap &snapshot, float64 al
 }
 
 void Step::prepareCoverMask() {
-	if (!_coverMask.isNull()) return;
+	if (!_coverMask.isNull() || Ui::Material::SoftPanels()) return;
 
 	auto maskWidth = style::DevicePixelRatio();
 	auto maskHeight = st::introCoverHeight * style::DevicePixelRatio();
@@ -439,7 +443,30 @@ void Step::prepareCoverMask() {
 	_coverMask = Ui::PixmapFromImage(std::move(mask));
 }
 
+void Step::paintBrandCover(QPainter &p, int top) {
+	const auto size = st::introBrandMark;
+	const auto opacity = p.opacity();
+	p.setOpacity(opacity * (1. + top / float64(st::introCoverHeight)));
+	Ui::Brand::PaintMark(p, QRect(
+		(width() - size) / 2,
+		brandContentTop() + st::introSoftPanelsCard.top() + top,
+		size,
+		size));
+	p.setOpacity(opacity);
+}
+
+int Step::brandContentTop() const {
+	const auto card = st::introNextTop
+		+ st::softPanelsIntroNext.height
+		+ st::introSoftPanelsCard.bottom();
+	return std::max((height() - card) / 2, 0);
+}
+
 void Step::paintCover(QPainter &p, int top) {
+	if (Ui::Material::SoftPanels()) {
+		paintBrandCover(p, top);
+		return;
+	}
 	auto coverHeight = top + st::introCoverHeight;
 	if (coverHeight > 0) {
 		p.drawPixmap(
@@ -490,6 +517,9 @@ int Step::contentLeft() const {
 }
 
 int Step::contentTop() const {
+	if (_hasCover && Ui::Material::SoftPanels()) {
+		return brandContentTop();
+	}
 	auto result = (height() - st::introHeight) / 2;
 	accumulate_max(result, st::introStepTopMin);
 	if (_hasCover) {

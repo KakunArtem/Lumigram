@@ -45,6 +45,10 @@ introCoverDescription: FlatLabel(defaultFlatLabel) {
 	}
 }
 introCoverDescriptionTop: 174px;
+introBrandMark: 96px;
+introBrandDescription: FlatLabel(introCoverDescription) {
+	textFg: windowSubTextFg;
+}
 introTitle: FlatLabel(defaultFlatLabel) {
 	textFg: introTitleFg;
 	style: TextStyle(defaultTextStyle) {
