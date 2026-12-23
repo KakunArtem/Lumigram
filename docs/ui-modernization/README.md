@@ -76,6 +76,14 @@ Windows 11 as the design target.
   edge of panels and bars. The chat list is a full container. Built from the
   [depth and edges plan](plans/2026-12-23-polish-depth-edges.md); the
   user approved it after two fixes ([checks](checks/polish-depth-edges.md)).
+- Header picture (2026-12-23): the chat's picture left of its name in the
+  conversation header, 38 px everywhere. Built from the
+  [header picture plan](plans/2026-12-23-polish-header-picture.md) and approved
+  by the user ([checks](checks/polish-header-picture.md)).
+- Selected chat (2026-12-23): a light accent tint over the panel, for the open
+  chat and the selected folder, in place of the solid light blue the user found
+  too bright. Built and approved by the user
+  ([checks](checks/chat-list.md#light-tint-2026-12-23)).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

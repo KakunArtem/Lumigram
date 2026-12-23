@@ -32,6 +32,9 @@ every button state the plan lists at the Soft Panels rail width.
 - The rail is 64 px, the mockup's width, which the user adopted under Soft
   Panels (2026-10-31): `windowFiltersSoftPanelsWidth`. Telegram's 72 px stays
   with Soft Panels off.
+- On 2026-12-23 the selected pill became a
+  [light tint](../../checks/chat-list.md#light-tint-2026-12-23), shared with the
+  open chat.
 - The user chose a light rail (2026-10-31). Panel B draws it: the selected
   pill is the opaque `Ui::Material::SelectedFill()` (`#c6e5f7` day,
   `#294058` night), and its label and icon take the accent color, as

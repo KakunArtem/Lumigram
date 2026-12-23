@@ -81,6 +81,7 @@ Margins are left, top, right, bottom.
 | --- | --- | --- | --- |
 | `margins(12px, 0px, 12px, 4px)` | `softPanelsBarMargins` | `SourceFiles/window/window_soft_panels.style` | A bar in its row |
 | `margins(16px, 0px, 16px, 14px)` | `softPanelsComposeMargins` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer in the conversation |
+| `10px` | `topBarSoftInfoLeft` | `SourceFiles/info/info.style` | The chat's 38 px picture in a header, less the 2 px inside its button |
 | `12px` | `settingsCardInset` | `SourceFiles/info/info.style` | Cards in settings, from each side |
 | `margins(24px, 22px, 24px, 20px)` | `introSoftPanelsCard` | `SourceFiles/intro/intro.style` | Content in the sign-in card |
 | `margins(24px, 22px, 24px, 20px)` | `lockSoftPanelsCard` | `SourceFiles/window/window_lock_widgets.style` | Content in the lock card |
@@ -123,7 +124,7 @@ A surface takes one level. Built by the
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `37 rows checked`:
+file, then `38 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"

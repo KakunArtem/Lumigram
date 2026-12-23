@@ -8,7 +8,8 @@ a real window. Plan: [navigation rail](../plans/2026-10-29-navigation-rail.md).
 
 Under Soft Panels the rail is 64 px wide and part of the navigation panel. Its labels
 use `windowSubTextFg`, its icons `menuIconFg`, and the selected label and icon
-`windowActiveTextFg`. The selected folder is a rounded 10 px pill in `SelectedFill()`
+`windowActiveTextFg`. The selected folder is a rounded 10 px pill in `SelectedFill()`,
+a [light tint](chat-list.md#light-tint-2026-12-23) since 2026-12-23,
 with a 3 by 20 px accent marker at the rail's edge. Hover is a rounded pill in the soft
 hover tint, and the ripple keeps the pill's shape. Without Soft Panels the rail keeps
 its dark upstream look, and `sideBarTextFg` and `sideBarTextFgActive` are raised to

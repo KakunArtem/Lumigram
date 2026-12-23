@@ -460,12 +460,12 @@ are style values, so they follow the interface scale.
   custom and cloud themes work unchanged.
 - The selected pill of the rail (C9) and of the open chat row (C10) is
   `[[nodiscard]] QColor Ui::Material::SelectedFill()` in `ui/ui_material.h`:
-  `windowBgActive` at alpha 0.30 composited over `windowBg`, an opaque color
-  (`#c6e5f7` day, `#294058` night, close to the mockup's `#cbdff4` and
-  `#284661`). It is painted opaque in solid and material mode: C3 adjusts text
-  against the panel, so over a translucent pill adjusted secondary text would
-  fall to 3.9:1 (day) and 3.5:1 (night). Content on it keeps its normal, not
-  its `*Active`, colors.
+  `windowBgActive` at alpha 0.12 in light palettes and 0.16 in dark ones,
+  painted over the panel in solid and material mode, so the desktop shows
+  through it. It comes from `Ui::Material::SelectedTint`. The user chose this
+  light tint on 2026-12-23 in place of an opaque pill at 0.30, which they found
+  too bright. Content on it keeps its normal, not its `*Active`, colors, from
+  entries adjusted to 5.4:1 on the panel, which leaves 4.5:1 on the tint.
 
 - A tinted button (V8) is the label color at alpha 0.14 in light palettes and
   0.20 in dark ones, 0.22 and 0.28 while hovered or pressed.
@@ -487,11 +487,12 @@ its row here and to C3's table in `window/window_material.cpp`.
 
 | Entries | Roles | Target | Plan |
 | --- | --- | --- | --- |
-| `windowSubTextFg`, `dialogsTextFg`, `dialogsDateFg`, `dialogsTextFgService`, `windowActiveTextFg`, `historyComposeAreaFgService` | Navigation, Conversation | 4.5:1 | C3 |
+| `windowSubTextFg`, `dialogsTextFg`, `dialogsDateFg`, `dialogsTextFgService`, `historyComposeAreaFgService` | Navigation, Conversation | 4.5:1 | C3 |
+| `windowActiveTextFg` | Navigation, Conversation | 4.5:1; 5.4:1 under Soft Panels, which leaves 4.5:1 on the selected folder's tint | C3, C9 |
 | `titleButtonFg`, `titleButtonFgActive`, `titleButtonCloseFg`, `titleButtonCloseFgActive` | Window | 3:1 | C8 |
 | `titleFg`, `titleFgActive` (the canary build label) | Window | 4.5:1 | C8 |
 | `placeholderFg` | Navigation, Bar | 4.5:1 | C10 |
-| `dialogsTextFgOver`, `dialogsDateFgOver`, `dialogsTextFgServiceOver` | Navigation | 5.4:1, which leaves 4.5:1 under the row hover tint | C10 |
+| `dialogsTextFgOver`, `dialogsDateFgOver`, `dialogsTextFgServiceOver` | Navigation | 5.4:1, which leaves 4.5:1 under the row hover tint and on the open chat's tint | C10 |
 | `sideBarTextFg`, `sideBarTextFgActive` (the rail without Soft Panels) | Navigation | 4.5:1 | C9 |
 | `checkboxFg`, `activeLineFg` | Navigation, Conversation, Popup | 3:1 | C17 |
 | `lightButtonFg` | Navigation, Conversation, Popup | 4.5:1 | C17 |

@@ -14,6 +14,10 @@ row states in the night theme and the exact geometry.
 - [Reference sheet](chat-list.html): standalone and offline; panel A crops
   the [C7 mockup screenshots](../c7-shell-layout/README.md).
 - [Screenshot](chat-list.png): rendered at 100% by headless Chrome on macOS.
+- [Selected chat](selected-chat.png) ([source](selected-chat.html)), 2026-12-23:
+  the opaque pill and three softer ones. The user chose A, the light tint. It
+  replaces the opaque pill described below; the built values are in
+  [chat list checks](../../checks/chat-list.md#light-tint-2026-12-23).
 
 ## Panels
 

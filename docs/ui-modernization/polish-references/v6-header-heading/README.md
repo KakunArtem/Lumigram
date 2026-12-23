@@ -1,6 +1,8 @@
 # V6 Header and heading: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: the header picture is
+[built](../../checks/polish-header-picture.md) and approved; the heading is
+not taken. Index:
 [visual polish references](../README.md).
 
 Two places where the built window still differs from the approved mockup: the
@@ -14,6 +16,9 @@ the other sheets.
   the font.
 - [Screenshot](header-heading.png) of the sheet, rendered at 100% by headless
   Chrome on Windows.
+- [Header picture](header-picture.png) ([source](header-picture.html)), at
+  200%: the header today and new, day and night, the special headers, and the
+  choice of size for narrow windows. The user chose A, 38 px.
 
 ## Panels
 
@@ -38,7 +43,7 @@ the other sheets.
 
 ## Needs from the user
 
-- The header picture: yes or no. It is suggested.
+- The header picture: answered on 2026-12-23, yes, at 38 px everywhere.
 - The heading: keep the single row (suggested), or take the mockup's heading
   with the 44 px it costs.
 

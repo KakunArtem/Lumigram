@@ -8,8 +8,9 @@ individually confirmed. Plan: [chat list](../plans/2026-10-29-chat-list.md).
 
 Under Soft Panels a highlighted row is a rounded 10 px pill inside the unchanged row,
 with margins 6, 1, 2, 1, or 4, 1, 4, 1 in the narrow list. Hover uses the soft hover tint
-while material is active and `dialogsBgOver` without it. The open chat is the opaque
-`SelectedFill()` pill with the row's normal text, badge and icon colors. The press ripple
+while material is active and `dialogsBgOver` without it. The open chat is the
+`SelectedFill()` pill with the row's normal text, badge and icon colors; it was opaque
+until the [light tint](#light-tint-2026-12-23). The press ripple
 is clipped to the pill. The archive row, search results, hashtag rows and peer results
 use the same pill.
 
@@ -157,3 +158,42 @@ Also open:
   and over the material. It was not changed.
 - Forum rows paint the jump-to-topic area from opaque corner images. It has not been seen
   on the pills.
+
+## Light tint, 2026-12-23
+
+Built, checked and approved by the user the same day ("All looks good"). The user found the open chat too bright
+and chose A, the light tint, from [a picture of three options](../component-references/c10-chat-list/selected-chat.png).
+
+The open chat and the selected folder are now the accent color at 12% by day and 16% at
+night over the panel, in place of an opaque 30% mix. The picture showed 20% at night; 16%
+keeps the text readable over a bright desktop.
+
+![Before and now, by day and at night](images/chat-list-tint/selected-chat.png)
+
+A disposable `-testagent` scenario opened the real main window, hidden and offline, with
+made-up chats and one folder. 20 of 20 runs passed: 100%, 125%, 150% and 200%, day and
+night, with the layout on and off, and with transparency off at 100%. The selected row
+measured as the panel plus the tint each time. These captures show what the app paints,
+not the desktop.
+
+Worst contrast on the tint over the measured Acrylic range, day, then night:
+
+| Entry | Ratio |
+| --- | --- |
+| `dialogsTextFgOver` | 5.21; 4.85 |
+| `dialogsDateFgOver` | 5.21; 4.86 |
+| `dialogsTextFgServiceOver` | 5.12; 4.87 |
+| `dialogsNameFgOver` | 8.64; 5.39 |
+| `windowActiveTextFg`, the selected folder | 5.12; 4.88 |
+
+`windowActiveTextFg` went from 4.5:1 to 5.4:1 on the panels under Soft Panels for this, so
+other accent text there is slightly stronger too. The unit test `test_window_material`
+checks the tint in the day, night and green night colors: 213 checks, no failure.
+
+With the layout off the chat list is unchanged. One of the 10 captures without folders
+differs, only in the chat's wallpaper.
+
+Found on the way and fixed: the folder list was placed before the menu button had its
+size. When the folder column appeared without a change of window height, such as after
+making the first folder, the first folder covered the menu button. The C9 work introduced
+it. The scenario now checks that no folder button covers another.

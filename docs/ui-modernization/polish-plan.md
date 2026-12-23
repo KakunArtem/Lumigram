@@ -31,7 +31,7 @@ added to the [component plans index](plans/README.md).
 | 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Done](plans/2026-12-22-polish-buttons.md) |
 | 2 | V2 | Shape scale | Small: four style literals and a token list | [Done](plans/2026-12-23-polish-shape-scale.md) |
 | 3 | V1 | Depth and edges | Medium: painting only | [Done](plans/2026-12-23-polish-depth-edges.md) |
-| 4 | V6 | Header picture | Small: one condition and a style | Any time; nothing depends on it |
+| 4 | V6 | Header picture | Small: one condition and a style | [Done](plans/2026-12-23-polish-header-picture.md) |
 | 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | The user picks which motions |
 | 6 | V4 | Branded surfaces | Medium: three screens | After V8; the user sets the scope |
 | 7 | V7 | Rail icons | Artwork: 39 icons | The user approves sample icons |
@@ -114,6 +114,11 @@ Earlier documents the workstream plans also read:
 - 2026-12-23: for V1, the two-layer shadow under the message field, the date
   and the jump button, and the top highlight: yes. After seeing it built: no
   highlight by day, and the chat list becomes a full container.
+- 2026-12-23: for V6, the picture in the header: yes, at 38 px everywhere,
+  narrow and separate windows included.
+- 2026-12-23: outside the workstreams, the open chat and the selected folder
+  get a [light tint](checks/chat-list.md#light-tint-2026-12-23) in place of the
+  solid light blue. V3's gliding selection moves this tint.
 
 ### Open, with what this plan assumes
 
@@ -123,7 +128,6 @@ only.
 
 | ID | Decision | Plan assumes | Needed before |
 | --- | --- | --- | --- |
-| V6 | Picture in the header | Yes | The V6 plan is written |
 | V6 | A heading above the chat list | No: the single row stays | Nothing; no work follows from "no" |
 | V3 | Which motions | The slide curve and the selection glide. The menu fade only after its prototype | The V3 plan is written |
 | V4 | Where the new start step shows | Only under Soft Panels, so other platforms and the upstream look keep the plane | The V4 plan is written |
@@ -309,7 +313,7 @@ New names are proposals; the workstream plan fixes them.
 - **Produces:** the chat's 38 px picture in the conversation header in the
   normal layout, 12 px from the edge, with the name and status moved right.
 - **Tests:** a private chat, a group, a forum topic, Saved Messages and
-  search-in-chat; the narrow one-column layout unchanged; a click on the
+  search-in-chat; the narrow one-column layout at the same 38 px; a click on the
   picture does what a click on the bar does today; right-to-left.
 - **Not in this workstream:** the chat list heading. A compose button would
   need a new menu, which is a behavior change.
@@ -419,7 +423,7 @@ the component plans and adds:
 | V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 5 / 5 | Done: built, reviewed and [checked](checks/polish-buttons.md); approved by the user on 2026-12-23 |
 | V2 | Shape scale | [plan](plans/2026-12-23-polish-shape-scale.md) | [reference](polish-references/v2-shape-scale/README.md) | 2 / 2 | Done: built and [checked](checks/polish-shape-scale.md); approved by the user on 2026-12-23 |
 | V1 | Depth and edges | [plan](plans/2026-12-23-polish-depth-edges.md) | [reference](polish-references/v1-depth-edges/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-depth-edges.md); approved by the user on 2026-12-23 |
-| V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |
+| V6 | Header picture | [plan](plans/2026-12-23-polish-header-picture.md) | [reference](polish-references/v6-header-heading/README.md) | 2 / 2 | Done: built, reviewed and [checked](checks/polish-header-picture.md); approved by the user on 2026-12-23 |
 | V3 | Motion | Not written | [reference](polish-references/v3-motion/README.md) | 0 | Grouped |
 | V4 | Branded surfaces | Not written | [reference](polish-references/v4-branded-surfaces/README.md) | 0 | Grouped |
 | V7 | Rail icons | Not written | [reference](polish-references/v7-icons/README.md) | 0 | Grouped |
