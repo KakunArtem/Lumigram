@@ -40,6 +40,7 @@ void PaintSurfaceOutline(
 	const QRect &rect,
 	int radius,
 	Surface surface);
+void PaintTopHighlight(QPainter &p, const QPainterPath &shape);
 void PaintRoundedSurface(
 	QPainter &p,
 	const QRect &rect,

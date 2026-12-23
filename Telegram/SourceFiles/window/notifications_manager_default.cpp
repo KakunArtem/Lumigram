@@ -38,7 +38,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/chat/chat_style_radius.h"
 #include "ui/painter.h"
 #include "ui/power_saving.h"
-#include "ui/ui_material.h"
+#include "ui/ui_material_bars.h"
 #include "ui/ui_utility.h"
 #include "window/window_controller.h"
 
@@ -533,6 +533,11 @@ void FinishCard(QPainter &p, QRect card) {
 		st::lineWidth));
 	p.setBrush(Qt::NoBrush);
 	p.drawPath(shape);
+
+	const auto radius = Ui::PopupPanelRadius() + st::lineWidth / 2.;
+	auto outer = QPainterPath();
+	outer.addRoundedRect(QRectF(card), radius, radius);
+	Ui::Material::PaintTopHighlight(p, outer);
 }
 
 QPainterPath CardShape(QRect rect) {

@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_material_bars.h"
 
 #include "ui/chat/chat_style_radius.h"
+#include "ui/chat/chat_theme_readability.h"
 #include "ui/painter.h"
 #include "ui/rp_widget.h"
 #include "ui/ui_utility.h"
@@ -22,6 +23,7 @@ namespace Ui::Material {
 namespace {
 
 constexpr auto kSelectedAlpha = 0.30;
+constexpr auto kTopHighlightAlpha = 51;
 
 [[nodiscard]] const style::color &RowSolid(Surface surface) {
 	return (surface == Surface::Navigation) ? st::dialogsBg : st::windowBg;
@@ -36,6 +38,7 @@ constexpr auto kSelectedAlpha = 0.30;
 
 void PaintPillOutline(QPainter &p, const QRect &pill) {
 	PaintSurfaceOutline(p, pill, st::softPanelsBarRadius, Surface::Bar);
+	PaintTopHighlight(p, PillShape(pill));
 }
 
 } // namespace
@@ -171,6 +174,23 @@ void PaintSurfaceOutline(
 		QRectF(rect).adjusted(inset, inset, -inset, -inset),
 		inner,
 		inner);
+	p.restore();
+	if (surface != Surface::Bar) { // The search field is a Bar, but not raised.
+		auto shape = QPainterPath();
+		shape.addRoundedRect(QRectF(rect), radius, radius);
+		PaintTopHighlight(p, shape);
+	}
+}
+
+void PaintTopHighlight(QPainter &p, const QPainterPath &shape) {
+	if (!SoftPanels() || !IsDarkPalette(*style::main_palette::get())) {
+		return;
+	}
+	p.save();
+	p.setRenderHint(QPainter::Antialiasing);
+	p.fillPath(
+		shape.subtracted(shape.translated(0, st::softPanelsBorderWidth)),
+		QColor(255, 255, 255, kTopHighlightAlpha));
 	p.restore();
 }
 
