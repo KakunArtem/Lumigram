@@ -84,7 +84,8 @@ struct AdjustmentRule {
 		{ &st::dialogsTextFgService,
 			{ Surface::Navigation, Surface::Conversation } },
 		{ &st::windowActiveTextFg,
-			{ Surface::Navigation, Surface::Conversation } },
+			{ Surface::Navigation, Surface::Conversation },
+			Ui::Material::SoftPanels() ? 5.4 : 4.5 }, // Reads on SelectedTint.
 		{ &st::historyComposeAreaFgService,
 			{ Surface::Navigation, Surface::Conversation } },
 		{ &st::titleButtonFg, { Surface::Window }, 3. },

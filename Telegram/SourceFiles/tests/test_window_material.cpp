@@ -763,6 +763,61 @@ void TestRowHoverTextReads() {
 	}
 }
 
+void TestSelectedTintTextReads() {
+	struct Case {
+		const char *name;
+		QColor surface;
+		QColor accent;
+		QColor message;
+		QColor link;
+		bool dark;
+	};
+	const auto cases = std::array{
+		Case{
+			"day",
+			QColor(0xff, 0xff, 0xff),
+			QColor(0x40, 0xa7, 0xe3),
+			QColor(0x91, 0x91, 0x91),
+			QColor(0x16, 0x8a, 0xcd),
+			false },
+		Case{
+			"night",
+			QColor(0x17, 0x21, 0x2b),
+			QColor(0x52, 0x88, 0xc1),
+			QColor(0x91, 0xa3, 0xb5),
+			QColor(0x6a, 0xb3, 0xf3),
+			true },
+		Case{
+			"green night",
+			QColor(0x28, 0x2e, 0x33),
+			QColor(0x3f, 0xc1, 0xb0),
+			QColor(0xa3, 0xa7, 0xae),
+			QColor(0x4b, 0xe1, 0xc3),
+			true },
+	};
+	for (const auto &c : cases) {
+		const auto tint = Ui::Material::SelectedTint(c.accent, c.dark);
+		Check(tint.rgb() == c.accent.rgb() && tint.alpha() < 255, c.name);
+		auto fill = c.surface;
+		fill.setAlphaF(Floor(Surface::Navigation, c.dark));
+		const auto range = AcrylicRange(c.dark);
+		for (const auto &text : { c.message, c.link }) {
+			const auto color = ReadableOver(
+				text,
+				c.surface,
+				Surface::Navigation,
+				c.dark,
+				5.4);
+			for (const auto &under : { range.darkest, range.brightest }) {
+				const auto ground = Composite(tint, Composite(fill, under));
+				Check(
+					Ui::CountContrast(color, ground) >= 4.5,
+					"text keeps 4.5:1 on the selected tint");
+			}
+		}
+	}
+}
+
 } // namespace
 
 namespace crl {
@@ -798,6 +853,7 @@ int main(int argc, char *argv[]) {
 	TestButtonTint();
 	TestIconHoverStronger();
 	TestRowHoverTextReads();
+	TestSelectedTintTextReads();
 	std::cout << "Checks: " << TotalChecks
 		<< ", failures: " << FailedChecks << std::endl;
 	return FailedChecks ? 1 : 0;

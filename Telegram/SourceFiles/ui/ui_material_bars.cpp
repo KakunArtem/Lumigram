@@ -24,7 +24,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 namespace Ui::Material {
 namespace {
 
-constexpr auto kSelectedAlpha = 0.30;
 constexpr auto kTopHighlightAlpha = 51;
 
 [[nodiscard]] const style::color &RowSolid(Surface surface) {
@@ -158,16 +157,9 @@ void AddBarFrame(not_null<RpWidget*> row) {
 }
 
 QColor SelectedFill() {
-	const auto active = st::windowBgActive->c;
-	const auto background = st::windowBg->c;
-	const auto mix = [](int over, int under) {
-		return int(std::lround(over * kSelectedAlpha
-			+ under * (1. - kSelectedAlpha)));
-	};
-	return QColor(
-		mix(active.red(), background.red()),
-		mix(active.green(), background.green()),
-		mix(active.blue(), background.blue()));
+	return SelectedTint(
+		st::windowBgActive->c,
+		IsDarkPalette(*style::main_palette::get()));
 }
 
 void PaintSurfaceOutline(

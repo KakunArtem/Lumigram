@@ -65,6 +65,7 @@ void PaintAnimationBackground(
 	const QRect &rect,
 	Surface surface,
 	const style::color &solid);
+[[nodiscard]] QColor SelectedTint(const QColor &accent, bool dark);
 [[nodiscard]] QColor MixFill(
 	const QColor &fill,
 	const QColor &tint,

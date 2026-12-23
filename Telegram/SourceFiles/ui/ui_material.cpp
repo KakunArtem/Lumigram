@@ -32,6 +32,8 @@ auto GrabDepth = 0;
 auto CurrentRevision = uint64(0);
 
 constexpr auto kBindingProperty = "_td_material_binding";
+constexpr auto kSelectedAlphaLight = 0.12;
+constexpr auto kSelectedAlphaDark = 0.16;
 
 struct WidgetBinding {
 	bool opaqueInSolidMode = false;
@@ -166,6 +168,12 @@ void PaintAnimationBackground(
 		Surface surface,
 		const style::color &solid) {
 	PaintSurface(p, rect, surface, solid);
+}
+
+QColor SelectedTint(const QColor &accent, bool dark) {
+	auto result = accent;
+	result.setAlphaF(dark ? kSelectedAlphaDark : kSelectedAlphaLight);
+	return result;
 }
 
 QColor MixFill(const QColor &fill, const QColor &tint, float64 progress) {
