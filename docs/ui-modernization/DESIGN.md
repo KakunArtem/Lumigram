@@ -28,11 +28,10 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 | `10px` | `dialogsSoftPanelsRowRadius` | `SourceFiles/dialogs/dialogs.style` | Chat rows |
 | `10px` | `windowFiltersSoftPanelsRadius` | `SourceFiles/window/window.style` | Folder pills in the rail |
 | `10px` | `themeEditorSoftSampleRadius` | `SourceFiles/window/window.style` | Color samples in the theme editor |
-| `12px` | `softPanelsNavigationRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation panel |
 | `12px` | `softPanelsPopupRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Popups, settings and menu cards, sign-in and lock cards, notifications, separate panels |
 | `12px` | `popupMenuSoftRadius` | `lib_ui/ui/widgets/widgets.style` | Menus |
 | `12px` | `themeEditorSoftRowRadius` | `SourceFiles/window/window.style` | Rows of the theme editor |
-| `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Conversation and third panels |
+| `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation, conversation and third-column panels |
 | `14px` | `bubbleRadiusSoftPanels` | `SourceFiles/ui/chat/chat.style` | Message bubbles |
 | `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu drawer |
 | `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer |
@@ -54,7 +53,7 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 **Nested corners.** A shape 4 px inside another takes the outer radius less 4:
 a 12 px menu holds 8 px items, and so does an autocomplete list. Elsewhere
 use the step for that kind of element, as chat rows do: 10 px, 2 px from the
-rounded side of the 12 px navigation panel.
+sides of the 14 px navigation panel.
 
 Telegram's own 9 px corners, such as toasts, tooltips and the media viewer,
 are the same with Soft Panels off and are not part of this scale.
@@ -70,7 +69,7 @@ are the same with Soft Panels off and are not part of this scale.
 | Value | Style name | File | Used for |
 | --- | --- | --- | --- |
 | `4px` | `softPanelsGap` | `SourceFiles/window/window_soft_panels.style` | Gap between panels |
-| `margins(0px, 0px, 6px, 6px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge |
+| `margins(6px, 0px, 6px, 6px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge |
 | `56px` | `softPanelsTopBarHeight` | `SourceFiles/window/window_soft_panels.style` | Headers and the search row |
 | `64px` | `windowFiltersSoftPanelsWidth` | `SourceFiles/window/window.style` | Rail |
 
@@ -100,13 +99,31 @@ Margins are left, top, right, bottom.
 
 ## Elevation
 
-Not built. [Depth and edges](polish-references/v1-depth-edges/README.md) (V1)
-will add its levels here.
+A surface takes one level. Built by the
+[depth and edges plan](plans/2026-12-23-polish-depth-edges.md) from the
+[V1 reference](polish-references/v1-depth-edges/README.md).
+
+| Level | Surfaces | Edge | Shadow |
+| --- | --- | --- | --- |
+| E0 Panel | Navigation, conversation and third-column panels | Border; highlight at night | None |
+| E1 Resting | Bars inside a panel | Border; highlight at night | None |
+| E2 Floating | Message field, floating date, jump buttons | Border where there is one; highlight at night | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
+| E3 Popup | Emoji panel, autocomplete, folder icon panel, notification card; menus | Border; highlight at night, not on menus | As upstream, or drawn by Windows |
+| E4 Layer | Boxes over the dimmed window | Unchanged | Unchanged |
+
+- **Shadow.** Two black layers from `Ui::Material::PaintFloatingShadow`:
+  contact, blur 2 px, offset 0, 1; wide, blur 16 px, offset 0, 6. Opacity is
+  0.06 and 0.10 by day, 0.30 and 0.32 at night.
+- **Highlight.** 1 px along the top edge and into the corners, white at 0.20,
+  from `Ui::Material::PaintTopHighlight`, at night only. By day the border is
+  the same on all four sides: a white line there at 0.80 was built first and
+  the user found it too noticeable.
+- The search field takes no highlight: it is an input set into the panel.
 
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `38 rows checked`:
+file, then `37 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"

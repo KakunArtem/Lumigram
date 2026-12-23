@@ -56,12 +56,11 @@ decision is the user's; "Needed before" is the last point where an answer
 changes no written code. Record answers in the [project brief](README.md) as
 user decisions with the date, then remove the row here.
 
-| Decision | Plans assume | Needed before | Raised in |
-| --- | --- | --- | --- |
-| Composer drop shadow from the mockup (the other mockup values were adopted on 2026-10-31) | No shadow | Any time; a style value | C12 Global Constraints |
+None is open. The last one, the composer's drop shadow, was answered on
+2026-12-23: two layers, built by the
+[depth and edges plan](plans/2026-12-23-polish-depth-edges.md).
 
-The [visual polish plan](polish-plan.md) (2026-12-22) raises this row again
-as part of its V1 workstream. That plan keeps its own tracking table and its
+The [visual polish plan](polish-plan.md) keeps its own tracking table and its
 own list of open decisions for the work that follows C1 to C19.
 
 ## After the plans
@@ -426,9 +425,10 @@ class PanelFrame; // paints one panel's outside corners and border
 ```
 
 The navigation panel is the folder rail (a child of the window body, left of
-`MainWidget`) plus the chats list (inside `MainWidget`); it touches the
-window's left edge and rounds only its right corners. The conversation and
-third panels round all corners. `PanelFrame` is a mouse-transparent overlay
+`MainWidget`) plus the chats list (inside `MainWidget`). Together they are one
+container with a margin on the left and four rounded corners: with the rail
+shown, its own `PanelFrame` rounds the left side and the list's the right.
+The conversation and third panels round all corners. `PanelFrame` is a mouse-transparent overlay
 that paints the area outside the rounded shape with the Window role and the
 thin border on the shape, so panel children need no clipping.
 
@@ -439,9 +439,9 @@ excludes the gaps. Normal captures retain the frame decoration. During
 whole-workspace transitions, strokes move with the captured workspace; a
 Window-role matte restores gaps and outside corners after compositing.
 
-Sizes live in `window/window_soft_panels.style`: `softPanelsFrame` (margins,
-from the exploration: 0, 0, 6, 6), `softPanelsGap` (4), `softPanelsRadius`
-(14), `softPanelsNavigationRadius` (12) and `softPanelsBorderWidth` (1). They
+Sizes live in `window/window_soft_panels.style`: `softPanelsFrame` (margins:
+6, 0, 6, 6), `softPanelsGap` (4), `softPanelsRadius`
+(14) and `softPanelsBorderWidth` (1). They
 are style values, so they follow the interface scale.
 
 ### Element styling (C9–C15)

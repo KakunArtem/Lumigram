@@ -30,7 +30,7 @@ added to the [component plans index](plans/README.md).
 | --- | --- | --- | --- | --- |
 | 1 | V8 | Buttons | Medium: three toolkit hooks, four places, a tint | [Done](plans/2026-12-22-polish-buttons.md) |
 | 2 | V2 | Shape scale | Small: four style literals and a token list | [Done](plans/2026-12-23-polish-shape-scale.md) |
-| 3 | V1 | Depth and edges | Medium: painting only | The user picks the composer shadow and the highlight |
+| 3 | V1 | Depth and edges | Medium: painting only | [Done](plans/2026-12-23-polish-depth-edges.md) |
 | 4 | V6 | Header picture | Small: one condition and a style | Any time; nothing depends on it |
 | 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | The user picks which motions |
 | 6 | V4 | Branded surfaces | Medium: three screens | After V8; the user sets the scope |
@@ -111,6 +111,9 @@ Earlier documents the workstream plans also read:
   [V8 plan](plans/2026-12-22-polish-buttons.md#differences-from-the-sheet).
 - 2026-12-23: for V2, minimal: 9 becomes 10, and boxes stay at 8. The token
   list is kept as [DESIGN.md](DESIGN.md) in this directory.
+- 2026-12-23: for V1, the two-layer shadow under the message field, the date
+  and the jump button, and the top highlight: yes. After seeing it built: no
+  highlight by day, and the chat list becomes a full container.
 
 ### Open, with what this plan assumes
 
@@ -120,8 +123,6 @@ only.
 
 | ID | Decision | Plan assumes | Needed before |
 | --- | --- | --- | --- |
-| V1 | Composer shadow: none, the mockup's or two layers | Two layers. This also answers the architecture's one [open decision](architecture.md#open-decisions) | The V1 plan is written |
-| V1 | Top highlight | Yes, where it can be seen: translucent panels by day, every raised surface at night | The V1 plan is written |
 | V6 | Picture in the header | Yes | The V6 plan is written |
 | V6 | A heading above the chat list | No: the single row stays | Nothing; no work follows from "no" |
 | V3 | Which motions | The slide curve and the selection glide. The menu fade only after its prototype | The V3 plan is written |
@@ -417,7 +418,7 @@ the component plans and adds:
 | --- | --- | --- | --- | --- | --- |
 | V8 | Buttons | [plan](plans/2026-12-22-polish-buttons.md) | [reference](polish-references/v8-buttons/README.md) | 5 / 5 | Done: built, reviewed and [checked](checks/polish-buttons.md); approved by the user on 2026-12-23 |
 | V2 | Shape scale | [plan](plans/2026-12-23-polish-shape-scale.md) | [reference](polish-references/v2-shape-scale/README.md) | 2 / 2 | Done: built and [checked](checks/polish-shape-scale.md); approved by the user on 2026-12-23 |
-| V1 | Depth and edges | Not written | [reference](polish-references/v1-depth-edges/README.md) | 0 | Grouped |
+| V1 | Depth and edges | [plan](plans/2026-12-23-polish-depth-edges.md) | [reference](polish-references/v1-depth-edges/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-depth-edges.md); approved by the user on 2026-12-23 |
 | V6 | Header picture | Not written | [reference](polish-references/v6-header-heading/README.md) | 0 | Grouped |
 | V3 | Motion | Not written | [reference](polish-references/v3-motion/README.md) | 0 | Grouped |
 | V4 | Branded surfaces | Not written | [reference](polish-references/v4-branded-surfaces/README.md) | 0 | Grouped |

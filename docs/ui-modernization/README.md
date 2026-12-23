@@ -71,6 +71,11 @@ Windows 11 as the design target.
 - Shape scale (2026-12-23): the 9 px corners become 10 px. Boxes stay at 8 and
   menus at 12. The fork's radii and insets are kept as a list in
   [DESIGN.md](DESIGN.md).
+- Depth and edges (2026-12-23): a two-layer shadow under the message field,
+  the floating date and the jump button, and at night a light line along the top
+  edge of panels and bars. The chat list is a full container. Built from the
+  [depth and edges plan](plans/2026-12-23-polish-depth-edges.md); the
+  user approved it after two fixes ([checks](checks/polish-depth-edges.md)).
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

@@ -1,6 +1,7 @@
 # V1 Depth and edges: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: [built](../../checks/polish-depth-edges.md) on
+2026-12-23 from its [plan](../../plans/2026-12-23-polish-depth-edges.md). Index:
 [visual polish references](../README.md).
 
 Soft Panels separates every surface with one 1 px border and no shadow. V1
@@ -18,6 +19,12 @@ shadow.
   font.
 - [Screenshot](depth-edges.png) of the sheet, rendered at 100% by headless
   Chrome on Windows.
+- [Shadow](choice-shadow.png) and [highlight](choice-highlight.png): panels B
+  and A at 200%, the pictures the user chose from. The right column of each is
+  what was chosen.
+- [Fixes after the first look](fixes-first-look.png) ([source](fixes-first-look.html)):
+  the chat list as a full container, and the day edge without the highlight or
+  with a weaker one.
 
 ## Panels
 
@@ -48,11 +55,18 @@ shadow.
   native windows with the system backdrop. Which shadow they have today, and
   whether the app can still paint one, was not looked at.
 
-## Needs from the user
+## Chosen by the user
 
-- The composer shadow: none, the mockup's, or two layers.
-- Whether the top highlight is wanted at all. It is the more visible half at
-  night and nearly invisible by day.
+On 2026-12-23, from the two pictures above:
+
+- The shadow: two layers, for the message field, the date and the jump button.
+- The top highlight: yes.
+
+Later the same day, after seeing it built: option A, no highlight by day, and
+the chat list as a full container with its left side.
+
+What the build changes from this sheet, popups above all, is listed in the
+[plan](../../plans/2026-12-23-polish-depth-edges.md#differences-from-the-sheet).
 
 ## Notes
 

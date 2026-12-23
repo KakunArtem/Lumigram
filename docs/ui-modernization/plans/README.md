@@ -107,3 +107,4 @@ and follow the same ground rules.
 | --- | --- | --- |
 | 1 | V8 Buttons | [2026-12-22-polish-buttons.md](2026-12-22-polish-buttons.md) |
 | 2 | V2 Shape scale | [2026-12-23-polish-shape-scale.md](2026-12-23-polish-shape-scale.md) |
+| 3 | V1 Depth and edges | [2026-12-23-polish-depth-edges.md](2026-12-23-polish-depth-edges.md) |
