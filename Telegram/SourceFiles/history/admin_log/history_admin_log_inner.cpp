@@ -65,6 +65,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/chat/chat_style.h"
 #include "ui/chat/chat_theme.h"
 #include "ui/effects/path_shift_gradient.h"
+#include "ui/ui_material_bars.h"
 #include "ui/widgets/menu/menu_add_action_callback.h"
 #include "ui/widgets/menu/menu_add_action_callback_factory.h"
 #include "ui/widgets/menu/menu_item_base.h"
@@ -626,7 +627,8 @@ void InnerWidget::toggleScrollDateShown() {
 
 void InnerWidget::repaintScrollDateCallback() {
 	auto updateTop = _visibleTop;
-	auto updateHeight = st::msgServiceMargin.top() + st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom();
+	auto updateHeight = st::msgServiceMargin.top() + st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom()
+		+ Ui::Material::FloatingShadowExtend().bottom();
 	update(0, updateTop, width(), updateHeight);
 }
 
@@ -2086,10 +2088,11 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 			});
 
 			auto dateHeight = st::msgServicePadding.bottom() + st::msgServiceFont->height + st::msgServicePadding.top();
+			const auto shadow = Ui::Material::FloatingShadowExtend();
 			auto scrollDateOpacity = _scrollDateOpacity.value(_scrollDateShown ? 1. : 0.);
 			enumerateDates([&](not_null<Element*> view, int itemtop, int dateTop) {
 				// stop the enumeration if the date is above the painted rect
-				if (dateTop + dateHeight <= clip.top()) {
+				if (dateTop + dateHeight + shadow.bottom() <= clip.top()) {
 					return false;
 				}
 
@@ -2107,14 +2110,20 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 				//}
 
 				// paint the date if it intersects the painted rect
-				if (dateTop < clip.top() + clip.height()) {
+				if (dateTop - shadow.top() < clip.top() + clip.height()) {
 					auto opacity = (dateInPlace/* || noFloatingDate*/) ? 1. : scrollDateOpacity;
 					if (opacity > 0.) {
 						p.setOpacity(opacity);
 						const auto dateY = /*noFloatingDate ? itemtop :*/ (dateTop - st::msgServiceMargin.top());
 						const auto width = view->width();
 						if (const auto date = view->Get<HistoryView::DateBadge>()) {
-							date->paint(p, context.st, dateY, width, _isChatWide);
+							date->paint(
+								p,
+								context.st,
+								dateY,
+								width,
+								_isChatWide,
+								!dateInPlace);
 						} else {
 							HistoryView::ServiceMessagePainter::PaintDate(
 								p,
@@ -2122,7 +2131,8 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 								view->dateTime(),
 								dateY,
 								width,
-								_isChatWide);
+								_isChatWide,
+								!dateInPlace);
 						}
 					}
 				}

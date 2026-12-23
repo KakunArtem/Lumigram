@@ -1327,6 +1327,28 @@ historyStash: TwoIconButton(historyToDown) {
 	iconAbove: icon {{ "history_stash_bubble-40x40", historyToDownFg, point(6px, 6px) }};
 	iconAboveOver: icon {{ "history_stash_bubble-40x40", historyToDownFgOver, point(6px, 6px) }};
 }
+historyToDownCircle: icon {{ "history_down_circle", historyToDownBg }};
+historyToDownCircleOver: icon {{ "history_down_circle", historyToDownBgOver }};
+historyToDownSoft: TwoIconButton(historyToDown) {
+	iconBelow: historyToDownCircle;
+	iconBelowOver: historyToDownCircleOver;
+}
+historyUnreadMentionsSoft: TwoIconButton(historyUnreadMentions) {
+	iconBelow: historyToDownCircle;
+	iconBelowOver: historyToDownCircleOver;
+}
+historyUnreadReactionsSoft: TwoIconButton(historyUnreadReactions) {
+	iconBelow: historyToDownCircle;
+	iconBelowOver: historyToDownCircleOver;
+}
+historyUnreadPollVotesSoft: TwoIconButton(historyUnreadPollVotes) {
+	iconBelow: historyToDownCircle;
+	iconBelowOver: historyToDownCircleOver;
+}
+historyStashSoft: TwoIconButton(historyStash) {
+	iconBelow: historyToDownCircle;
+	iconBelowOver: historyToDownCircleOver;
+}
 historyStashArrow: icon {{ "history_stash_arrow-40x40", historyToDownFg, point(6px, 6px) }};
 historyStashArrowOver: icon {{ "history_stash_arrow-40x40", historyToDownFgOver, point(6px, 6px) }};
 historyStashArrowClipPosition: point(18px, 28px);

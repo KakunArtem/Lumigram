@@ -121,6 +121,7 @@ private:
 	[[nodiscard]] CornerButton &buttonByType(Type type);
 	[[nodiscard]] History *lookupHistory() const;
 	void showAt(MsgId id);
+	void setupShadows();
 	void showStashMenu();
 
 	// The unread counter is painted as a badge, so a screen reader should
@@ -132,6 +133,8 @@ private:
 	const not_null<CornerButtonsDelegate*> _delegate;
 
 	rpl::lifetime _stLifetime;
+
+	base::unique_qptr<Ui::RpWidget> _shadows;
 
 	// The buttons stack upwards from the corner, so they are created in the
 	// reverse of their visual order. Keeping them in a column of their own

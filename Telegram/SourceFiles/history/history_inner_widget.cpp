@@ -119,6 +119,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/reaction_fly_animation.h"
 #include "ui/text/text_isolated_emoji.h"
 #include "ui/text/text_utilities.h"
+#include "ui/ui_material_bars.h"
 #include "ui/widgets/menu/menu_add_action_callback_factory.h"
 #include "ui/widgets/menu/menu_multiline_action.h"
 #include "ui/widgets/elastic_scroll.h"
@@ -1803,10 +1804,11 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 	const auto dateHeight = st::msgServicePadding.bottom()
 		+ st::msgServiceFont->height
 		+ st::msgServicePadding.top();
+	const auto shadow = Ui::Material::FloatingShadowExtend();
 	auto scrollDateOpacity = _scrollDateOpacity.value(_scrollDateShown ? 1. : 0.);
 	enumerateDates([&](not_null<Element*> view, int itemtop, int dateTop) {
 		// stop the enumeration if the date is above the painted rect
-		if (dateTop + dateHeight <= clip.top()) {
+		if (dateTop + dateHeight + shadow.bottom() <= clip.top()) {
 			return false;
 		}
 
@@ -1818,13 +1820,19 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 		}
 
 		// paint the date if it intersects the painted rect
-		if (dateTop < clip.top() + clip.height()) {
+		if (dateTop - shadow.top() < clip.top() + clip.height()) {
 			auto opacity = dateInPlace ? 1. : scrollDateOpacity;
 			if (opacity > 0.) {
 				p.setOpacity(opacity);
 				const auto dateY = dateTop - st::msgServiceMargin.top();
 				if (const auto date = view->Get<HistoryView::DateBadge>()) {
-					date->paint(p, context.st, dateY, _contentWidth, _isChatWide);
+					date->paint(
+						p,
+						context.st,
+						dateY,
+						_contentWidth,
+						_isChatWide,
+						!dateInPlace);
 				} else {
 					HistoryView::ServiceMessagePainter::PaintDate(
 						p,
@@ -1832,7 +1840,8 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 						view->dateTime(),
 						dateY,
 						_contentWidth,
-						_isChatWide);
+						_isChatWide,
+						!dateInPlace);
 				}
 			}
 		}
@@ -4837,7 +4846,8 @@ void HistoryInner::toggleScrollDateShown() {
 
 void HistoryInner::repaintScrollDateCallback() {
 	int updateTop = _visibleAreaTop;
-	int updateHeight = st::msgServiceMargin.top() + st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom();
+	int updateHeight = st::msgServiceMargin.top() + st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom()
+		+ Ui::Material::FloatingShadowExtend().bottom();
 	if (_history->hasForumThreadBars()) {
 		updateHeight *= 2;
 	}

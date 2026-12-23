@@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/chat/chat_style.h"
 #include "ui/controls/jump_down_button.h"
 #include "ui/toast/toast.h"
+#include "ui/ui_material_bars.h"
 #include "ui/widgets/elastic_scroll.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/scroll_area.h"
@@ -137,6 +138,7 @@ void StashButton::paintEvent(QPaintEvent *e) {
 		p,
 		_st.iconPosition,
 		width());
+	paintTopHighlight(p);
 	paintRipple(p, _st.rippleAreaPosition.x(), _st.rippleAreaPosition.y());
 
 	const auto value = _frozen.value_or(_animation.value(1.));
@@ -170,7 +172,9 @@ namespace {
 		rpl::lifetime &lifetime) {
 	return object_ptr<StashButton>(
 		parent,
-		st->value(lifetime, st::historyStash),
+		st->value(lifetime, Ui::Material::SoftPanels()
+			? st::historyStashSoft
+			: st::historyStash),
 		st->value(lifetime, st::historyStashArrow),
 		st->value(lifetime, st::historyStashArrowOver));
 }
@@ -207,19 +211,30 @@ CornerButtons::CornerButtons(
 : _parent(parent)
 , _scrollViewportEvent(std::move(scrollViewportEvent))
 , _delegate(delegate)
+, _shadows(Ui::Material::SoftPanels()
+	? base::make_unique_q<Ui::RpWidget>(parent.get())
+	: nullptr)
 , _column(parent)
 , _down(
 	&_column,
-	st->value(_stLifetime, st::historyToDown))
+	st->value(_stLifetime, Ui::Material::SoftPanels()
+		? st::historyToDownSoft
+		: st::historyToDown))
 , _mentions(
 	&_column,
-	st->value(_stLifetime, st::historyUnreadMentions))
+	st->value(_stLifetime, Ui::Material::SoftPanels()
+		? st::historyUnreadMentionsSoft
+		: st::historyUnreadMentions))
 , _reactions(
 		&_column,
-		st->value(_stLifetime, st::historyUnreadReactions))
+		st->value(_stLifetime, Ui::Material::SoftPanels()
+			? st::historyUnreadReactionsSoft
+			: st::historyUnreadReactions))
 , _pollVotes(
 		&_column,
-		st->value(_stLifetime, st::historyUnreadPollVotes))
+		st->value(_stLifetime, Ui::Material::SoftPanels()
+			? st::historyUnreadPollVotesSoft
+			: st::historyUnreadPollVotes))
 , _stash(MakeStashButton(&_column, st, _stLifetime))
 , _stashButton(static_cast<StashButton*>(_stash.widget.data())) {
 	// The buttons keep the positions they had as direct children, because the
@@ -236,6 +251,8 @@ CornerButtons::CornerButtons(
 		// Otherwise the column, created before the list, would come first.
 		scroll->setVisualTabOrder(true);
 	}
+
+	setupShadows();
 
 	_down.widget->addClickHandler([=] { downClick(); });
 	_mentions.widget->addClickHandler([=] { mentionsClick(); });
@@ -673,6 +690,43 @@ void CornerButtons::updatePositions() {
 		_columnMask = mask;
 		_column.setMask(mask);
 	}
+	if (_shadows) {
+		_shadows->setGeometry(_column.geometry());
+		_shadows->update();
+	}
+}
+
+void CornerButtons::setupShadows() {
+	if (!_shadows) {
+		return;
+	}
+	const auto raw = _shadows.get();
+	raw->setAttribute(Qt::WA_TransparentForMouseEvents);
+	raw->show();
+	Ui::Material::RepaintOnFillsChanged(raw);
+	style::PaletteChanged() | rpl::on_next([=] {
+		raw->update();
+	}, raw->lifetime());
+	raw->paintRequest() | rpl::on_next([=] {
+		auto p = QPainter(raw);
+		const auto &st = st::historyToDown;
+		const auto size = st.rippleAreaSize;
+		const auto paint = [&](const CornerButton &button) {
+			if (!button.widget->isHidden()) {
+				Ui::Material::PaintFloatingShadow(
+					p,
+					QRect(
+						button.widget->pos() + st.rippleAreaPosition,
+						QSize(size, size)),
+					size / 2);
+			}
+		};
+		paint(_down);
+		paint(_mentions);
+		paint(_reactions);
+		paint(_pollVotes);
+		paint(_stash);
+	}, raw->lifetime());
 }
 
 void CornerButtons::finishAnimations() {

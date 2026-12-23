@@ -866,8 +866,17 @@ void DateBadge::paint(
 		not_null<const Ui::ChatStyle*> st,
 		int y,
 		int w,
-		bool chatWide) const {
-	ServiceMessagePainter::PaintDate(p, st, text, width, y, w, chatWide);
+		bool chatWide,
+		bool floating) const {
+	ServiceMessagePainter::PaintDate(
+		p,
+		st,
+		text,
+		width,
+		y,
+		w,
+		chatWide,
+		floating);
 }
 
 void ForumThreadBar::init(

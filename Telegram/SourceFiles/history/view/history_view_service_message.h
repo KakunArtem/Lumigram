@@ -83,14 +83,16 @@ public:
 		const QDateTime &date,
 		int y,
 		int w,
-		bool chatWide);
+		bool chatWide,
+		bool floating = false);
 	static void PaintDate(
 		QPainter &p,
 		not_null<const Ui::ChatStyle*> st,
 		const QString &dateText,
 		int y,
 		int w,
-		bool chatWide);
+		bool chatWide,
+		bool floating = false);
 	static void PaintDate(
 		QPainter &p,
 		not_null<const Ui::ChatStyle*> st,
@@ -98,7 +100,8 @@ public:
 		int dateTextWidth,
 		int y,
 		int w,
-		bool chatWide);
+		bool chatWide,
+		bool floating = false);
 	static void PaintDate(
 		QPainter &p,
 		const style::color &bg,

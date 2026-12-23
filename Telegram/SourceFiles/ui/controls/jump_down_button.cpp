@@ -8,9 +8,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/controls/jump_down_button.h"
 
 #include "ui/effects/ripple_animation.h"
+#include "ui/ui_material_bars.h"
 #include "ui/unread_badge_paint.h"
 
 #include "styles/style_chat_helpers.h"
+
+#include <QtGui/QPainterPath>
 
 namespace Ui {
 
@@ -42,6 +45,7 @@ void JumpDownButton::paintEvent(QPaintEvent *e) {
 	((over || down)
 		? _st.iconBelowOver
 		: _st.iconBelow).paint(p, _st.iconPosition, width());
+	paintTopHighlight(p);
 	paintRipple(p, _st.rippleAreaPosition.x(), _st.rippleAreaPosition.y());
 	((over || down)
 		? _st.iconAboveOver
@@ -56,6 +60,14 @@ void JumpDownButton::paintEvent(QPaintEvent *e) {
 		st.sizeId = Ui::UnreadBadgeSize::HistoryToDown;
 		Ui::PaintUnreadBadge(p, unreadString, width(), 0, st, 4);
 	}
+}
+
+void JumpDownButton::paintTopHighlight(QPainter &p) {
+	auto circle = QPainterPath();
+	circle.addEllipse(QRect(
+		_st.rippleAreaPosition,
+		QSize(_st.rippleAreaSize, _st.rippleAreaSize)));
+	Ui::Material::PaintTopHighlight(p, circle);
 }
 
 void JumpDownButton::setUnreadCount(int unreadCount) {

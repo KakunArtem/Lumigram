@@ -25,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/reaction_fly_animation.h"
 #include "ui/text/text_options.h"
 #include "ui/painter.h"
+#include "ui/ui_material_bars.h"
 #include "ui/power_saving.h"
 #include "ui/ui_utility.h"
 
@@ -154,7 +155,8 @@ void PaintPreparedDate(
 		int dateTextWidth,
 		int y,
 		int w,
-		bool chatWide) {
+		bool chatWide,
+		bool floating = false) {
 	int left = st::msgServiceMargin.left();
 	const auto maxwidth = chatWide
 		? std::min(w, WideChatWidth())
@@ -163,17 +165,26 @@ void PaintPreparedDate(
 
 	left += (w - dateTextWidth - st::msgServicePadding.left() - st::msgServicePadding.right()) / 2;
 	int height = st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom();
-	ServiceMessagePainter::PaintBubble(
-		p,
-		bg,
-		corners,
-		QRect(
-			left,
-			y + st::msgServiceMargin.top(),
-			dateTextWidth
-				+ st::msgServicePadding.left()
-				+ st::msgServicePadding.left(),
-			height));
+	const auto bubble = QRect(
+		left,
+		y + st::msgServiceMargin.top(),
+		dateTextWidth
+			+ st::msgServicePadding.left()
+			+ st::msgServicePadding.left(),
+		height);
+	if (floating) {
+		Ui::Material::PaintFloatingShadow(
+			p,
+			bubble,
+			Ui::HistoryServiceMsgRadius());
+	}
+	ServiceMessagePainter::PaintBubble(p, bg, corners, bubble);
+	if (floating) {
+		const auto radius = Ui::HistoryServiceMsgRadius();
+		auto shape = QPainterPath();
+		shape.addRoundedRect(bubble, radius, radius);
+		Ui::Material::PaintTopHighlight(p, shape);
+	}
 
 	p.setFont(st::msgServiceFont);
 	p.setPen(fg);
@@ -239,14 +250,16 @@ void ServiceMessagePainter::PaintDate(
 		const QDateTime &date,
 		int y,
 		int w,
-		bool chatWide) {
+		bool chatWide,
+		bool floating) {
 	PaintDate(
 		p,
 		st,
 		langDayOfMonthFull(date.date()),
 		y,
 		w,
-		chatWide);
+		chatWide,
+		floating);
 }
 
 void ServiceMessagePainter::PaintDate(
@@ -255,7 +268,8 @@ void ServiceMessagePainter::PaintDate(
 		const QString &dateText,
 		int y,
 		int w,
-		bool chatWide) {
+		bool chatWide,
+		bool floating) {
 	PaintDate(
 		p,
 		st,
@@ -263,7 +277,8 @@ void ServiceMessagePainter::PaintDate(
 		st::msgServiceFont->width(dateText),
 		y,
 		w,
-		chatWide);
+		chatWide,
+		floating);
 }
 
 void ServiceMessagePainter::PaintDate(
@@ -273,7 +288,8 @@ void ServiceMessagePainter::PaintDate(
 		int dateTextWidth,
 		int y,
 		int w,
-		bool chatWide) {
+		bool chatWide,
+		bool floating) {
 	PaintPreparedDate(
 		p,
 		st->msgServiceBg(),
@@ -283,7 +299,8 @@ void ServiceMessagePainter::PaintDate(
 		dateTextWidth,
 		y,
 		w,
-		chatWide);
+		chatWide,
+		floating);
 }
 
 void ServiceMessagePainter::PaintDate(

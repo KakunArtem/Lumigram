@@ -325,7 +325,8 @@ struct DateBadge : RuntimeComponent<DateBadge, Element> {
 		not_null<const Ui::ChatStyle*> st,
 		int y,
 		int w,
-		bool chatWide) const;
+		bool chatWide,
+		bool floating = false) const;
 
 	QString text;
 	int width = 0;
