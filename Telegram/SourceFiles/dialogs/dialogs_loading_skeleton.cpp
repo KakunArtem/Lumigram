@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/painter.h"
 #include "ui/qt_object_factory.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_material.h"
 
 #include "styles/style_dialogs.h"
 #include "styles/style_window.h"
@@ -87,7 +88,7 @@ void LoadingSkeleton::finish(InnerWidget *inner) {
 		deleteLater();
 		return;
 	}
-	if (inner) {
+	if (inner && !Ui::Material::Active()) {
 		auto rows = rect();
 		rows.setHeight(kDialogRows * st::defaultDialogRow.height);
 		const auto area = rows.intersected(visibleRegion().boundingRect());
@@ -162,6 +163,15 @@ void LoadingSkeleton::paintRows(QPainter &p, QRect clip, float64 progress) {
 	auto light = color;
 	light.setAlphaF(.09);
 	const auto start = width() * (2 * phase - 1);
+	const auto paintBackground = [&](
+			const QRect &rect,
+			const style::color &solid) {
+		if (Ui::Material::Active() && p.opacity() < 1.) {
+			return; // the material fill replaces the rows below, not blends
+		}
+		using Ui::Material::Surface;
+		Ui::Material::PaintSurface(p, rect, Surface::Navigation, solid);
+	};
 	auto hq = PainterHighQualityEnabler(p);
 	p.setPen(Qt::NoPen);
 	p.setBrush(_shimmer.animating()
@@ -183,7 +193,7 @@ void LoadingSkeleton::paintRows(QPainter &p, QRect clip, float64 progress) {
 		const auto delay = .58 * y / rowsHeight;
 		p.setOpacity(std::clamp(1. - (progress - delay) / .42, 0., 1.));
 		if (_button) {
-			p.fillRect(0, y, width(), step, _button->textBg);
+			paintBackground({ 0, y, width(), step }, _button->textBg);
 			if (y >= kChatFilterRows * step) {
 				continue;
 			}
@@ -206,7 +216,7 @@ void LoadingSkeleton::paintRows(QPainter &p, QRect clip, float64 progress) {
 			}
 			continue;
 		}
-		p.fillRect(0, y, width(), step, st::dialogsBg);
+		paintBackground({ 0, y, width(), step }, st::dialogsBg);
 		p.setOpacity(p.opacity() * _strength);
 		const auto photo = QRect(
 			row.padding.left(),
@@ -231,7 +241,7 @@ void LoadingSkeleton::paintRows(QPainter &p, QRect clip, float64 progress) {
 	if (paintBottom > rowsHeight) {
 		p.setOpacity(std::clamp((1. - progress) / .42, 0., 1.));
 		const auto remaining = height() - rowsHeight;
-		p.fillRect(0, rowsHeight, width(), remaining, st::dialogsBg);
+		paintBackground({ 0, rowsHeight, width(), remaining }, st::dialogsBg);
 	}
 }
 

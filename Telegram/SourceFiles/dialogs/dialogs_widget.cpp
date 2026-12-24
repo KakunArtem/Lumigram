@@ -1344,7 +1344,11 @@ void Widget::updateCommunityAddChatButton() {
 		object_ptr<Ui::RpWidget>(_innerList)));
 	const auto placeholder = _communityAddChatPlaceholder.get();
 	placeholder->paintOn([placeholder](QPainter &p) {
-		p.fillRect(placeholder->rect(), st::dialogsBg);
+		Ui::Material::PaintSurface(
+			p,
+			placeholder->rect(),
+			Ui::Material::Surface::Navigation,
+			st::dialogsBg);
 	});
 
 	raw->setParent(_scroll);
