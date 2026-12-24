@@ -267,6 +267,7 @@ applies live, so enabling the frame immediately switches material to solid.
 | `bool SoftPanels()` / `rpl::producer<bool> SoftPanelsValue()` | The Soft Panels layout switch (C7), fixed at startup because the switch needs a restart; `false` on platforms other than Windows. |
 | `void SetActive(bool)`, `void SetFills(...)`, `void SetSoftPanels(bool)` | Writers, called only from the `Telegram` target. |
 | `void ReplaceFill(Surface, const QColor&)` | Changes one fill and repaints the widgets bound by `RepaintOnFillsChanged`, without `FillsChanged()` or a new `Revision()`, so running slides go on. Used by V5 when another chat opens. |
+| `rpl::producer<> FillReplaced()` | Fires after `ReplaceFill`, for colors computed from a fill. |
 
 The policy (`window/window_material_policy.h`, from Phase 1) keeps its pure
 `Decide(const Environment&)`. C2 replaces the prototype option with the user
@@ -545,9 +546,18 @@ background, border and text, copies the four history scroll colors from the
 main palette, and then calls `resetPaletteCaches()`. `reapplyPalette(palette)`
 restores the chat theme's palette, or the main one when there is none.
 `Window::Material::ComputeChatColors` (`window/window_material_fills.h`) makes
-the colors from the Bar fill and border. While `ChatBackgroundActive()`,
-`Window::SessionController::applyMaterialChatColors()` applies them; when it
-turns off, it calls `reapplyPalette` once. The plan's three separate setters
+the colors. Under Soft Panels they are the soft hover tint over the
+Conversation fill, at 0.55 opacity, with text raised to 4.5:1; otherwise they
+are the Bar fill. While `ChatBackgroundActive()`,
+`Window::SessionController::applyMaterialChatColors()` applies them, also when
+another chat's ambient color replaces the fill (`Ui::Material::FillReplaced()`);
+when it turns off, it calls `reapplyPalette` once.
+
+A soft pill over messages or pictures needs `ChatStyle::paintServiceGround(p,
+rect, radius)` below it: the Conversation color at 0.92, nothing when the soft
+colors are off. The floating date, the floating topic bar, the time pill beside
+media without a bubble, the round video status and the sensitive tag use it.
+`ChatStyle::serviceIconOverride()` colors the icons of that time pill. The plan's three separate setters
 were replaced by this one function; see
 [messages checks](checks/messages.md#changes-from-the-plan).
 

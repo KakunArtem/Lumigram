@@ -29,6 +29,24 @@ All of it only with the Soft Panels layout on. The user chose 1A, 2B and 3A.
 
   ![About box](images/polish-branded-surfaces/about.png)
 
+## The label with no chat open
+
+On 2026-12-24 the user sent a screenshot of this screen from their desktop: it
+"looks very off", and the text bubble needs to be adjusted. The white bubble
+matched the reference, which was drawn, but was too strong on the real panel.
+
+On the see-through panel the label now has the soft hover fill of the other
+controls, regular text and more room (`softPanelsEmptyLabelPadding`). On a
+wallpaper and with the layout off it is the old bubble. The letter is as it was.
+
+![The label by day and at night](images/polish-branded-surfaces/empty-label.png)
+
+Pass at 100% and 200%, day and night, with transparency, without it and with the
+layout off: 6 runs, 0 failures. It now shares its fill with the
+[date pills](messages.md#soft-date-pills-and-service-messages); the text has 7.70:1 by
+day and 9.59:1 at night.
+Captured in a hidden window; the user approved it on 2026-12-24.
+
 ## Selection buttons
 
 The user asked for these with a screenshot of the header while messages are

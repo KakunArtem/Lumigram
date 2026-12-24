@@ -19,6 +19,39 @@ restores the chat theme's colors, including the scroll bars.
 
 Bubble fills stay opaque palette colors.
 
+## Soft date pills and service messages
+
+On 2026-12-24 the user sent a screenshot of a white date pill and asked for the look
+of the new [no-chat label](polish-branded-surfaces.md#the-label-with-no-chat-open) on
+dates and other bubbles like it. With the Soft Panels layout on and the see-through
+chat background, date pills, service messages, the unread bar, reactions and times
+beside big emoji and stickers, and bot buttons now take a soft tint of the panel. On a
+wallpaper and with the layout off they are as before. The date text stays semibold.
+
+![Dates and service messages by day and at night](images/messages/soft-pills.png)
+
+| Text | Day | Night |
+| --- | --- | --- |
+| Date pill | 12.74:1 | 10.84:1 |
+| Floating date over a dark photo | 12.26:1 | 11.01:1 |
+| Unread bar | 5.86:1 | 11.20:1 |
+
+An independent review and the captures found these, fixed before the final build:
+
+- The floating topic bar had no solid layer below it.
+- A date had none for the first pixels it moved over a message.
+- Fainter text and the count of a chosen reaction fell below 4.5:1.
+- The colors kept the previous chat's ambient hue.
+- Older: white reply text and bot button icons beside stickers, and a white check
+  mark next to the time under big emoji, on a light pill.
+
+Pass: 12 runs at 100% and 200%, day and night, with transparency, without it and with
+the layout off, 0 failures; 623 unit checks, 0 failures. Captured in a hidden window
+with a made-up session. Not seen: the topic bar, stickers, round videos and bot buttons
+in a running app. After a live theme switch the big emoji were missing in the test, also
+on a wallpaper and with the layout off; not looked into. The user approved the pills on
+2026-12-24.
+
 ## Changes from the plan
 
 - The plan's four setters and `applyMaterialChatColors` rework were replaced earlier by

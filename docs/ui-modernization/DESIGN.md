@@ -135,11 +135,12 @@ at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
 | `96px` | `introBrandMark` | `SourceFiles/intro/intro.style` | The icon on the start screen |
 | `72px` | `aboutBrandMark` | `SourceFiles/boxes/boxes.style` | The icon in the About box |
 | `18px` | `softPanelsEmptyLetterSkip` | `SourceFiles/chat_helpers/chat_helpers.style` | Between the letter and its label |
+| `margins(16px, 6px, 16px, 7px)` | `softPanelsEmptyLabelPadding` | `SourceFiles/window/window_soft_panels.style` | Around that label on the see-through panel |
 
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `41 rows checked`:
+file, then `42 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"

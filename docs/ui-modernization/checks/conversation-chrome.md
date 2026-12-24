@@ -36,7 +36,8 @@ scheduled, welcome-message and admin-log views paint the Conversation fill. With
 the option off, or when material falls back to solid, they paint the wallpaper
 through the same code as before.
 
-Service messages, date pills and the unread bar then use the Bar fill. Their
+Service messages, date pills and the unread bar then use the Bar fill (since
+2026-12-24 a [soft tint](messages.md#soft-date-pills-and-service-messages)). Their
 text is raised to 4.5:1 over that fill and its selected variant, across the
 measured Acrylic range. Turning the option off restores Telegram's colors.
 
