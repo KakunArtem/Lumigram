@@ -878,6 +878,7 @@ ChatWidget::ChatWidget(
 	_bottom->contentHeightValue(
 	) | rpl::on_next([=] {
 		updateControlsGeometry();
+		update();
 	}, lifetime());
 
 	_bottom->isButtonActiveValue(
@@ -3338,7 +3339,7 @@ void ChatWidget::updateControlsVisibility() {
 		setKeyboardReplyTo(nullptr);
 		hideKeyboardReplyToExternal();
 	}
-	if (active || choosingTheme) {
+	if (active || choosingTheme || _composeSearch) {
 		if (_supportAutocomplete) {
 			_supportAutocomplete->hide();
 		}
@@ -4182,7 +4183,11 @@ QPixmap ChatWidget::grabForShowAnimation(const Window::SectionSlideParams &param
 
 void ChatWidget::paintAnimationBackground(QPainter &p) {
 	SectionWidget::paintAnimationBackground(p);
-	_composeControls->paintAnimationBackground(p);
+	if (_bottom->contentHeight() > 0 || _composeSearch) {
+		PaintComposeStrip(p, rect());
+	} else {
+		_composeControls->paintAnimationBackground(p);
+	}
 }
 
 void ChatWidget::checkActivation() {
@@ -4883,6 +4888,10 @@ void ChatWidget::paintEvent(QPaintEvent *e) {
 		QRect(0, aboveHeight, width(), height() - aboveHeight));
 	SectionWidget::PaintChatBackground(controller(), _theme.get(), this, bg);
 
+	if (_bottom->contentHeight() > 0 || _composeSearch) {
+		auto p = QPainter(this);
+		PaintComposeStrip(p, rect());
+	}
 	const auto softPanels = Ui::Material::SoftPanels();
 	const auto margins = _composeControls->outerMargins();
 	if (softPanels && _kbScroll && !_kbScroll->isHidden()) {
@@ -6687,13 +6696,11 @@ void ChatWidget::searchInTopic() {
 		controller()->searchInChat(_topic);
 	} else {
 		const auto update = [=] {
-			if (_composeSearch) {
-				_composeControls->hide();
-			} else {
-				_composeControls->show();
-			}
+			_bottom->setSearching(_composeSearch != nullptr);
+			updateControlsVisibility();
 			updateBotKeyboard();
 			updateControlsGeometry();
+			this->update();
 		};
 		const auto from = (PeerData*)(nullptr);
 		_composeSearch = std::make_unique<HistoryView::ComposeSearch>(
@@ -6739,13 +6746,11 @@ bool ChatWidget::searchInChatEmbedded(
 		}
 		const auto search = crl::guard(this, [=] {
 			const auto update = [=] {
-				if (_composeSearch) {
-					_composeControls->hide();
-				} else {
-					_composeControls->show();
-				}
+				_bottom->setSearching(_composeSearch != nullptr);
+				updateControlsVisibility();
 				updateBotKeyboard();
 				updateControlsGeometry();
+				this->update();
 			};
 			_composeSearch = std::make_unique<ComposeSearch>(
 				this,
@@ -6797,6 +6802,9 @@ bool ChatWidget::searchInChatEmbedded(
 		query);
 	_composeSearch->setCalendarChat(Dialogs::Key(sublist));
 
+	_bottom->setSearching(true);
+	updateControlsVisibility();
+	update();
 	updateControlsGeometry();
 	setInnerFocus();
 
@@ -6818,6 +6826,9 @@ bool ChatWidget::searchInChatEmbedded(
 	) | rpl::on_next([=] {
 		_composeSearch = nullptr;
 
+		_bottom->setSearching(false);
+		updateControlsVisibility();
+		update();
 		updateControlsGeometry();
 		setInnerFocus();
 	}, _composeSearch->lifetime());

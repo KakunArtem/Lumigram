@@ -729,12 +729,32 @@ void TestButtonRadius() {
 		"an unset hook keeps a style radius");
 	Check(Ui::ResolveButtonRadius(0, 34, 10, 4) == 10,
 		"the soft radius replaces the toolkit radius");
-	Check(Ui::ResolveButtonRadius(6, 42, 10, 4) == 6,
-		"a style radius wins over the soft radius");
+	Check(Ui::ResolveButtonRadius(6, 42, 10, 4) == 10
+		&& Ui::ResolveButtonRadius(6, 36, 10, 4) == 10
+		&& Ui::ResolveButtonRadius(8, 34, 10, 4) == 10
+		&& Ui::ResolveButtonRadius(8, 26, 10, 4) == 10,
+		"an old button radius becomes the soft radius");
+	Check(Ui::ResolveButtonRadius(4, 18, 10, 4) == 4
+		&& Ui::ResolveButtonRadius(5, 11, 10, 4) == 5
+		&& Ui::ResolveButtonRadius(9, 18, 10, 4) == 9,
+		"a badge keeps its style radius");
+	Check(Ui::ResolveButtonRadius(6, 36, 0, 4) == 6,
+		"an unset hook keeps an old button radius");
 	Check(Ui::ResolveButtonRadius(20, 40, 10, 4) == 20,
 		"a pill style stays a pill");
 	Check(Ui::ResolveButtonRadius(0, 16, 10, 4) == 8,
 		"the soft radius never exceeds half the height");
+}
+
+void TestBoxButtonHeight() {
+	Check(Ui::BoxButtonHeight(42) == 42,
+		"an unset hook keeps the height of a box button");
+	Ui::SetSoftBoxButtonHeight(36);
+	Check(Ui::BoxButtonHeight(42) == 36 && Ui::BoxButtonHeight(38) == 36,
+		"a tall box button gets the soft height");
+	Check(Ui::BoxButtonHeight(34) == 34,
+		"a usual box button keeps its height");
+	Ui::SetSoftBoxButtonHeight(0);
 }
 
 void TestButtonTint() {
@@ -1014,6 +1034,7 @@ int main(int argc, char *argv[]) {
 	TestAnimationBackgroundDensity();
 	TestControlFill();
 	TestButtonRadius();
+	TestBoxButtonHeight();
 	TestButtonTint();
 	TestBrandButtonReads();
 	TestIconHoverStronger();

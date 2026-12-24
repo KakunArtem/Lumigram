@@ -21,7 +21,7 @@ void SetButtonTwoLabels(
 		const style::color *textFg) {
 	SetButtonTwoLabels(
 		button,
-		button->st().textTop,
+		button->textTop(),
 		std::move(title),
 		std::move(subtitle),
 		st,

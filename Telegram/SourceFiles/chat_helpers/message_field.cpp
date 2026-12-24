@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/power_saving.h"
 #include "ui/rect.h"
 #include "ui/ui_material.h"
+#include "ui/ui_material_bars.h"
 #include "ui/ui_utility.h"
 #include "ui/vertical_list.h"
 #include "window/window_session_controller.h"
@@ -1405,6 +1406,43 @@ const style::FlatButton &ComposeButtonStyle() {
 	return Ui::Material::SoftPanels()
 		? st::softPanelsComposeButton
 		: st::historyComposeButton;
+}
+
+const style::FlatButton &UnblockButtonStyle() {
+	return Ui::Material::SoftPanels()
+		? st::softPanelsUnblock
+		: st::historyUnblock;
+}
+
+QMargins ComposeStripMargins() {
+	return Ui::Material::SoftPanels()
+		? st::softPanelsComposeMargins
+		: QMargins();
+}
+
+void PaintComposeStrip(QPainter &p, const QRect &section) {
+	if (!Ui::Material::SoftPanels()) {
+		return;
+	}
+	const auto inner = section.marginsRemoved(ComposeStripMargins());
+	const auto height = st::historyComposeButton.height;
+	const auto body = QRect(
+		inner.x(),
+		inner.y() + inner.height() - height,
+		inner.width(),
+		height);
+	if (!Ui::Material::Active() || !Ui::Material::Grabbing()) {
+		Ui::Material::PaintFloatingShadow(
+			p,
+			body,
+			st::softPanelsComposeRadius);
+	}
+	Ui::Material::PaintRoundedSurface(
+		p,
+		body,
+		st::softPanelsComposeRadius,
+		Ui::Material::Surface::Composer,
+		st::historyReplyBg);
 }
 
 std::unique_ptr<Ui::RpWidget> TextErrorSendRestriction(

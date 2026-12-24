@@ -68,6 +68,7 @@ public:
 	void applyPeerUpdate(Data::PeerUpdate::Flags flags);
 	void updateControlsVisibility();
 	void setInReportMode(bool value);
+	void setSearching(bool value);
 	void updateReportMessagesText(int selectedCount);
 	void setChannelBarVisit(not_null<QWidget*> list);
 
@@ -143,6 +144,7 @@ private:
 	bool _canSendMessages = false;
 	bool _canSendTexts = false;
 	bool _inReportMode = false;
+	bool _searching = false;
 
 };
 

@@ -568,7 +568,8 @@ object_ptr<RoundButton> FilterLinkProcessButton(
 		Text::String text;
 		Text::String badge;
 	};
-	const auto label = result->lifetime().make_state<Label>(result.data());
+	const auto raw = result.data();
+	const auto label = result->lifetime().make_state<Label>(raw);
 	label->setAttribute(Qt::WA_TransparentForMouseEvents);
 	result->sizeValue() | rpl::on_next([=](QSize size) {
 		const auto xskip = st->style.font->spacew;
@@ -595,7 +596,7 @@ object_ptr<RoundButton> FilterLinkProcessButton(
 		const auto full = label->text.maxWidth() + badgeWithSkip;
 		const auto use = std::min(full, width);
 		const auto left = (width - use) / 2;
-		const auto top = st->textTop - label->y();
+		const auto top = raw->textTop() - label->y();
 		const auto available = use - badgeWithSkip;
 
 		p.setPen(st->textFg);

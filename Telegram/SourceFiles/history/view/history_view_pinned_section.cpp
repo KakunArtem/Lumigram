@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_messages_search.h"
 #include "apiwrap.h"
+#include "chat_helpers/message_field.h"
 #include "core/application.h"
 #include "core/shortcuts.h"
 #include "data/data_changes.h"
@@ -161,7 +162,7 @@ PinnedWidget::PinnedWidget(
 , _clearButton(std::make_unique<Ui::FlatButton>(
 	this,
 	QString(),
-	st::historyComposeButton))
+	ComposeButtonStyle()))
 , _cornerButtons(
 		_scroll.get(),
 		controller->chatStyle(),
@@ -629,9 +630,13 @@ void PinnedWidget::updateControlsGeometry() {
 		contentWidth,
 		Window::SoftPanels::TopBarShadowHeight());
 
-	const auto bottom = height() - _clearButton->height();
-	_clearButton->resizeToWidth(width());
-	_clearButton->move(0, bottom);
+	const auto margins = ComposeStripMargins();
+	const auto bottom = height()
+		- margins.bottom()
+		- _clearButton->height()
+		- margins.top();
+	_clearButton->resizeToWidth(width() - margins.left() - margins.right());
+	_clearButton->move(margins.left(), bottom + margins.top());
 	const auto controlsHeight = 0;
 	auto top = _topBar->height();
 	_translateBar->move(0, top);
@@ -668,6 +673,13 @@ void PinnedWidget::paintEvent(QPaintEvent *e) {
 	const auto bg = e->rect().intersected(
 		QRect(0, aboveHeight, width(), height() - aboveHeight));
 	SectionWidget::PaintChatBackground(controller(), _theme.get(), this, bg);
+	auto p = QPainter(this);
+	PaintComposeStrip(p, rect());
+}
+
+void PinnedWidget::paintAnimationBackground(QPainter &p) {
+	SectionWidget::paintAnimationBackground(p);
+	PaintComposeStrip(p, rect());
 }
 
 void PinnedWidget::onScroll() {

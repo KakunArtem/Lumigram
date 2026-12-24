@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_messages_search_merged.h"
 #include "boxes/peer_list_box.h"
+#include "chat_helpers/message_field.h"
 #include "core/click_handler_types.h"
 #include "core/ui_integration.h"
 #include "data/data_message_reactions.h"
@@ -171,7 +172,9 @@ void ListController::customRowPaint(
 	const auto fakeRow = static_cast<Row*>(row.get())->fakeRow();
 	Dialogs::Ui::RowPainter::Paint(p, fakeRow, {
 		.st = &st::defaultDialogRow,
-		.currentBg = st::dialogsBg,
+		.currentBg = Ui::Material::Active()
+			? QBrush(Qt::transparent)
+			: QBrush(st::dialogsBg),
 		.now = now,
 		.searchLowerText = QStringView(_query),
 		.width = outerWidth,
@@ -299,7 +302,11 @@ List CreateList(
 	) | rpl::on_next([weak = base::make_weak(list.container.get())](
 			const QRect &r) {
 		auto p = QPainter(weak.get());
-		p.fillRect(r, st::dialogsBg);
+		Ui::Material::PaintSurface(
+			p,
+			r,
+			Ui::Material::Surface::Conversation,
+			st::dialogsBg);
 	}, list.container->lifetime());
 
 	std::move(
@@ -719,7 +726,7 @@ BottomBar::BottomBar(not_null<Ui::RpWidget*> parent, bool fastShowChooseFrom)
 , _showList(base::make_unique_q<Ui::FlatButton>(
 	this,
 	QString(),
-	st::historyComposeButton))
+	ComposeButtonStyle()))
 // Icons are swaped.
 , _previous({ base::make_unique_q<Ui::IconButton>(this, st::calendarNext) })
 , _next({ base::make_unique_q<Ui::IconButton>(this, st::calendarPrevious) })
@@ -735,7 +742,10 @@ BottomBar::BottomBar(not_null<Ui::RpWidget*> parent, bool fastShowChooseFrom)
 
 	parent->geometryValue(
 	) | rpl::on_next([=](const QRect &r) {
-		const auto height = st::historyComposeButton.height;
+		const auto margins = ComposeStripMargins();
+		const auto height = margins.top()
+			+ st::historyComposeButton.height
+			+ margins.bottom();
 		resize(r.width(), height);
 		moveToLeft(0, r.height() - height);
 	}, lifetime());
@@ -746,14 +756,19 @@ BottomBar::BottomBar(not_null<Ui::RpWidget*> parent, bool fastShowChooseFrom)
 		_chooseFromUser->shownValue() | mapSize,
 		_counter->sizeValue() | mapSize,
 		sizeValue()
-	) | rpl::on_next([=](const QSize &s) {
-		_showList->setGeometry(QRect(QPoint(), s));
-		_previous->moveToRight(0, (s.height() - _previous->height()) / 2);
+	) | rpl::on_next([=](const QSize &full) {
+		const auto margins = ComposeStripMargins();
+		const auto strip = QRect(QPoint(), full).marginsRemoved(margins);
+		const auto top = [&](not_null<Ui::RpWidget*> widget) {
+			return strip.y() + (strip.height() - widget->height()) / 2;
+		};
+		_showList->setGeometry(strip);
+		_previous->moveToRight(margins.right(), top(_previous.button.get()));
 		_next->moveToRight(
-			_previous->width(),
-			(s.height() - _next->height()) / 2);
+			margins.right() + _previous->width(),
+			top(_next.button.get()));
 
-		auto left = st::topBarActionSkip;
+		auto left = margins.left() + st::topBarActionSkip;
 		const auto list = std::vector<not_null<Ui::RpWidget*>>{
 			_jumpToDate.get(),
 			_chooseFromUser.get(),
@@ -762,15 +777,17 @@ BottomBar::BottomBar(not_null<Ui::RpWidget*> parent, bool fastShowChooseFrom)
 			if (w->isHidden()) {
 				continue;
 			}
-			w->moveToLeft(left, (s.height() - w->height()) / 2);
+			w->moveToLeft(left, top(w));
 			left += w->width();
 		}
 	}, lifetime());
 
 	paintRequest(
 	) | rpl::on_next([=](const QRect &r) {
-		auto p = QPainter(this);
-		p.fillRect(r, st::dialogsBg);
+		if (!Ui::Material::SoftPanels()) {
+			auto p = QPainter(this);
+			p.fillRect(r, st::dialogsBg);
+		}
 	}, lifetime());
 
 	_current.value(
@@ -1009,7 +1026,7 @@ ComposeSearch::Inner::Inner(
 	_topBar->cancelRequests(
 	) | rpl::on_next([=] {
 		if (!_list.container->isHidden()) {
-			Ui::Animations::HideWidgets({ _list.container.get() });
+			hideList();
 		} else {
 			hideAnimated();
 		}
@@ -1101,10 +1118,12 @@ ComposeSearch::Inner::Inner(
 
 	_bottomBar->showListRequests(
 	) | rpl::on_next([=] {
-		if (_list.container->isHidden()) {
-			Ui::Animations::ShowWidgets({ _list.container.get() });
-		} else {
+		if (!_list.container->isHidden()) {
 			hideList();
+		} else if (Ui::Material::Active()) {
+			_list.container->show();
+		} else {
+			Ui::Animations::ShowWidgets({ _list.container.get() });
 		}
 	}, _bottomBar->lifetime());
 
@@ -1170,7 +1189,11 @@ void ComposeSearch::Inner::hideAnimated() {
 }
 
 void ComposeSearch::Inner::hideList() {
-	if (!_list.container->isHidden()) {
+	if (_list.container->isHidden()) {
+		return;
+	} else if (Ui::Material::Active()) {
+		_list.container->hide();
+	} else {
 		Ui::Animations::HideWidgets({ _list.container.get() });
 	}
 }

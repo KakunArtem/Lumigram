@@ -233,6 +233,9 @@ void RefreshSoftControls() {
 	Ui::SetSoftButtonRadius(Ui::Material::SoftPanels()
 		? st::softPanelsButtonRadius
 		: 0);
+	Ui::SetSoftBoxButtonHeight(Ui::Material::SoftPanels()
+		? st::softPanelsBoxButtonHeight
+		: 0);
 	Ui::SetSoftButtonTint(Ui::Material::SoftPanels()
 		? Ui::SoftButtonTintResolver(ResolveButtonTint)
 		: nullptr);

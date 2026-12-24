@@ -200,6 +200,9 @@ private:
 	not_null<PeerData*> peer,
 	QWidget *toastParent = nullptr);
 [[nodiscard]] const style::FlatButton &ComposeButtonStyle();
+[[nodiscard]] const style::FlatButton &UnblockButtonStyle();
+[[nodiscard]] QMargins ComposeStripMargins();
+void PaintComposeStrip(QPainter &p, const QRect &section);
 [[nodiscard]] std::unique_ptr<Ui::RpWidget> TextErrorSendRestriction(
 	QWidget *parent,
 	const QString &text);

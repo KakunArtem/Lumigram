@@ -328,7 +328,7 @@ HistoryWidget::HistoryWidget(
 , _unblock(
 	this,
 	tr::lng_unblock_button(tr::now, tr::upper),
-	Ui::Material::SoftPanels() ? st::softPanelsUnblock : st::historyUnblock)
+	UnblockButtonStyle())
 , _botStart(
 	this,
 	tr::lng_bot_start(tr::now, tr::upper),
@@ -3112,7 +3112,7 @@ void HistoryWidget::setupGiftToChannelButton() {
 		_muteUnmute.data(),
 		st::historyGiftToChannel);
 	_giftToChannel->setAccessibleName(tr::lng_gift_channel_title(tr::now));
-	widthValue() | rpl::on_next([=](int width) {
+	_muteUnmute->widthValue() | rpl::on_next([=](int width) {
 		_giftToChannel->moveToRight(0, 0, width);
 	}, _giftToChannel->lifetime());
 	_giftToChannel->setClickedCallback([=] {
@@ -3140,7 +3140,7 @@ void HistoryWidget::setupDirectMessageButton() {
 		_muteUnmute.data(),
 		st::historyDirectMessage);
 		_directMessage->setAccessibleName(tr::lng_profile_direct_messages(tr::now));
-	widthValue() | rpl::on_next([=](int width) {
+	_muteUnmute->widthValue() | rpl::on_next([=](int width) {
 		_directMessage->moveToLeft(0, 0, width);
 	}, _directMessage->lifetime());
 	_directMessage->setClickedCallback([=] {
@@ -7436,6 +7436,7 @@ void HistoryWidget::switchToSearch(QString query) {
 			updateFieldPlaceholder();
 
 			updateControlsGeometry();
+			this->update();
 		};
 		const auto from = (PeerData*)nullptr;
 		_composeSearch = std::make_unique<HistoryView::ComposeSearch>(
@@ -8976,10 +8977,7 @@ void HistoryWidget::updateHistoryGeometry(
 			|| isJoinChannel()
 			|| isMuteUnmute()
 			|| isReportMessages())) {
-		newScrollHeight -= _unblock->height();
-		if (!isSearching()) {
-			newScrollHeight -= composerMargins().bottom();
-		}
+		newScrollHeight -= _unblock->height() + composerMargins().bottom();
 	} else {
 		if (editingMessage() || _canSendMessages) {
 			newScrollHeight -= fieldHeight()
@@ -12117,8 +12115,10 @@ int HistoryWidget::composerWidth() const {
 }
 
 QRect HistoryWidget::composerButtonRect() const {
-	if (!Ui::Material::SoftPanels() || !_list || isSearching()) {
+	if (!Ui::Material::SoftPanels() || !_list) {
 		return {};
+	} else if (isSearching()) {
+		return _botStart->geometry();
 	}
 	const auto shown = !_unblock->isHidden()
 		|| !_botStart->isHidden()
@@ -12204,14 +12204,13 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 	if (_list) {
 		const auto restrictionHidden = fieldOrDisabledShown()
 			|| isRecording();
-		if (restrictionHidden
-			|| replyTo()
-			|| readyToForward()
-			|| _kbShown
-			|| _suggestOptions) {
-			if (!isSearching()) {
-				drawField(p, clip);
-			}
+		if (!isSearching()
+			&& (restrictionHidden
+				|| replyTo()
+				|| readyToForward()
+				|| _kbShown
+				|| _suggestOptions)) {
+			drawField(p, clip);
 		} else {
 			paintComposerBackground(p, composerButtonRect());
 		}

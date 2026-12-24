@@ -248,12 +248,12 @@ void AddTextWithBadge(
 	const auto skip = (count > 0) ? st::stickerSetBoxBadgeSkip : 0;
 	const auto font = st.style.font;
 	const auto textWidth = font->width(text);
-	const auto baseline = st.textTop + font->ascent;
+	const auto baseline = button->textTop() + font->ascent;
 	const auto badgeTop = int(
 		std::round(baseline - (badgeHeight + cap) / 2.));
 	const auto content = Ui::CreateChild<Ui::RpWidget>(button);
 	content->setAttribute(Qt::WA_TransparentForMouseEvents);
-	content->resize(textWidth + skip + badgeWidth, st.height);
+	content->resize(textWidth + skip + badgeWidth, button->height());
 	content->show();
 	base::install_event_filter(content, button, [=](not_null<QEvent*> e) {
 		const auto type = e->type();

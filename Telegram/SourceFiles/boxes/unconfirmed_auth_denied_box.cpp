@@ -110,13 +110,10 @@ void ShowAuthDeniedBox(
 		object_ptr<Ui::RoundButton>(
 			box,
 			rpl::single(QString()),
-			st::defaultActiveButton));
+			st::showOrShowButton));
 	confirm->setClickedCallback([=] {
 		box->closeBox();
 	});
-	confirm->resize(
-		st::showOrShowButton.width,
-		st::showOrShowButton.height);
 
 	const auto textLabel = Ui::CreateChild<Ui::FlatLabel>(
 		confirm,

@@ -264,7 +264,7 @@ struct State {
 		const auto added = -st.box.button.width;
 		const auto skip = lock->isHidden() ? 0 : (lockLeft + lock->width());
 		const auto width = outer - added - skip;
-		const auto top = st.box.button.textTop;
+		const auto top = raw->textTop();
 		label->resizeToWidth(width);
 		label->move(added / 2, top);
 		const auto inner = std::min(label->textMaxWidth(), width);

@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "apiwrap.h"
 #include "base/timer.h"
+#include "chat_helpers/message_field.h"
 #include "core/shortcuts.h"
 #include "data/data_channel.h"
 #include "data/data_session.h"
@@ -303,7 +304,7 @@ Widget::Widget(
 , _settingsFilter(
 	this,
 	tr::lng_menu_settings(tr::now),
-	st::historyComposeButton)
+	ComposeButtonStyle())
 , _whatIsThis(this, st::historyAdminLogWhatIsThis)
 , _scrollDown(_scroll, st::historyToDown) {
 	_fixedBar->move(0, 0);
@@ -630,9 +631,12 @@ void Widget::resizeEvent(QResizeEvent *e) {
 		Window::SoftPanels::TopBarShadowHeight());
 
 	const auto bottom = height();
+	const auto margins = ComposeStripMargins();
 	const auto scrollHeight = bottom
 		- _fixedBar->height()
-		- _settingsFilter->height();
+		- margins.top()
+		- _settingsFilter->height()
+		- margins.bottom();
 	const auto scrollSize = QSize(contentWidth, scrollHeight);
 	if (_scroll->size() != scrollSize) {
 		_scroll->resize(scrollSize);
@@ -648,14 +652,14 @@ void Widget::resizeEvent(QResizeEvent *e) {
 		_inner->setVisibleTopBottom(scrollTop, scrollTop + _scroll->height());
 	}
 	const auto fullWidthButtonRect = myrtlrect(
-		0,
-		bottom - _settingsFilter->height(),
-		contentWidth,
+		margins.left(),
+		bottom - margins.bottom() - _settingsFilter->height(),
+		contentWidth - margins.left() - margins.right(),
 		_settingsFilter->height());
 	_settingsFilter->setGeometry(fullWidthButtonRect);
 	_whatIsThis->moveToRight(
-		st::historySendRight,
-		bottom - _whatIsThis->height());
+		margins.right() + st::historySendRight,
+		bottom - margins.bottom() - _whatIsThis->height());
 
 	updateScrollDownPosition();
 }
@@ -680,6 +684,13 @@ void Widget::paintEvent(QPaintEvent *e) {
 		_inner->theme(),
 		this,
 		clip);
+	auto p = QPainter(this);
+	PaintComposeStrip(p, rect());
+}
+
+void Widget::paintAnimationBackground(QPainter &p) {
+	SectionWidget::paintAnimationBackground(p);
+	PaintComposeStrip(p, rect());
 }
 
 void Widget::onScroll() {

@@ -160,6 +160,7 @@ public:
 private:
 	void resizeEvent(QResizeEvent *e) override;
 	void paintEvent(QPaintEvent *e) override;
+	void paintAnimationBackground(QPainter &p) override;
 
 	void showAnimatedHook(
 		const Window::SectionSlideParams &params) override;
