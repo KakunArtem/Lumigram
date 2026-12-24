@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/controls/compose_ai_button_factory.h"
 #include "ui/gl/gl_detection.h"
 #include "ui/layers/generic_box.h"
+#include "ui/platform/ui_popup_backdrop.h"
 #include "ui/text/text_entity.h"
 #include "ui/toast/toast.h"
 #include "ui/widgets/fields/input_field.h"
@@ -523,6 +524,7 @@ PreviewRow SetupExperimental(
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) && !defined DESKTOP_APP_DISABLE_PRIVATE_QT_API
 				Ui::kOptionKineticScroller,
 #endif
+				Ui::Platform::kOptionPopupContentFade,
 				Window::kOptionDisableTouchbar,
 				Window::kOptionNewWindowsSizeAsFirst,
 			}
