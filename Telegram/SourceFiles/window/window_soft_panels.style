@@ -15,6 +15,7 @@ softPanelsTopBarHeight: 56px;
 softPanelsBarMargins: margins(12px, 0px, 12px, 4px);
 softPanelsBarRadius: 10px;
 softPanelsButtonRadius: 10px;
+softPanelsToastRise: 8px;
 softPanelsBoxButtonHeight: 36px;
 softPanelsEmptyLabelPadding: margins(16px, 6px, 16px, 7px);
 

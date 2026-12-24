@@ -22,6 +22,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/box_content_divider.h"
 #include "ui/widgets/separate_panel.h"
 #include "ui/widgets/soft_controls.h"
+#include "ui/effects/soft_motion.h"
 #include "ui/wrap/padding_wrap.h"
 #include "ui/wrap/vertical_layout.h"
 #include "window/window_material_fills.h"
@@ -235,6 +236,9 @@ void RefreshSoftControls() {
 		: 0);
 	Ui::SetSoftBoxButtonHeight(Ui::Material::SoftPanels()
 		? st::softPanelsBoxButtonHeight
+		: 0);
+	Ui::SetSoftToastRise(Ui::Material::SoftPanels()
+		? st::softPanelsToastRise
 		: 0);
 	Ui::SetSoftButtonTint(Ui::Material::SoftPanels()
 		? Ui::SoftButtonTintResolver(ResolveButtonTint)
