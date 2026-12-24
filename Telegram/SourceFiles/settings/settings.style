@@ -610,6 +610,14 @@ powerSavingButton: SettingsButton(settingsButton) {
 powerSavingButtonNoIcon: SettingsButton(powerSavingButton) {
 	padding: margins(22px, 8px, 22px, 8px);
 }
+powerSavingButtonLocked: SettingsButton(powerSavingButtonNoIcon) {
+	toggle: Toggle(infoProfileToggle) {
+		lockIcon: icon {{ "info/info_rights_lock", menuIconFg }};
+	}
+	toggleOver: Toggle(infoProfileToggleOver) {
+		lockIcon: icon {{ "info/info_rights_lock", menuIconFgOver }};
+	}
+}
 powerSavingSubtitlePadding: margins(0px, 4px, 0px, -2px);
 
 filterInviteBox: Box(defaultBox) {

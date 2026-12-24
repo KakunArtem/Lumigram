@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/buttons.h"
 #include "ui/power_saving.h"
 #include "ui/vertical_list.h"
+#include "window/window_motion.h"
 
 #include "styles/style_layers.h"
 #include "styles/style_menu_icons.h"
@@ -51,6 +52,8 @@ void PowerSavingBox(
 
 	struct State {
 		rpl::variable<QString> forceDisabledMessage;
+		rpl::variable<bool> advanced;
+		bool advancedLocked = false;
 	};
 	const auto state = container->lifetime().make_state<State>();
 	state->forceDisabledMessage = (batterySaving.value_or(false) && !ignore)
@@ -66,6 +69,41 @@ void PowerSavingBox(
 	const auto controlsRaw = checkboxes.data();
 	const auto highlightWidgetRaw = highlightWidget.data();
 	box->addRow(std::move(checkboxes), style::margins());
+
+	const auto advancedShown = Window::Motion::AdvancedSettingAvailable();
+	if (advancedShown) {
+		state->advanced = Window::Motion::AdvancedSettingEnabled();
+		Ui::AddSkip(container);
+		Ui::AddDivider(container);
+		Ui::AddSkip(container);
+		const auto advanced = container->add(object_ptr<Ui::SettingsButton>(
+			container,
+			tr::lng_settings_power_advanced(),
+			st::powerSavingButtonLocked
+		))->toggleOn(state->advanced.value(), true);
+		advanced->setClickedCallback([=] {
+			if (!state->advancedLocked) {
+				state->advanced = !state->advanced.current();
+			}
+		});
+		Ui::AddSkip(container);
+		Ui::AddDividerText(
+			container,
+			tr::lng_settings_power_advanced_about());
+
+		rpl::combine(
+			rpl::single(
+				PowerSaving::kAll & ~PowerSaving::Current()
+			) | rpl::then(std::move(changes)),
+			state->forceDisabledMessage.value()
+		) | rpl::on_next([=](
+				PowerSaving::Flags checked,
+				const QString &message) {
+			state->advancedLocked = !(checked & PowerSaving::kAnimations)
+				|| !message.isEmpty();
+			advanced->setToggleLocked(state->advancedLocked);
+		}, advanced->lifetime());
+	}
 
 	auto automatic = (Ui::SettingsButton*)nullptr;
 	if (batterySaving.has_value()) {
@@ -123,6 +161,10 @@ void PowerSavingBox(
 			Set(PowerSaving::kAll & ~collect());
 		}
 		Core::App().settings().setIgnoreBatterySavingValue(ignore);
+		if (advancedShown) {
+			Window::Motion::SetAdvancedSettingEnabled(
+				state->advanced.current());
+		}
 		Core::App().saveSettingsDelayed();
 		box->closeBox();
 	});
