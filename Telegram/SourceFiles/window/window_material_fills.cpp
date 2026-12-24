@@ -26,6 +26,10 @@ constexpr auto kButtonLabelContrast = 4.5;
 constexpr auto kAmbientStrength = 0.34;
 constexpr auto kAmbientBrightness = 1.12;
 constexpr auto kAmbientSteps = 100;
+constexpr auto kSoftServiceOpacity = 0.55;
+constexpr auto kSoftServiceSelected = 0.35;
+constexpr auto kSoftServiceTextMix = 0.12;
+constexpr auto kServiceGroundOpacity = 0.92;
 
 auto TransparencyValue = kDefaultTransparency;
 
@@ -33,6 +37,60 @@ auto TransparencyValue = kDefaultTransparency;
 		const QColor &text,
 		const QColor &background) {
 	return Ui::CountContrast(Composite(text, background), background);
+}
+
+[[nodiscard]] QColor Mix(
+		const QColor &from,
+		const QColor &to,
+		float64 progress) {
+	const auto mix = [&](int a, int b) {
+		return std::clamp(int(std::lround(a + (b - a) * progress)), 0, 255);
+	};
+	return QColor(
+		mix(from.red(), to.red()),
+		mix(from.green(), to.green()),
+		mix(from.blue(), to.blue()),
+		from.alpha());
+}
+
+[[nodiscard]] ChatColors ComputeSoftChatColors(
+		const ChatColorInputs &inputs) {
+	auto ground = inputs.ground;
+	ground.setAlpha(255);
+	auto service = Mix(
+		ground,
+		inputs.softTint,
+		inputs.softTint.alphaF() / kSoftServiceOpacity);
+	service.setAlphaF(kSoftServiceOpacity);
+	const auto selected = Mix(service, inputs.accent, kSoftServiceSelected);
+	const auto text = inputs.dark
+		? inputs.text
+		: Mix(inputs.text, ground, kSoftServiceTextMix);
+	ground.setAlphaF(kServiceGroundOpacity);
+
+	const auto range = AcrylicRange(inputs.dark);
+	auto backgrounds = std::vector<QColor>();
+	for (const auto &under : {
+		Composite(inputs.ground, range.darkest),
+		Composite(inputs.ground, range.brightest),
+		Composite(ground, QColor(0, 0, 0)),
+		Composite(ground, QColor(255, 255, 255)),
+	}) {
+		backgrounds.push_back(Composite(service, under));
+		backgrounds.push_back(Composite(selected, under));
+	}
+	return {
+		.serviceBg = service,
+		.serviceBgSelected = selected,
+		.serviceFg = Ui::EnsureTextContrast(text, backgrounds, 4.5),
+		.unreadBg = service,
+		.unreadBorder = inputs.barBorder,
+		.unreadFg = Ui::EnsureTextContrast(
+			inputs.unreadText,
+			backgrounds,
+			4.5),
+		.serviceGround = ground,
+	};
 }
 
 } // namespace
@@ -142,6 +200,9 @@ QColor BorderColor(const QColor &text) {
 }
 
 ChatColors ComputeChatColors(const ChatColorInputs &inputs) {
+	if (inputs.softTint.isValid()) {
+		return ComputeSoftChatColors(inputs);
+	}
 	const auto blend = [](int from, int to) {
 		return int(std::lround(from + (to - from) * 0.15));
 	};

@@ -270,12 +270,20 @@ void BottomInfo::paint(
 		bool unread,
 		bool inverted,
 		bool leftToRight,
-		const PaintContext &context) const {
+		const PaintContext &context,
+		const QColor &iconOverride) const {
 	const auto st = context.st;
 	const auto stm = context.messageStyle();
 	// RTL mirrors icons around outer width; this one leaves an icon in place.
 	const auto outer = [&](int left, const style::icon &icon) {
 		return leftToRight ? (2 * left + icon.width()) : outerWidth;
+	};
+	const auto paintIcon = [&](const style::icon &icon, int left, int top) {
+		if (iconOverride.isValid()) {
+			icon.paint(p, left, top, outer(left, icon), iconOverride);
+		} else {
+			icon.paint(p, left, top, outer(left, icon));
+		}
 	};
 
 	auto right = position.x() + width();
@@ -292,10 +300,10 @@ void BottomInfo::paint(
 			: (inverted
 				? st->historyReceivedInvertedIcon()
 				: stm->historyReceivedIcon);
-		icon.paint(
-			p,
-			QPoint(right, firstLineBottom) + st::historySendStatePosition,
-			outer(right + st::historySendStatePosition.x(), icon));
+		paintIcon(
+			icon,
+			right + st::historySendStatePosition.x(),
+			firstLineBottom + st::historySendStatePosition.y());
 		right -= st::historySendStateSpace;
 	}
 
@@ -318,22 +326,14 @@ void BottomInfo::paint(
 			? st->historySilentInvertedIcon()
 			: stm->historySilentIcon;
 		right -= st::historySilentWidth;
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historySilentTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historySilentTop);
 	}
 	if (_data.flags & Data::Flag::Ephemeral) {
 		const auto &icon = inverted
 			? st->historyEphemeralInvertedIcon()
 			: stm->historyEphemeralIcon;
 		right -= st::historyEphemeralStateWidth;
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historyEphemeralStateTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historyEphemeralStateTop);
 	}
 
 	if (_data.flags & Data::Flag::Pinned) {
@@ -341,11 +341,7 @@ void BottomInfo::paint(
 			? st->historyPinInvertedIcon()
 			: stm->historyPinIcon;
 		right -= st::historyPinWidth;
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historyPinTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historyPinTop);
 	}
 	if (!_views.isEmpty()) {
 		const auto viewsWidth = _views.maxWidth();
@@ -366,11 +362,7 @@ void BottomInfo::paint(
 			? st->historyViewsInvertedIcon()
 			: stm->historyViewsIcon;
 		right -= st::historyViewsWidth;
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historyViewsTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historyViewsTop);
 	}
 	if (!_replies.isEmpty()) {
 		const auto repliesWidth = _replies.maxWidth();
@@ -391,11 +383,7 @@ void BottomInfo::paint(
 			? st->historyRepliesInvertedIcon()
 			: stm->historyRepliesIcon;
 		right -= st::historyViewsWidth;
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historyViewsTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historyViewsTop);
 	}
 	if ((_data.flags & Data::Flag::Sending)
 		&& !(_data.flags & Data::Flag::OutLayout)) {
@@ -403,11 +391,7 @@ void BottomInfo::paint(
 		const auto &icon = inverted
 			? st->historyViewsSendingInvertedIcon()
 			: st->historyViewsSendingIcon();
-		icon.paint(
-			p,
-			right,
-			firstLineBottom + st::historyViewsTop,
-			outer(right, icon));
+		paintIcon(icon, right, firstLineBottom + st::historyViewsTop);
 	}
 	if (_effect) {
 		auto left = position.x();

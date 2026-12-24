@@ -156,7 +156,7 @@ void PaintPreparedDate(
 		int y,
 		int w,
 		bool chatWide,
-		bool floating = false) {
+		const Ui::ChatStyle *floatingStyle = nullptr) {
 	int left = st::msgServiceMargin.left();
 	const auto maxwidth = chatWide
 		? std::min(w, WideChatWidth())
@@ -172,11 +172,10 @@ void PaintPreparedDate(
 			+ st::msgServicePadding.left()
 			+ st::msgServicePadding.left(),
 		height);
-	if (floating) {
-		Ui::Material::PaintFloatingShadow(
-			p,
-			bubble,
-			Ui::HistoryServiceMsgRadius());
+	if (floatingStyle) {
+		const auto radius = Ui::HistoryServiceMsgRadius();
+		Ui::Material::PaintFloatingShadow(p, bubble, radius);
+		floatingStyle->paintServiceGround(p, bubble, radius);
 	}
 	ServiceMessagePainter::PaintBubble(p, bg, corners, bubble);
 
@@ -294,7 +293,7 @@ void ServiceMessagePainter::PaintDate(
 		y,
 		w,
 		chatWide,
-		floating);
+		floating ? st.get() : nullptr);
 }
 
 void ServiceMessagePainter::PaintDate(

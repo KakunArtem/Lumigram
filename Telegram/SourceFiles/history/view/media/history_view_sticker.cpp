@@ -274,6 +274,7 @@ void Sticker::paintSensitiveTag(
 	const auto size = outer.size();
 	const auto real = outer.marginsRemoved(st::paidTagPadding);
 	const auto radius = std::min(size.width(), size.height()) / 2;
+	context.st->paintServiceGround(p, outer, radius);
 	p.setPen(Qt::NoPen);
 	p.setBrush(context.st->msgServiceBg());
 	p.drawRoundedRect(outer, radius, radius);

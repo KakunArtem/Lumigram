@@ -2097,10 +2097,12 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 				}
 
 				const auto displayDate = view->displayDate();
+				auto dateFloating = !displayDate;
 				auto dateInPlace = displayDate;
 				if (dateInPlace) {
 					const auto correctDateTop = itemtop + st::msgServiceMargin.top();
 					dateInPlace = (dateTop < correctDateTop + dateHeight);
+					dateFloating = (dateTop > correctDateTop);
 				}
 				//bool noFloatingDate = (item->date.date() == lastDate && displayDate);
 				//if (noFloatingDate) {
@@ -2123,7 +2125,7 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 								dateY,
 								width,
 								_isChatWide,
-								!dateInPlace);
+								dateFloating);
 						} else {
 							HistoryView::ServiceMessagePainter::PaintDate(
 								p,
@@ -2132,7 +2134,7 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 								dateY,
 								width,
 								_isChatWide,
-								!dateInPlace);
+								dateFloating);
 						}
 					}
 				}

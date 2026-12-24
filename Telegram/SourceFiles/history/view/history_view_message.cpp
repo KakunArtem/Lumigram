@@ -64,6 +64,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "settings/sections/settings_premium.h"
 #include "ui/text/text_options.h"
 #include "ui/painter.h"
+#include "ui/chat/chat_style_radius.h"
 #include "ui/unread_badge.h"
 #include "window/window_session_controller.h"
 
@@ -5514,7 +5515,13 @@ void Message::drawInfo(
 	} else if (type == InfoDisplayType::Background) {
 		const auto dateW = size.width() + 2 * st::msgDateImgPadding.x();
 		const auto dateH = size.height() + 2 * st::msgDateImgPadding.y();
-		Ui::FillRoundRect(p, dateX - st::msgDateImgPadding.x(), dateY - st::msgDateImgPadding.y(), dateW, dateH, sti->msgServiceBg, sti->msgServiceBgCornersSmall);
+		const auto rect = QRect(
+			dateX - st::msgDateImgPadding.x(),
+			dateY - st::msgDateImgPadding.y(),
+			dateW,
+			dateH);
+		st->paintServiceGround(p, rect, Ui::BubbleRadiusSmall());
+		Ui::FillRoundRect(p, rect, sti->msgServiceBg, sti->msgServiceBgCornersSmall);
 	}
 	_bottomInfo.paint(
 		p,
@@ -5523,7 +5530,10 @@ void Message::drawInfo(
 		delegate()->elementShownUnread(this),
 		invertedsprites,
 		leftToRight,
-		context);
+		context,
+		((type == InfoDisplayType::Background)
+			? st->serviceIconOverride()
+			: QColor()));
 }
 
 TextState Message::bottomInfoTextState(

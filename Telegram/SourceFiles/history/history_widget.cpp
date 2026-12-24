@@ -233,6 +233,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_iv.h"
 #include "styles/style_layers.h"
 #include "styles/style_window.h"
+#include "styles/style_window_soft_panels.h"
 
 #include <QtGui/QWindow>
 #include <QtCore/QMimeData>
@@ -12215,13 +12216,21 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 			paintComposerBackground(p, composerButtonRect());
 		}
 	} else {
+		const auto soft = Ui::Material::SoftPanels()
+			&& Window::Material::ChatBackgroundActive();
+		const auto &font = soft ? st::normalFont : st::msgServiceFont;
+		const auto padding = soft
+			? st::softPanelsEmptyLabelPadding
+			: style::margins(
+				st::msgPadding.left(),
+				st::msgServicePadding.top(),
+				st::msgPadding.right(),
+				st::msgServicePadding.bottom());
 		const auto w = 0
-			+ st::msgServiceFont->width(tr::lng_willbe_history(tr::now))
-			+ st::msgPadding.left()
-			+ st::msgPadding.right();
-		const auto h = st::msgServiceFont->height
-			+ st::msgServicePadding.top()
-			+ st::msgServicePadding.bottom();
+			+ font->width(tr::lng_willbe_history(tr::now))
+			+ padding.left()
+			+ padding.right();
+		const auto h = font->height + padding.top() + padding.bottom();
 		const auto available = height()
 			- fieldHeight()
 			- 2 * st::historySendPadding
@@ -12245,17 +12254,24 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 				(width() - letter.width()) / 2,
 				tr.top() - added,
 				width(),
-				st->msgServiceFg()->c);
+				soft ? st::windowFg->c : st->msgServiceFg()->c);
 			p.setOpacity(1.);
 		}
-		HistoryView::ServiceMessagePainter::PaintBubble(p, st, tr);
+		if (soft) {
+			auto hq = PainterHighQualityEnabler(p);
+			p.setPen(Qt::NoPen);
+			p.setBrush(st->msgServiceBg());
+			p.drawRoundedRect(tr, h / 2., h / 2.);
+		} else {
+			HistoryView::ServiceMessagePainter::PaintBubble(p, st, tr);
+		}
 
-		p.setPen(st->msgServiceFg());
-		p.setFont(st::msgServiceFont->f);
+		p.setPen(soft ? st::dialogsTextFgOver : st->msgServiceFg());
+		p.setFont(font->f);
 		Ui::DrawTextLeft(
 			p,
-			tr.left() + st::msgPadding.left(),
-			tr.top() + st::msgServicePadding.top(),
+			tr.left() + padding.left(),
+			tr.top() + padding.top(),
 			width(),
 			tr::lng_willbe_history(tr::now));
 	}

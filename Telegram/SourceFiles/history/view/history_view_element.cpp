@@ -1013,11 +1013,15 @@ void ForumThreadBar::Paint(
 
 	left += (w - use) / 2;
 	int h = st::msgServicePadding.top() + st::msgServiceFont->height + st::msgServicePadding.bottom();
+	const auto bubble = QRect(left, y + st::msgServiceMargin.top(), use, h);
+	if (skipPatternLine) {
+		st->paintServiceGround(p, bubble, Ui::HistoryServiceMsgRadius());
+	}
 	ServiceMessagePainter::PaintBubble(
 		p,
 		st->msgServiceBg(),
 		st->serviceBgCornersNormal(),
-		QRect(left, y + st::msgServiceMargin.top(), use, h));
+		bubble);
 
 	const auto skip = st::monoforumBarUserpicSkip;
 	if (!skipPatternLine) {

@@ -126,6 +126,10 @@ rpl::producer<> FillsChanged() {
 	return FillChanges.events();
 }
 
+rpl::producer<> FillReplaced() {
+	return FillReplacements.events();
+}
+
 GrabScope::GrabScope() {
 	++GrabDepth;
 }
@@ -317,7 +321,7 @@ void RepaintOnFillsChanged(not_null<QWidget*> widget) {
 	const auto weak = QPointer<QWidget>(widget.get());
 	rpl::merge(
 		FillsChanged(),
-		FillReplacements.events()
+		FillReplaced()
 	) | rpl::on_next([=] {
 		if (weak) {
 			weak->update();

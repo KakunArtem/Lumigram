@@ -41,6 +41,8 @@ struct ChatColorInputs {
 	QColor text;
 	QColor unreadText;
 	QColor accent;
+	QColor ground;
+	QColor softTint;
 	bool dark = false;
 };
 
@@ -51,6 +53,7 @@ struct ChatColors {
 	QColor unreadBg;
 	QColor unreadBorder;
 	QColor unreadFg;
+	QColor serviceGround;
 };
 
 struct ButtonTint {

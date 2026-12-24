@@ -1813,10 +1813,12 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 		}
 
 		const auto displayDate = view->displayDate();
+		auto dateFloating = !displayDate;
 		auto dateInPlace = displayDate;
 		if (dateInPlace) {
 			const auto correctDateTop = itemtop + st::msgServiceMargin.top();
 			dateInPlace = (dateTop < correctDateTop + dateHeight);
+			dateFloating = (dateTop > correctDateTop);
 		}
 
 		// paint the date if it intersects the painted rect
@@ -1832,7 +1834,7 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 						dateY,
 						_contentWidth,
 						_isChatWide,
-						!dateInPlace);
+						dateFloating);
 				} else {
 					HistoryView::ServiceMessagePainter::PaintDate(
 						p,
@@ -1841,7 +1843,7 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
 						dateY,
 						_contentWidth,
 						_isChatWide,
-						!dateInPlace);
+						dateFloating);
 				}
 			}
 		}

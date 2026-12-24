@@ -128,6 +128,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/toast/toast.h"
 #include "ui/delayed_activation.h"
 #include "ui/dynamic_thumbnails.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "window/themes/window_theme.h"
@@ -1814,6 +1815,7 @@ SessionController::SessionController(
 	rpl::merge(
 		_chatStyle->paletteChanged(),
 		Ui::Material::FillsChanged(),
+		Ui::Material::FillReplaced(),
 		Window::Material::ChatBackgroundActiveValue(
 		) | rpl::skip(1) | rpl::to_empty
 	) | rpl::on_next([=] {
@@ -4039,12 +4041,15 @@ void SessionController::applyMaterialChatColors() {
 		_applyingMaterialChatColors = false;
 	});
 	if (Window::Material::ChatBackgroundActive()) {
+		const auto soft = Ui::Material::SoftPanels();
 		const auto colors = Window::Material::ComputeChatColors({
 			.barFill = Ui::Material::Fill(Ui::Material::Surface::Bar),
 			.barBorder = Ui::Material::Border(Ui::Material::Surface::Bar),
 			.text = st::windowFg->c,
 			.unreadText = st::historyUnreadBarFg->c,
 			.accent = st::windowBgActive->c,
+			.ground = Ui::Material::Fill(Ui::Material::Surface::Conversation),
+			.softTint = soft ? Ui::ControlFill(st::windowBgOver) : QColor(),
 			.dark = Ui::IsDarkPalette(*style::main_palette::get()),
 		});
 		_chatStyle->applyServiceColors({
@@ -4054,6 +4059,7 @@ void SessionController::applyMaterialChatColors() {
 			.unreadBg = colors.unreadBg,
 			.unreadBorder = colors.unreadBorder,
 			.unreadFg = colors.unreadFg,
+			.ground = colors.serviceGround,
 		});
 		_materialChatColorsApplied = true;
 	} else if (_materialChatColorsApplied) {

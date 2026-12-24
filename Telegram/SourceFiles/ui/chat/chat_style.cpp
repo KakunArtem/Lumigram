@@ -689,7 +689,25 @@ void ChatStyle::applyServiceColors(const ServiceColors &colors) {
 	set(historyScrollBgOver(), main->historyScrollBgOver()->c);
 	set(historyScrollBarBg(), main->historyScrollBarBg()->c);
 	set(historyScrollBarBgOver(), main->historyScrollBarBgOver()->c);
+	if (colors.ground.isValid()) {
+		set(msgImgReplyBarColor(), colors.fg);
+		set(msgBotKbIconFg(), colors.fg);
+	}
+	_serviceGround = colors.ground;
 	resetPaletteCaches();
+}
+
+void ChatStyle::paintServiceGround(
+		QPainter &p,
+		const QRect &rect,
+		int radius) const {
+	if (!_serviceGround.isValid()) {
+		return;
+	}
+	auto path = QPainterPath();
+	path.addRoundedRect(rect, radius, radius);
+	auto hq = PainterHighQualityEnabler(p);
+	p.fillPath(path, _serviceGround);
 }
 
 void ChatStyle::reapplyPalette(const style::palette *palette) {
@@ -724,11 +742,18 @@ void ChatStyle::clearColorIndexCaches() {
 	for (auto &cache : _coloredQuoteCaches) {
 		cache = nullptr;
 	}
+	for (auto &cache : _serviceQuoteCache) {
+		cache = nullptr;
+	}
+	for (auto &cache : _serviceReplyCache) {
+		cache = nullptr;
+	}
 	_collectibleCaches.clear();
 }
 
 void ChatStyle::assignPalette(not_null<const style::palette*> palette) {
 	*static_cast<style::palette*>(this) = *palette;
+	_serviceGround = QColor();
 	resetPaletteCaches();
 }
 

@@ -377,8 +377,16 @@ public:
 		QColor unreadBg;
 		QColor unreadBorder;
 		QColor unreadFg;
+		QColor ground;
 	};
 	void applyServiceColors(const ServiceColors &colors);
+	void paintServiceGround(
+		QPainter &p,
+		const QRect &rect,
+		int radius) const;
+	[[nodiscard]] QColor serviceIconOverride() const {
+		return _serviceGround.isValid() ? msgServiceFg()->c : QColor();
+	}
 	void reapplyPalette(const style::palette *palette);
 
 	[[nodiscard]] bool dark() const {
@@ -798,6 +806,7 @@ private:
 
 	bool _dark = false;
 	int _paletteVersion = 0;
+	QColor _serviceGround;
 
 	rpl::event_stream<> _paletteChanged;
 

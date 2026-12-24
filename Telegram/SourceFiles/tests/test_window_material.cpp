@@ -346,6 +346,81 @@ void TestChatColors() {
 	});
 	Check(unchanged.serviceFg == strong,
 		"already readable service text is unchanged");
+	Check(!unchanged.serviceGround.isValid(),
+		"without the soft tint nothing goes under service bubbles");
+}
+
+void TestSoftChatColors() {
+	for (const auto isDark : { false, true }) {
+		auto ground = isDark
+			? QColor(0x1f, 0x2b, 0x38)
+			: QColor(0xe9, 0xee, 0xf5);
+		ground.setAlphaF(isDark ? 0.60 : 0.70);
+		auto tint = isDark ? QColor(255, 255, 255) : QColor(0, 0, 0);
+		tint.setAlphaF(isDark ? 0.07 : 0.06);
+		const auto colors = ComputeChatColors({
+			.barFill = isDark ? QColor(23, 33, 43) : QColor(255, 255, 255),
+			.barBorder = QColor(128, 128, 128, 26),
+			.text = QColor(0x70, 0x84, 0x99),
+			.unreadText = QColor(0x53, 0x8b, 0xb4),
+			.accent = QColor(0x40, 0xa7, 0xe3),
+			.ground = ground,
+			.softTint = tint,
+			.dark = isDark,
+		});
+		auto solid = ground;
+		solid.setAlpha(255);
+		const auto wanted = Composite(tint, solid);
+		const auto result = Composite(colors.serviceBg, solid);
+		Check(std::abs(wanted.red() - result.red()) <= 2
+			&& std::abs(wanted.green() - result.green()) <= 2
+			&& std::abs(wanted.blue() - result.blue()) <= 2,
+			"a soft service bubble looks like the soft tint on its panel");
+		const auto strong = ComputeChatColors({
+			.barFill = isDark ? QColor(23, 33, 43) : QColor(255, 255, 255),
+			.barBorder = QColor(128, 128, 128, 26),
+			.text = isDark ? QColor(0xf5, 0xf5, 0xf5) : QColor(0, 0, 0),
+			.unreadText = QColor(0x53, 0x8b, 0xb4),
+			.accent = QColor(0x40, 0xa7, 0xe3),
+			.ground = ground,
+			.softTint = tint,
+			.dark = isDark,
+		});
+		auto faded = strong.serviceFg;
+		faded.setAlphaF(0.65);
+		Check(Ui::CountContrast(Composite(faded, result), result) >= 4.5,
+			"faded service text reads on its panel");
+		auto chosen = strong.serviceBg;
+		chosen.setAlpha(192);
+		Check(Ui::CountContrast(
+			Composite(chosen, strong.serviceFg),
+			strong.serviceFg) >= 4.5,
+			"the count of a chosen reaction reads on it");
+		Check(colors.serviceBgSelected.rgb() != colors.serviceBg.rgb(),
+			"a selected soft bubble differs");
+		Check(colors.unreadBg == colors.serviceBg,
+			"the unread bar matches the bubbles");
+		Check(colors.serviceGround.alphaF() > 0.9,
+			"a nearly solid ground goes under bubbles over pictures");
+		const auto range = AcrylicRange(isDark);
+		for (const auto &under : {
+			Composite(ground, range.darkest),
+			Composite(ground, range.brightest),
+			Composite(colors.serviceGround, QColor(0, 0, 0)),
+			Composite(colors.serviceGround, QColor(255, 255, 255)),
+		}) {
+			for (const auto &fill : {
+				colors.serviceBg,
+				colors.serviceBgSelected,
+			}) {
+				const auto background = Composite(fill, under);
+				Check(Ui::CountContrast(colors.serviceFg, background) >= 4.5,
+					"soft service text reads on panels and pictures");
+				Check(Ui::CountContrast(colors.unreadFg, background) >= 4.5,
+					"soft unread bar text reads");
+			}
+		}
+	}
 }
 
 void TestReadableOver() {
@@ -1021,6 +1096,7 @@ int main(int argc, char *argv[]) {
 	TestMaterialFills();
 	TestMixFill();
 	TestChatColors();
+	TestSoftChatColors();
 	TestReadableOver();
 	TestMaterialFillMirror();
 	TestPaintFillReplaces();

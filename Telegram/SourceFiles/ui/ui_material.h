@@ -45,6 +45,7 @@ void ReplaceFill(Surface surface, const QColor &fill);
 [[nodiscard]] QColor Fill(Surface surface);
 [[nodiscard]] QColor Border(Surface surface);
 [[nodiscard]] rpl::producer<> FillsChanged();
+[[nodiscard]] rpl::producer<> FillReplaced();
 
 class GrabScope final {
 public:

@@ -3888,10 +3888,12 @@ void ListWidget::paintDates(
 		}
 
 		const auto displayDate = view->displayDate();
+		auto dateFloating = !displayDate;
 		auto dateInPlace = displayDate;
 		if (dateInPlace) {
 			const auto correctDateTop = itemtop + st::msgServiceMargin.top();
 			dateInPlace = (dateTop < correctDateTop + dateHeight);
+			dateFloating = (dateTop > correctDateTop);
 		}
 		//bool noFloatingDate = (item->date.date() == lastDate && displayDate);
 		//if (noFloatingDate) {
@@ -3914,7 +3916,7 @@ void ListWidget::paintDates(
 						dateY,
 						width,
 						_isChatWide,
-						!dateInPlace);
+						dateFloating);
 				} else {
 					ServiceMessagePainter::PaintDate(
 						p,
@@ -3925,7 +3927,7 @@ void ListWidget::paintDates(
 						dateY,
 						width,
 						_isChatWide,
-						!dateInPlace);
+						dateFloating);
 				}
 			}
 		}
