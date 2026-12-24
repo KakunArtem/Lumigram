@@ -2190,8 +2190,9 @@ void InnerWidget::startSelectionGlide(
 		&& _pinnedRows.empty()) {
 		const auto wasRect = shownRowRect(was);
 		const auto from = _selectionGlide.rect(wasRect).value_or(wasRect);
-		if (visible(from) && visible(shownRowRect(now))) {
-			_selectionGlide.start(from);
+		const auto to = shownRowRect(now);
+		if (visible(from) && visible(to)) {
+			_selectionGlide.start(from, to);
 			return;
 		}
 	}

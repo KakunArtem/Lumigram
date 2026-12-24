@@ -344,8 +344,9 @@ void FiltersMenu::setup() {
 			scrollToButton(j->second);
 		}
 		_reorder->finishReordering();
-		if (Ui::Material::SoftPanels() && from && activeRect()) {
-			_glide.start(*from);
+		const auto to = activeRect();
+		if (Ui::Material::SoftPanels() && from && to) {
+			_glide.start(*from, *to);
 		} else if (_glide.animating()) {
 			_glide.stop();
 			_container->update();

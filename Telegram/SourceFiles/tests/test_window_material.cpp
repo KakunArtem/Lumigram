@@ -1096,6 +1096,80 @@ void TestSelectionGlideRect() {
 		"glide works upwards");
 }
 
+void TestSelectionSpring() {
+	const auto row = [](int top) { return QRect(8, top, 300, 62); };
+	const auto step = 0.008;
+	{
+		auto spring = Ui::SelectionSpring();
+		spring.start(row(0), row(400));
+		Check(spring.rect(row(400)) == row(0), "spring glide starts at the old row");
+		auto last = 0;
+		auto forward = true;
+		auto inside = true;
+		auto arrived = -1;
+		for (auto i = 0; i != 50; ++i) {
+			const auto moving = spring.advance(step);
+			const auto top = spring.rect(row(400)).y();
+			forward = forward && (top >= last);
+			inside = inside && (top <= 400);
+			last = top;
+			if (!moving && arrived < 0) {
+				arrived = i;
+			}
+		}
+		Check(forward, "spring glide only moves forward");
+		Check(inside, "spring glide never passes the new row");
+		Check(arrived >= 0 && last == 400, "spring glide arrives within 400 ms");
+		Check(spring.area(row(400)) == QRect(8, 0, 300, 462),
+			"spring glide repaints from the old row to the new one");
+	}
+	{
+		auto spring = Ui::SelectionSpring();
+		spring.start(row(0), row(400));
+		auto before = 0;
+		auto at = 0;
+		for (auto i = 0; i != 8; ++i) {
+			before = at;
+			spring.advance(step);
+			at = spring.rect(row(400)).y();
+		}
+		const auto pace = at - before;
+		spring.start(spring.rect(row(400)), row(600));
+		Check(spring.rect(row(600)).y() == at, "a turned spring glide stays where it is");
+		spring.advance(step);
+		const auto next = spring.rect(row(600)).y() - at;
+		Check(pace > 10 && next >= pace && next < 2 * pace,
+			"a turned spring glide keeps its speed");
+		Check(spring.rect(row(630)).y() == spring.rect(row(600)).y() + 30,
+			"a moved target moves the spring glide with it");
+	}
+	{
+		auto spring = Ui::SelectionSpring();
+		spring.start(row(0), row(400));
+		for (auto i = 0; i != 8; ++i) {
+			spring.advance(step);
+		}
+		const auto turn = spring.rect(row(400));
+		spring.start(turn, row(0));
+		auto lowest = turn.y();
+		auto highest = turn.y();
+		auto moving = true;
+		for (auto i = 0; moving && i != 200; ++i) {
+			moving = spring.advance(step);
+			const auto top = spring.rect(row(0)).y();
+			lowest = std::max(lowest, top);
+			highest = std::min(highest, top);
+		}
+		Check(!moving && spring.rect(row(0)) == row(0),
+			"a spring glide turned back arrives where it came from");
+		Check(lowest > turn.y(), "a spring glide turned back slows before it turns");
+		Check(highest == 0, "a spring glide turned back does not pass its start");
+		const auto area = spring.area(row(0));
+		Check(area.y() == 0 && area.bottom() >= lowest + 62 - 1,
+			"a spring glide turned back repaints as far as it went");
+	}
+}
+
 void TestAdvancedMotion() {
 	auto seen = std::vector<bool>();
 	auto lifetime = rpl::lifetime();
@@ -1250,6 +1324,7 @@ int main(int argc, char *argv[]) {
 	TestRowHoverTextReads();
 	TestSelectedTintTextReads();
 	TestSelectionGlideRect();
+	TestSelectionSpring();
 	TestAdvancedMotion();
 	TestSpringValue();
 	TestAdvancedAllowed();

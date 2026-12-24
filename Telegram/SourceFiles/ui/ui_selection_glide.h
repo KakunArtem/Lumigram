@@ -8,8 +8,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #pragma once
 
 #include "ui/effects/animations.h"
+#include "ui/effects/soft_motion.h"
 
 #include <QtCore/QRect>
+
+#include <array>
 
 namespace Ui {
 
@@ -18,11 +21,21 @@ namespace Ui {
 	const QRect &to,
 	float64 progress);
 
+struct SelectionSpring {
+	std::array<SpringValue, 4> sides;
+	std::array<float64, 4> reach = {};
+
+	void start(const QRect &from, const QRect &to);
+	bool advance(float64 seconds);
+	[[nodiscard]] QRect rect(const QRect &to) const;
+	[[nodiscard]] QRect area(const QRect &to) const;
+};
+
 class SelectionGlide final {
 public:
 	explicit SelectionGlide(Fn<void()> repaint);
 
-	void start(const QRect &from);
+	void start(const QRect &from, const QRect &to);
 	void stop();
 
 	[[nodiscard]] bool animating() const;
@@ -34,9 +47,11 @@ private:
 
 	const Fn<void()> _repaint;
 	Animations::Basic _animation;
+	SelectionSpring _spring;
 	QRect _from;
 	crl::time _last = 0;
 	crl::time _elapsed = 0;
+	bool _springing = false;
 
 };
 
