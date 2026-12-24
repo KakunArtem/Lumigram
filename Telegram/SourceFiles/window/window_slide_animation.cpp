@@ -7,12 +7,18 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "window/window_slide_animation.h"
 
+#include "ui/effects/soft_motion.h"
 #include "ui/ui_material.h"
 
 #include "styles/style_basic.h"
-
+#include "styles/style_window_soft_panels.h"
 
 namespace Window {
+namespace {
+
+constexpr auto kShortMoveDuration = crl::time(200);
+
+} // namespace
 
 void SlideAnimation::paintContents(QPainter &p) const {
 	const auto retina = style::DevicePixelRatio();
@@ -114,6 +120,29 @@ void SlideAnimation::paintContents(QPainter &p) const {
 			QRect(QPoint(0, height - offset), _cacheOver.size() / retina),
 			_cacheOver,
 			QRect(QPoint(), _cacheOver.size()));
+	} else if (_shortMove) {
+		const auto dt = slideLeft ? (1. - progress) : progress;
+		const auto shown = anim::easeOutCubic(1., dt);
+		const auto &leaving = slideLeft ? _cacheOver : _cacheUnder;
+		const auto &arriving = slideLeft ? _cacheUnder : _cacheOver;
+		const auto left = std::max(1. - 2. * dt, 0.);
+		if (left > 0.) {
+			p.setOpacity(left);
+			p.drawPixmap(
+				QRect(QPoint(), leaving.size() / retina),
+				leaving,
+				QRect(QPoint(), leaving.size()));
+		}
+		const auto shift = anim::interpolate(
+			slideLeft ? -st::slideShortShift : st::slideShortShift,
+			0,
+			shown);
+		p.setOpacity(shown);
+		p.drawPixmap(
+			QRect(QPoint(shift, 0), arriving.size() / retina),
+			arriving,
+			QRect(QPoint(), arriving.size()));
+		p.setOpacity(1.);
 	} else {
 		const auto coordUnder = anim::interpolate(
 			0,
@@ -184,6 +213,10 @@ void SlideAnimation::setWithFade(bool withFade) {
 	_withFade = withFade;
 }
 
+void SlideAnimation::allowShortMove() {
+	_shortMove = true;
+}
+
 void Window::SlideAnimation::setDuration(crl::time duration) {
 	_duration = duration;
 }
@@ -206,9 +239,20 @@ void SlideAnimation::start() {
 		std::swap(_cacheUnder, _cacheOver);
 	}
 	const auto fromBottom = (_direction == SlideDirection::FromBottom);
-	const auto curve = fromBottom ? anim::easeOutQuint : transition();
+	_shortMove = _shortMove
+		&& !fromBottom
+		&& !_withFade
+		&& Ui::Material::Active()
+		&& Ui::AdvancedMotion();
+	const auto curve = fromBottom
+		? anim::easeOutQuint
+		: _shortMove
+		? anim::linear
+		: transition();
 	const auto duration = fromBottom
 		? (st::slideDuration * 2)
+		: _shortMove
+		? kShortMoveDuration
 		: (_duration ? _duration : st::slideDuration);
 	_animation.start(
 		[this] { animationCallback(); },

@@ -335,6 +335,7 @@ void SectionWidget::showAnimated(
 
 	_showAnimation = std::make_unique<SlideAnimation>();
 	_showAnimation->setDirection(direction);
+	_showAnimation->allowShortMove();
 	_showAnimation->setRepaintCallback([this] { update(); });
 	_showAnimation->setFinishedCallback([this] { showFinished(); });
 	_showAnimation->setPixmaps(

@@ -6624,6 +6624,7 @@ void HistoryWidget::showAnimated(
 	_showAnimationComposerRect = composerRect;
 	_showAnimation = std::make_unique<Window::SlideAnimation>();
 	_showAnimation->setDirection(direction);
+	_showAnimation->allowShortMove();
 	_showAnimation->setRepaintCallback([=] { update(); });
 	_showAnimation->setFinishedCallback([=] { showFinished(); });
 	_showAnimation->setPixmaps(params.oldContentCache, newContentCache);
