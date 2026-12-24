@@ -763,7 +763,7 @@ QColor OverlayWidget::RendererRhi::rhiClearColor() {
 	} else if (_owner->_fullScreenVideo) {
 		return st::mediaviewVideoBg->c;
 	} else {
-		return _owner->placeFaded(st::mediaviewBg->c);
+		return st::mediaviewBg->c;
 	}
 }
 
@@ -773,7 +773,7 @@ std::optional<QColor> OverlayWidget::RendererRhi::clearColor() {
 	} else if (_owner->_fullScreenVideo) {
 		return st::mediaviewVideoBg->c;
 	} else {
-		return _owner->placeFaded(st::mediaviewBg->c);
+		return st::mediaviewBg->c;
 	}
 }
 

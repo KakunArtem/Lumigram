@@ -2844,16 +2844,19 @@ void ListWidget::elementOpenPhoto(
 		not_null<PhotoData*> photo,
 		FullMsgId context) {
 	if (::Media::View::OpenFromPlace()) {
-		const auto weak = QPointer<ListWidget>(this);
+		const auto weak = base::make_weak(this);
 		::Media::View::SetOpenPlace(context, [=] {
-			const auto list = weak.data();
+			const auto list = weak.get();
 			const auto view = list ? list->viewForItem(context) : nullptr;
 			const auto media = view ? view->media() : nullptr;
 			const auto data = view ? view->data()->media() : nullptr;
 			if (!media
 				|| !data
 				|| data->photo() != photo
-				|| view->data()->groupId()) {
+				|| data->webpage()
+				|| view->data()->groupId()
+				|| !list->isVisible()
+				|| list->window()->isMinimized()) {
 				return QRect();
 			}
 			const auto local = QRect(
@@ -2871,6 +2874,7 @@ void ListWidget::elementOpenPhoto(
 		});
 	}
 	_delegate->listOpenPhoto(photo, context);
+	::Media::View::SetOpenPlace(FullMsgId(), nullptr);
 }
 
 void ListWidget::elementOpenDocument(

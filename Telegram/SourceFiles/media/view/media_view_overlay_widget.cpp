@@ -3361,7 +3361,9 @@ void OverlayWidget::closeByUser() {
 	if (isHidden()) {
 		return;
 	} else if (!_place
+		|| _placePending
 		|| _placeShown.animating()
+		|| finalContentRotation()
 		|| !_photo
 		|| !_message
 		|| (_message->fullId() != _placeId)
@@ -3392,7 +3394,11 @@ bool OverlayWidget::startPlaceAnimation(bool closing) {
 		} else {
 			update();
 		}
-	}, closing ? 1. : 0., closing ? 0. : 1., kPlaceDuration, anim::easeOutCubic);
+	},
+		closing ? 1. : 0.,
+		closing ? 0. : 1.,
+		kPlaceDuration,
+		anim::easeOutCubic);
 	return true;
 }
 
@@ -4956,7 +4962,13 @@ void OverlayWidget::show(OpenRequest request) {
 		}
 		assignMediaPointer(photo);
 
-		if (place && _opengl && contextItem && !story && isHidden()) {
+		if (place
+			&& OpenFromPlace()
+			&& _opengl
+			&& !_windowed
+			&& contextItem
+			&& !story
+			&& isHidden()) {
 			_place = std::move(place);
 			_placeId = contextItem->fullId();
 			_placePending = true;
@@ -6945,11 +6957,11 @@ Ui::GL::ChosenRenderer OverlayWidget::chooseRenderer(
 }
 
 void OverlayWidget::paint(not_null<Renderer*> renderer) {
-	if (_placePending && !updatePlaceRect()) {
+	if (_placePending && (finalContentRotation() || !updatePlaceRect())) {
 		_placePending = false;
 	} else if (_placePending) {
 		// The clock starts once the window is up, not while it is shown.
-		InvokeQueued(_widget.get(), [=] {
+		InvokeQueued(_widget, [=] {
 			if (base::take(_placePending) && !startPlaceAnimation(false)) {
 				update();
 			}
