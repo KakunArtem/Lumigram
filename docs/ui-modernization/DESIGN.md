@@ -34,7 +34,7 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 | `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation, conversation and third-column panels |
 | `14px` | `bubbleRadiusSoftPanels` | `SourceFiles/ui/chat/chat.style` | Message bubbles |
 | `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu drawer |
-| `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer |
+| `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer, and the small bar with one button below a chat |
 | `18px` | `themeEditorSoftSearchRadius` | `SourceFiles/window/window.style` | Search field of the theme editor |
 | `18px` | `shareSoftSearchRadius` | `SourceFiles/boxes/share_box.style` | Search field of the share and forward boxes |
 

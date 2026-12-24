@@ -548,7 +548,9 @@ restores the chat theme's palette, or the main one when there is none.
 `Window::Material::ComputeChatColors` (`window/window_material_fills.h`) makes
 the colors. Under Soft Panels they are the soft hover tint over the
 Conversation fill, at 0.55 opacity, with text raised to 4.5:1; otherwise they
-are the Bar fill. While `ChatBackgroundActive()`,
+are the Bar fill. The unread bubble takes its own
+accent mix and an accent line; `ChatStyle::softService()` tells whether the
+soft colors are on. While `ChatBackgroundActive()`,
 `Window::SessionController::applyMaterialChatColors()` applies them, also when
 another chat's ambient color replaces the fill (`Ui::Material::FillReplaced()`);
 when it turns off, it calls `reapplyPalette` once.
@@ -586,7 +588,7 @@ behavior unchanged.
 | `Ui::SetSeparatePanelRadius(int)` / `Ui::SeparatePanelRadius()` | startup, from `SoftPanels()` | C19 |
 | `Ui::SetSoftButtonRadius(int)`, `Ui::ButtonRadius(int styleRadius, int height)`: the corner of every `RoundButton` whose style sets none, never more than half its height | `Window::SoftPanels::RefreshSoftControls()`, from `SoftPanels()`, with `softPanelsButtonRadius` | V8 |
 | `Ui::SetSoftButtonTint(resolver)`, `Ui::TintForButton(const QColor &label)`, `RoundButton::setSoftTinted(bool)`: a tint and a readable label for a box's first button, at least `softButtonMinWidth` wide | the same place; `BoxLayerWidget` marks the button | V8 |
-| Style fields `RoundButton.minWidth` and `FlatButton.capsuleHeight`, `capsulePadding`, all 0 upstream | the parallel sign-in, lock and compose styles, chosen under `SoftPanels()` | V8 |
+| Style fields `RoundButton.minWidth` and `FlatButton.capsuleHeight`, `capsulePadding`, all 0 upstream, and `FlatButton.capsuleOverOnly`, off upstream: the tint shows only under the pointer or while pressed | the parallel sign-in, lock and compose styles, chosen under `SoftPanels()` | V8 |
 | `Ui::SetSoftBoxButtonHeight(int)`, `Ui::BoxButtonHeight(int styleHeight)`, `RoundButton::setBoxButton(bool)`: the largest height of a button at the bottom of a box. `Ui::ButtonRadius` also raises an old 6 or 8 px corner to the soft one | `Window::SoftPanels::RefreshSoftControls()`, with `softPanelsBoxButtonHeight`; `BoxLayerWidget` marks its buttons | V8, [second round](plans/2026-12-24-polish-buttons-second.md) |
 | No setter: `Ui::ControlFill` gives the section bars of a search (`searchedBarBg`) the hover color under `SoftControls()` | startup, from `SoftPanels()` | [Newer screens](plans/2026-12-24-polish-newer-screens.md) |
 | No setter: `SlideWrap` opens and closes on `anim::easeOutCubic` in place of `anim::linear` when `Ui::SoftControls()` is set | startup, from `SoftPanels()` | V3 |

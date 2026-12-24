@@ -34,7 +34,7 @@ wallpaper and with the layout off they are as before. The date text stays semibo
 | --- | --- | --- |
 | Date pill | 12.74:1 | 10.84:1 |
 | Floating date over a dark photo | 12.26:1 | 11.01:1 |
-| Unread bar | 5.86:1 | 11.20:1 |
+| Unread bar, before its own tint below | 5.86:1 | 11.20:1 |
 
 An independent review and the captures found these, fixed before the final build:
 
@@ -55,6 +55,30 @@ the test, not the app: their images load on the first paint, a hidden window fir
 for the capture, and the scene had just reopened the chat. With the chat left open they
 stay through a switch both ways, and after reopening the next capture has them, with the
 layout on and off (4 runs, 0 failures).
+
+### The unread bar
+
+Later on 2026-12-24 the user found the "Unread messages" label off center and its bar too
+faint: the label was centered in the message column while the bar spans the chat. A full
+tinted bar with two lines was built first. The user then asked for a look like the
+bubbles and chose 1A of three drawn variants, a bubble on a full line. With the layout on:
+
+- The label is centered in the whole chat, in a 28 px bubble with a 1 px accent outline.
+- A 1 px accent line runs from the bubble to both edges of the chat.
+- On a wallpaper the bubble has the theme's fill and the accent line.
+
+![The unread bubble by day and at night](images/messages/unread-line.png)
+
+| Contrast, read from the captures | Day | Night |
+| --- | --- | --- |
+| Label on the bubble | 5.11:1 | 9.13:1 |
+| Line against the chat | 2.03:1 | 3.38:1 |
+
+Date pills and service messages stay centered in the message column, so in a wide window
+they do not line up with the label. With a near-white accent of a custom dark theme the
+label can fall a little below 4.5:1. The checks are in the
+[button record](polish-buttons-second.md#one-button-instead-of-a-wide-bar). The user
+approved the built look on 2026-12-24.
 
 ## Changes from the plan
 
