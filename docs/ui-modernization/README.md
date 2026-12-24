@@ -99,6 +99,11 @@ Windows 11 as the design target.
   folder filled. The user chose both; built from the
   [V7 plan](plans/2026-12-23-polish-rail-icons.md) and approved by them
   ([checks](checks/polish-rail-icons.md)).
+- Ambient color (2026-12-24): a faint tint of the open chat's color in the
+  conversation and of the accent in the chat list, and a slow glow on the lock
+  and start screens, with a setting to turn them off. Built from the
+  [V5 plan](plans/2026-12-24-polish-ambient-color.md)
+  ([checks](checks/polish-ambient-color.md)); the user has not judged it yet.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

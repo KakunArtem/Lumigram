@@ -1,6 +1,6 @@
 # V5 Ambient color: visual reference
 
-Date: 2026-12-22. Status: proposal, no plan. Index:
+Date: 2026-12-22. Status: built on 2026-12-24 without the grain ([checks](../../checks/polish-ambient-color.md)). Index:
 [visual polish references](../README.md).
 
 The built panels are one neutral tint over the window material. V5 looks at

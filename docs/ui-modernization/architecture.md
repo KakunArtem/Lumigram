@@ -266,6 +266,7 @@ applies live, so enabling the frame immediately switches material to solid.
 | `QColor Fill(Surface)` / `QColor Border(Surface)` / `rpl::producer<> FillsChanged()` | Cached fills published by C3. |
 | `bool SoftPanels()` / `rpl::producer<bool> SoftPanelsValue()` | The Soft Panels layout switch (C7), fixed at startup because the switch needs a restart; `false` on platforms other than Windows. |
 | `void SetActive(bool)`, `void SetFills(...)`, `void SetSoftPanels(bool)` | Writers, called only from the `Telegram` target. |
+| `void ReplaceFill(Surface, const QColor&)` | Changes one fill and repaints the widgets bound by `RepaintOnFillsChanged`, without `FillsChanged()` or a new `Revision()`, so running slides go on. Used by V5 when another chat opens. |
 
 The policy (`window/window_material_policy.h`, from Phase 1) keeps its pure
 `Decide(const Environment&)`. C2 replaces the prototype option with the user
@@ -368,6 +369,13 @@ void PaintSurface(
 void SetOpaquePaint(not_null<QWidget*> widget, bool opaqueInSolidMode);
 void RepaintOnFillsChanged(not_null<QWidget*> widget);
 ```
+
+With the Soft Panels layout and `window_ambient_color` on, the Navigation fill
+is mixed with the accent and the Conversation fill with the open chat's color
+(the accent without a chat). `AmbientFill` in `window_material_fills.cpp`
+limits the change of brightness. The text entries are computed against every
+color the fill can take, so opening a chat changes no palette entry. A theme
+where a color would cost readability or transparency gets no color.
 
 `PaintSurface` paints `solid` when `Active()` is false. When active it paints
 the cached `Fill(surface)` with `QPainter::CompositionMode_Source`, so the
@@ -579,6 +587,7 @@ behavior unchanged.
 | `soft_panels_layout`, "Use Soft Panels layout" | KV pref, Advanced > Window title bar, Windows only | On | After restart | C7 added it as the `soft-panels-layout` option; C15 promoted it. When the pref is unset, the old option's stored value is read once |
 | `popup_material`, "Use transparency in menus" | KV pref, Advanced > Window title bar, only when `Capable()` | On | After restart | C14 added it as the `popup-material-prototype` option; C15 promoted it after the go record. Migrated once like the layout |
 | `window_material_chat_background`, "Show window material behind messages" | KV pref, Chat settings, only when `Capable()` | On (off before C15) | Live | C11 |
+| `window_ambient_color`, "Soft color in panels and lock screen" | KV pref, Chat settings, only with the Soft Panels layout | On | Live | V5 |
 | `window_material_transparency`, "Window transparency" | KV pref holding 0 to 100, slider in Chat settings, only when `Capable()` | 50 | Live | Added 2026-11-14 after the plans; see [Material fills](#material-fills-c3) |
 | `app_icon`, "App icon" | KV pref holding the icon's family and colour, such as `spark_lime`; a grid of 20 icons in Chat settings, Windows only | Unset, which is Default (J4) | Live for the window and tray; Start menu, desktop and pinned taskbar shortcuts follow in the background and are rechecked on each start while an icon other than Default is chosen | Added 2026-11-29 after the plans; `Window::AppIcons()` lists the icons |
 
