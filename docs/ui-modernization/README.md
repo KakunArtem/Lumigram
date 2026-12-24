@@ -110,6 +110,22 @@ Windows 11 as the design target.
   search, and News and search panels without solid blocks. Built from
   [two](plans/2026-12-24-polish-buttons-second.md)
   [plans](plans/2026-12-24-polish-newer-screens.md) and approved by the user.
+- Animation (2026-12-24): with the polish plan finished, the user asked to
+  investigate animation improvements, with a toggle that turns advanced
+  animations on or off and performance considered first, and supplied
+  [nutlope/hallmark](https://github.com/nutlope/hallmark) and
+  [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) as
+  references. The [research](research-animation.md) holds findings and
+  proposals. After trying the candidates on a
+  [page](animation-references/README.md) the same day, the user chose all four
+  groups and asked to plan everything, with prototypes for the menu, the
+  media viewer and wheel scrolling. The [animation plan](animation-plan.md)
+  orders that work; its other choices are still proposals. The user then
+  asked for each workstream's plan to be written and built, one after
+  another, without waiting for approvals, while away. The
+  [baseline](checks/animation-baseline.md) was measured in a Debug build,
+  because the Release dependencies are not built; rebuilding them is the
+  user's decision.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and
@@ -169,6 +185,12 @@ This brief is the entry point for the redesign documentation. Current documents:
   raising the visual quality of the finished build, each beside today's look.
 - [Visual polish plan](polish-plan.md): the roadmap that turns those
   proposals into workstreams, with their order, open decisions and progress.
+- [Animation improvements research](research-animation.md): the supplied
+  repositories, current trends, the app's animation engine, performance
+  rules, a proposed "Advanced animations" switch and candidate animations.
+  The candidates can be tried on a [page](animation-references/README.md).
+- [Animation plan](animation-plan.md): the roadmap that turns the candidates
+  into workstreams, with their order, prototypes, open decisions and progress.
 - [Design values](DESIGN.md): the radii, insets and row sizes Soft Panels
   uses. Pick from it before adding a new number. The [shape scale
   checks](checks/polish-shape-scale.md) record its last change.

@@ -115,3 +115,21 @@ and follow the same ground rules.
 | 8 | V5 Ambient color | [2026-12-24-polish-ambient-color.md](2026-12-24-polish-ambient-color.md) |
 | 9 | V8 Buttons, second round | [2026-12-24-polish-buttons-second.md](2026-12-24-polish-buttons-second.md) |
 | 10 | Newer screens without solid blocks | [2026-12-24-polish-newer-screens.md](2026-12-24-polish-newer-screens.md) |
+
+## Animation plans
+
+Plans for the workstreams of the [animation plan](../animation-plan.md),
+which sets their order and tracks their progress. They come after the polish
+plans and follow the same ground rules, with the lines that plan adds. Each is
+written just before its workstream starts.
+
+| Order | Workstream | Plan |
+| --- | --- | --- |
+| 1 | A0 Baseline measurement | [2026-12-24-animation-baseline.md](2026-12-24-animation-baseline.md) |
+| 2 | A1 Switch and shared helpers | [2026-12-24-animation-switch.md](2026-12-24-animation-switch.md) |
+| 3 | A2 Pacing | Not written |
+| 4 | A3 Small new movement | Not written |
+| 5 | A4 Larger transitions | Not written |
+| 6 | P1 Prototype: menu items | Not written |
+| 7 | P2 Prototype: photo into the viewer | Not written |
+| 8 | P3 Prototype: wheel scrolling | Not written |
