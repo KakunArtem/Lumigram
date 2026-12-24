@@ -594,6 +594,8 @@ behavior unchanged.
 | No setter: `Ui::ControlFill` gives the section bars of a search (`searchedBarBg`) the hover color under `SoftControls()` | startup, from `SoftPanels()` | [Newer screens](plans/2026-12-24-polish-newer-screens.md) |
 | No setter: `SlideWrap` opens and closes on `anim::easeOutCubic` in place of `anim::linear` when `Ui::SoftControls()` is set | startup, from `SoftPanels()` | V3 |
 | `Ui::SetAdvancedMotion(bool)`, `Ui::AdvancedMotion()`, `Ui::AdvancedMotionValue()`: the one answer new movement asks, false until set. The same new file, `ui/effects/soft_motion`, holds `Ui::SpringValue`, `Ui::SpringStep` and `Ui::Spring`; nothing upstream reads them | `Window::Motion`, from the `advanced_animations` pref, `SoftPanels()`, `anim::Disabled()` and Windows' "Animation effects", again on every change of the last two | [A1](plans/2026-12-24-animation-switch.md) |
+| `Ui::SetSoftToastRise(int)`, `Ui::SoftToastRise()`: how far a toast in the middle of the window rises as it appears and sinks as it leaves, 0 upstream | startup, from `st::softPanelsToastRise` when `SoftPanels()` | [A2](plans/2026-12-24-animation-pacing.md) |
+| No setter: under `Ui::SoftControls()` the line of a `DiscreteSlider`, a toast's fade-in and a layer's fade run on `anim::easeOutCubic` in place of `anim::linear`, a toast leaves in 160 ms and a layer closes in 130 ms when it gave no duration and no main menu is shown | startup, from `SoftPanels()` | [A2](plans/2026-12-24-animation-pacing.md) |
 
 ### Settings and switches
 

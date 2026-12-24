@@ -14,7 +14,7 @@
 
 **Depends on:** [A1](2026-12-24-animation-switch.md) for the toolkit file the hook goes into. It does not ask `Ui::AdvancedMotion()`.
 
-Date: 2026-12-24. Status: written and started the same day; the user asked
+Date: 2026-12-24. Status: done the same day ([record](../checks/animation-pacing.md)); the user asked
 for the plans to be built one after another without waiting for approval.
 Written against tdesktop `a8a304fac3` plus A1, and `lib_ui` `bfa9dbe4`.
 
@@ -122,7 +122,7 @@ today.
 - Create: `.ai\a2\scenario-pacing.cpp`, `.ai\a2\build-scenario.sh`,
   `.ai\a2\run.ps1` (ignored)
 
-- [ ] **Step 1: Write the scenario**
+- [x] **Step 1: Write the scenario**
 
 A hidden main window at real speed, in two fresh profiles: layout on and
 layout off, transparency off. Each movement runs through
@@ -142,7 +142,7 @@ read is compared with the curve at the frame's two reached bounds.
 The moment a tab's action fires is not a row: it comes from the duration,
 which the change does not touch.
 
-- [ ] **Step 2: Run it on the code as it is**
+- [x] **Step 2: Run it on the code as it is**
 
 Run: `bash .ai/a2/build-scenario.sh before` and
 `powershell -File .ai\a2\run.ps1 -Name before -Exe before`
@@ -156,7 +156,7 @@ curve row, because the code is still even-paced.
   `history/view/history_view_corner_buttons.cpp`,
   `history/view/history_view_list_widget.cpp`, `history/history_widget.cpp`
 
-- [ ] **Step 1: The three curves**
+- [x] **Step 1: The three curves**
 
 - `DiscreteSlider::setSelectedSection` passes
   `Ui::SoftControls() ? anim::easeOutCubic : anim::linear` to both `start`
@@ -168,7 +168,7 @@ curve row, because the code is still even-paced.
   `HistoryWidget::animatedScrollToY` passes
   `Ui::Material::SoftPanels() ? anim::easeOutCubic : anim::sineInOut`.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```
 git add Telegram/SourceFiles/ui/widgets/discrete_sliders.cpp Telegram/SourceFiles/history
@@ -187,7 +187,7 @@ git commit -m "Gave tabs, the jump button and jumps a settling pace."
 - Produces, in namespace `Ui`: `void SetSoftToastRise(int rise);` and
   `[[nodiscard]] int SoftToastRise();`, 0 until set.
 
-- [ ] **Step 1: Toasts**
+- [x] **Step 1: Toasts**
 
 - `Instance`'s constructor and `hideAnimated` keep their calls for a toast
   attached to an edge. For the others, under `SoftControls()`, showing takes
@@ -200,7 +200,7 @@ git commit -m "Gave tabs, the jump button and jumps a settling pace."
   `Window::SoftPanels::RefreshSoftControls()`: the value with the layout, 0
   without.
 
-- [ ] **Step 2: Dialogs**
+- [x] **Step 2: Dialogs**
 
 In `LayerStackWidget::BackgroundWidget`, under `SoftControls()`:
 
@@ -210,7 +210,7 @@ In `LayerStackWidget::BackgroundWidget`, under `SoftControls()`:
   `HideSpecialLayer` and `HideAll` when the caller gave no duration and no
   main menu is shown.
 
-- [ ] **Step 3: Build, run the scenario, commit**
+- [x] **Step 3: Build, run the scenario, commit**
 
 Run: `bash .ai/a2/build-scenario.sh after` and
 `powershell -File .ai\a2\run.ps1 -Name after -Exe after`
@@ -225,7 +225,7 @@ git commit -m "Gave toasts and dialogs a settling pace."
 
 ## Task 4: The record
 
-- [ ] **Step 1: Write the documents**
+- [x] **Step 1: Write the documents**
 
 - `checks/animation-pacing.md`: the rows above with their results, before and
   after, and what is not verified: the feel, which is the user's to judge
@@ -234,7 +234,7 @@ git commit -m "Gave toasts and dialogs a settling pace."
 - `DESIGN.md`'s Motion table: the new rows. `architecture.md`: the hook rows.
 - `animation-plan.md` Tracking and `plans/README.md`: A2's row.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```
 git add docs/ui-modernization

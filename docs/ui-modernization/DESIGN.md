@@ -140,7 +140,8 @@ at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
 ## Motion
 
 How things move. Built by the [motion plan](plans/2026-12-23-polish-motion.md)
-and the [switch plan](plans/2026-12-24-animation-switch.md); the
+the [switch plan](plans/2026-12-24-animation-switch.md) and the
+[pacing plan](plans/2026-12-24-animation-pacing.md); the
 [animation plan](animation-plan.md) adds the rest.
 
 There are three levels, and one question decides between the last two:
@@ -166,11 +167,21 @@ Durations are constants in code, not style values, so the
 | 20 ms | `kSpringMaxStep` | `lib_ui/ui/effects/soft_motion.cpp` | The most one late frame counts for in a spring |
 | 1000 ms | `kSpringMaxDuration` | the same file | A spring lands on its target after this long at the latest |
 | 0.5 | `Ui::Spring`'s `precision` | `lib_ui/ui/effects/soft_motion.h` | How close, in the spring's own unit (a pixel), counts as arrived |
+| `anim::easeOutCubic` in place of `anim::linear` | none | `lib_ui/ui/widgets/discrete_sliders.cpp`, `SourceFiles/history/view/history_view_corner_buttons.cpp` | The line under a tab; the jump-to-bottom button and its neighbours. Layout on only |
+| `anim::easeOutCubic` in place of `anim::sineInOut` | none | `SourceFiles/history/view/history_view_list_widget.cpp`, `SourceFiles/history/history_widget.cpp` | A jump to a message or to the bottom of a chat. Layout on only |
+| 160 ms | `kSoftHideDuration` | `lib_ui/ui/toast/toast.cpp` | A toast leaving, in place of one second. Layout on only |
+| 130 ms | `kSoftHideDuration` | `lib_ui/ui/layers/layer_widget.cpp` | A dialog closing, in place of 200 ms, when it gave no duration and the main menu is not shown. Layout on only |
+
+A toast in the middle of the window rises and sinks by this much:
+
+| Value | Name | File |
+| --- | --- | --- |
+| `8px` | `softPanelsToastRise` | `SourceFiles/window/window_soft_panels.style` |
 
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `42 rows checked`:
+file, then `43 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"
