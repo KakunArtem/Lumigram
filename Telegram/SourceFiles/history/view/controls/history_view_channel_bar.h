@@ -48,6 +48,10 @@ public:
 
 	[[nodiscard]] ChannelBarState channelState() const;
 	void setChannelState(ChannelBarState state, bool muted = false);
+	void setText(const QString &text);
+	void setMutedBell(bool muted);
+	[[nodiscard]] int contentWidth() const;
+	[[nodiscard]] rpl::producer<int> contentWidthValue() const;
 	void showMenu(Fn<void(not_null<Ui::PopupMenu*>)> fill);
 
 	void bindVisit(not_null<QWidget*> list);
@@ -61,6 +65,19 @@ protected:
 	void hideEvent(QHideEvent *e) override;
 
 private:
+	struct Icons {
+		const style::icon *leading = nullptr;
+		const style::icon *trailing = nullptr;
+		int leadingSkip = 0;
+		int trailingSkip = 0;
+
+		[[nodiscard]] int width() const;
+
+	};
+
+	[[nodiscard]] bool pill() const;
+	[[nodiscard]] Icons icons() const;
+	void refreshContentWidth();
 	void hideMenu();
 	void hideMoveToast();
 
@@ -71,6 +88,8 @@ private:
 	base::Timer _offerTimer;
 	rpl::lifetime _labelLifetime;
 	QString _label;
+	std::optional<bool> _mutedBell;
+	rpl::variable<int> _contentWidth = 0;
 	ChannelBarState _channelState = ChannelBarState::None;
 	bool _muted = false;
 

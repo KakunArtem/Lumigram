@@ -92,6 +92,14 @@ void BottomControls::setSearching(bool value) {
 	recomputeContentHeight();
 }
 
+void BottomControls::setSliding(bool value) {
+	if (_sliding == value) {
+		return;
+	}
+	_sliding = value;
+	recomputeContentHeight();
+}
+
 void BottomControls::updateReportMessagesText(int selectedCount) {
 	if (!_reportMessages) {
 		return;
@@ -112,6 +120,7 @@ void BottomControls::updateReportMessagesText(int selectedCount) {
 			selectedCount,
 			tr::upper)
 		: tr::lng_report_messages_none(tr::now, tr::upper));
+	updateButtonsGeometry();
 }
 
 void BottomControls::setChannelBarVisit(not_null<QWidget*> list) {
@@ -141,6 +150,7 @@ void BottomControls::applyPeerUpdate(Data::PeerUpdate::Flags flags) {
 	if (flags & Flag::Notifications) {
 		refreshMuteUnmuteText();
 	}
+	updateButtonsGeometry();
 }
 
 void BottomControls::updateControlsVisibility() {
@@ -192,7 +202,10 @@ void BottomControls::updateControlsVisibility() {
 		toggle(nullptr);
 	}
 	_isButtonActive = active;
+	refreshGiftToChannelShown();
+	refreshDirectMessageShown();
 	recomputeContentHeight();
+	updateButtonsGeometry();
 }
 
 bool BottomControls::isButtonActive() const {
@@ -245,23 +258,25 @@ void BottomControls::setupButtons() {
 		_unblock = std::make_unique<Ui::FlatButton>(
 			this,
 			tr::lng_unblock_button(tr::now, tr::upper),
-			UnblockButtonStyle());
+			(Ui::Material::SoftPanels()
+				? st::softPanelsPillUnblock
+				: st::historyUnblock));
 		_botStart = std::make_unique<Ui::FlatButton>(
 			this,
 			tr::lng_bot_start(tr::now, tr::upper),
-			ComposeButtonStyle());
+			PillButtonStyle());
 		_joinChannel = std::make_unique<ChannelBarButton>(
 			this,
 			tr::lng_profile_join_channel(tr::now, tr::upper),
-			ComposeButtonStyle());
+			PillButtonStyle());
 		_muteUnmute = std::make_unique<ChannelBarButton>(
 			this,
 			tr::lng_channel_mute(tr::now, tr::upper),
-			ComposeButtonStyle());
+			PillButtonStyle());
 		_reportMessages = std::make_unique<Ui::FlatButton>(
 			this,
 			QString(),
-			ComposeButtonStyle());
+			PillButtonStyle());
 		_unblock->hide();
 		_botStart->hide();
 		_joinChannel->hide();
@@ -300,13 +315,19 @@ void BottomControls::setupButtons() {
 		refreshDirectMessageShown();
 		refreshMuteUnmuteText();
 		refreshUnblockText();
+		rpl::merge(
+			_joinChannel->contentWidthValue(),
+			_muteUnmute->contentWidthValue()
+		) | rpl::on_next([=] {
+			updateButtonsGeometry();
+		}, lifetime());
 	} else if (_mode == BottomControlsMode::Replies
 		&& _peer
 		&& _peer->isChannel()) {
 		_joinGroup = std::make_unique<Ui::FlatButton>(
 			this,
 			QString(),
-			ComposeButtonStyle());
+			PillButtonStyle());
 		_joinGroup->hide();
 		_joinGroup->setClickedCallback([=] {
 			_actionRequests.fire(BottomControlsAction::JoinGroup);
@@ -318,7 +339,9 @@ void BottomControls::setupButtons() {
 void BottomControls::setupGiftToChannelButton() {
 	_giftToChannel = Ui::CreateChild<Ui::IconButton>(
 		_muteUnmute.get(),
-		st::historyGiftToChannel);
+		(Ui::Material::SoftPanels()
+			? st::softPanelsPillGift
+			: st::historyGiftToChannel));
 	_giftToChannel->setAccessibleName(tr::lng_gift_channel_title(tr::now));
 	_giftToChannel->setClickedCallback([=] {
 		Ui::ShowStarGiftBox(_controller, _peer);
@@ -331,7 +354,9 @@ void BottomControls::setupGiftToChannelButton() {
 void BottomControls::setupDirectMessageButton() {
 	_directMessage = Ui::CreateChild<Ui::IconButton>(
 		_muteUnmute.get(),
-		st::historyDirectMessage);
+		(Ui::Material::SoftPanels()
+			? st::softPanelsPillDirectMessage
+			: st::historyDirectMessage));
 	_directMessage->setAccessibleName(
 		tr::lng_profile_direct_messages(tr::now));
 	_directMessage->setClickedCallback([=] {
@@ -355,6 +380,11 @@ void BottomControls::setupOverlayIconButton(
 		not_null<Ui::IconButton*> button,
 		bool alignRight,
 		Fn<void()> refresh) {
+	if (Ui::Material::SoftPanels()) {
+		button->setParent(this);
+		refresh();
+		return;
+	}
 	_muteUnmute->widthValue() | rpl::on_next([=](int width) {
 		if (alignRight) {
 			button->moveToRight(0, 0, width);
@@ -400,7 +430,8 @@ void BottomControls::setupOpenChatButton() {
 			: _sublist->sublistPeer()->isUser()
 			? tr::lng_saved_open_chat(tr::now)
 			: tr::lng_saved_open_group(tr::now)),
-		ComposeButtonStyle());
+		PillButtonStyle());
+	_openChatButton->show();
 
 	_openChatButton->setClickedCallback([=] {
 		_controller->showPeerHistory(
@@ -512,7 +543,9 @@ void BottomControls::refreshGiftToChannelShown() {
 	const auto channel = _peer->asChannel();
 	_giftToChannel->setVisible(channel
 		&& channel->isBroadcast()
-		&& channel->stargiftsAvailable());
+		&& channel->stargiftsAvailable()
+		&& channelBarShown());
+	updateButtonsGeometry();
 }
 
 void BottomControls::refreshDirectMessageShown() {
@@ -521,9 +554,10 @@ void BottomControls::refreshDirectMessageShown() {
 	}
 	const auto channel = _peer->asChannel();
 	const auto monoforum = channel ? channel->broadcastMonoforum() : nullptr;
-	const auto visible = monoforum && !monoforum->monoforumDisabled();
-	_directMessage->setVisible(visible);
-	if (visible) {
+	const auto enabled = monoforum && !monoforum->monoforumDisabled();
+	_directMessage->setVisible(enabled && channelBarShown());
+	updateButtonsGeometry();
+	if (enabled) {
 		using Flags = Data::Flags<ChannelDataFlags>;
 		_directMessageLifetime = monoforum->flagsValue(
 		) | rpl::skip(
@@ -547,7 +581,7 @@ void BottomControls::recomputeContentHeight() {
 	const auto margins = ComposeStripMargins();
 	const auto full = h ? (margins.top() + h + margins.bottom()) : 0;
 	resize(width(), full);
-	setVisible(full > 0 && !_searching);
+	setVisible(full > 0 && !_searching && !_sliding);
 	_contentHeight = full;
 }
 
@@ -615,14 +649,56 @@ bool BottomControls::isChoosingTheme() const {
 	return false;
 }
 
+bool BottomControls::channelBarShown() const {
+	return !Ui::Material::SoftPanels()
+		|| !_muteUnmute->isHidden()
+		|| !_joinChannel->isHidden();
+}
+
+void BottomControls::paintStrip(QPainter &p, const QRect &section) const {
+	if (_aboutHiddenAuthor) {
+		PaintComposeStrip(p, section);
+		return;
+	}
+	auto parts = std::vector<QRect>();
+	const auto add = [&](const QWidget *button) {
+		if (button && !button->isHidden()) {
+			parts.push_back(button->geometry().translated(pos()));
+		}
+	};
+	add(_directMessage.data());
+	add(_unblock.get());
+	add(_botStart.get());
+	add(_joinChannel.get());
+	add(_joinGroup.get());
+	add(_muteUnmute.get());
+	add(_reportMessages.get());
+	add(_openChatButton.get());
+	add(_giftToChannel.data());
+	PaintComposeBar(p, parts);
+}
+
 void BottomControls::resizeEvent(QResizeEvent *e) {
 	RpWidget::resizeEvent(e);
+	updateButtonsGeometry();
+}
+
+void BottomControls::updateButtonsGeometry() {
 	const auto margins = ComposeStripMargins();
 	const auto x = margins.left();
 	const auto y = margins.top();
 	const auto w = width() - margins.left() - margins.right();
+	const auto soft = Ui::Material::SoftPanels();
+	const auto repaint = gsl::finally([&] {
+		if (soft) {
+			parentWidget()->update();
+		}
+	});
 	if (_openChatButton) {
-		_openChatButton->setGeometry(x, y, w, _openChatButton->height());
+		PlaceComposeBar(
+			QRect(x, y, w, _openChatButton->height()),
+			_openChatButton.get(),
+			_openChatButton->textWidth());
 		return;
 	}
 	if (_aboutHiddenAuthor) {
@@ -630,23 +706,30 @@ void BottomControls::resizeEvent(QResizeEvent *e) {
 		return;
 	}
 	const auto fullRect = QRect(x, y, w, st::historyComposeButton.height);
-	if (_botStart) {
-		_botStart->setGeometry(fullRect);
-	}
-	if (_unblock) {
-		_unblock->setGeometry(fullRect);
-	}
-	if (_joinChannel) {
-		_joinChannel->setGeometry(fullRect);
-	}
-	if (_joinGroup) {
-		_joinGroup->setGeometry(fullRect);
-	}
-	if (_muteUnmute) {
-		_muteUnmute->setGeometry(fullRect);
-	}
-	if (_reportMessages) {
-		_reportMessages->setGeometry(fullRect);
+	const auto place = [&](Ui::FlatButton *button) {
+		if (button) {
+			PlaceComposeBar(fullRect, button, button->textWidth());
+		}
+	};
+	place(_botStart.get());
+	place(_unblock.get());
+	place(_joinGroup.get());
+	place(_reportMessages.get());
+
+	const auto shown = [](Ui::IconButton *button) {
+		return (button && !button->isHidden()) ? button : nullptr;
+	};
+	const auto left = soft ? shown(_directMessage.data()) : nullptr;
+	const auto right = soft ? shown(_giftToChannel.data()) : nullptr;
+	for (const auto button : { _joinChannel.get(), _muteUnmute.get() }) {
+		if (button) {
+			PlaceComposeBar(
+				fullRect,
+				button,
+				button->contentWidth(),
+				button->isHidden() ? nullptr : left,
+				button->isHidden() ? nullptr : right);
+		}
 	}
 }
 

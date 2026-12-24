@@ -1858,11 +1858,38 @@ softPanelsComposeButton: FlatButton(historyComposeButton) {
 	capsuleHeight: 32px;
 	capsulePadding: 20px;
 }
+softPanelsPillButton: FlatButton(softPanelsComposeButton) {
+	capsuleHeight: 36px;
+	capsuleOverOnly: true;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: transparent;
+	}
+}
 softPanelsUnblock: FlatButton(historyUnblock) {
 	bgColor: transparent;
 	overBgColor: transparent;
 	capsuleHeight: 32px;
 	capsulePadding: 20px;
+}
+softPanelsPillUnblock: FlatButton(softPanelsPillButton) {
+	color: attentionButtonFg;
+	overColor: attentionButtonFgOver;
+}
+softPanelsPillBarPadding: 5px;
+softPanelsPillBarSkip: 4px;
+softPanelsPillBarDivider: 22px;
+softPanelsPillGift: IconButton(historyGiftToChannel) {
+	width: 36px;
+	rippleAreaPosition: point(0px, 5px);
+	rippleAreaSize: 36px;
+}
+softPanelsPillDirectMessage: IconButton(softPanelsPillGift) {
+	icon: icon{{ "menu/chat_discuss", windowActiveTextFg }};
+	iconOver: icon{{ "menu/chat_discuss", windowActiveTextFg }};
+}
+softPanelsPillWhatIsThis: IconButton(softPanelsPillGift) {
+	icon: icon{{ "menu/faq", windowActiveTextFg }};
+	iconOver: icon{{ "menu/faq", windowActiveTextFg }};
 }
 
 moreChatsBarHeight: 48px;

@@ -4183,9 +4183,9 @@ QPixmap ChatWidget::grabForShowAnimation(const Window::SectionSlideParams &param
 
 void ChatWidget::paintAnimationBackground(QPainter &p) {
 	SectionWidget::paintAnimationBackground(p);
-	if (_bottom->contentHeight() > 0 || _composeSearch) {
+	if (_composeSearch || _bottom->hasAboutHiddenAuthor()) {
 		PaintComposeStrip(p, rect());
-	} else {
+	} else if (!_bottom->contentHeight()) {
 		_composeControls->paintAnimationBackground(p);
 	}
 }
@@ -4888,9 +4888,12 @@ void ChatWidget::paintEvent(QPaintEvent *e) {
 		QRect(0, aboveHeight, width(), height() - aboveHeight));
 	SectionWidget::PaintChatBackground(controller(), _theme.get(), this, bg);
 
-	if (_bottom->contentHeight() > 0 || _composeSearch) {
+	if (_composeSearch) {
 		auto p = QPainter(this);
 		PaintComposeStrip(p, rect());
+	} else if (_bottom->contentHeight() > 0) {
+		auto p = QPainter(this);
+		_bottom->paintStrip(p, rect());
 	}
 	const auto softPanels = Ui::Material::SoftPanels();
 	const auto margins = _composeControls->outerMargins();
@@ -5021,6 +5024,7 @@ void ChatWidget::setPinnedVisibility(bool shown) {
 
 void ChatWidget::showAnimatedHook(
 		const Window::SectionSlideParams &params) {
+	_bottom->setSliding(Ui::Material::SoftPanels());
 	if (!params.fromBottom) {
 		_topBar->show();
 	}
@@ -5037,6 +5041,7 @@ void ChatWidget::showAnimatedHook(
 }
 
 void ChatWidget::showFinishedHook() {
+	_bottom->setSliding(false);
 	_topBar->setAnimatingMode(false);
 	const auto replaced = _bottom->hasOpenChatButton()
 		|| _bottom->hasAboutHiddenAuthor()

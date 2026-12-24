@@ -194,6 +194,8 @@ private:
 
 	void setMessagesCount(int count);
 	void refreshClearButtonText();
+	void updateClearButtonGeometry();
+	void paintStrip(QPainter &p);
 
 	const not_null<Data::Thread*> _thread;
 	const not_null<History*> _history;

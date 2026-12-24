@@ -306,7 +306,8 @@ ChannelBarButton::ChannelBarButton(
 	const QString &text,
 	const style::FlatButton &st)
 : FlatButton(parent, text, st)
-, _st(st) {
+, _st(st)
+, _contentWidth(textWidth()) {
 }
 
 ChannelBarButton::~ChannelBarButton() = default;
@@ -332,12 +333,82 @@ void ChannelBarButton::setChannelState(ChannelBarState state, bool muted) {
 			_labelLifetime = StateLabel(
 				state
 			) | rpl::on_next([=](const QString &label) {
-				_label = label;
 				setText(label);
 			});
 		}
 	}
+	refreshContentWidth();
 	update();
+}
+
+void ChannelBarButton::setText(const QString &text) {
+	_label = text;
+	FlatButton::setText(text);
+	refreshContentWidth();
+}
+
+void ChannelBarButton::setMutedBell(bool muted) {
+	_mutedBell = muted;
+	refreshContentWidth();
+	update();
+}
+
+bool ChannelBarButton::pill() const {
+	return (&_st == &st::softPanelsPillButton);
+}
+
+int ChannelBarButton::contentWidth() const {
+	return _contentWidth.current();
+}
+
+rpl::producer<int> ChannelBarButton::contentWidthValue() const {
+	return _contentWidth.value();
+}
+
+void ChannelBarButton::refreshContentWidth() {
+	_contentWidth = textWidth() + icons().width();
+}
+
+int ChannelBarButton::Icons::width() const {
+	return (leading ? leading->width() : 0)
+		+ leadingSkip
+		+ trailingSkip
+		+ (trailing ? trailing->width() : 0);
+}
+
+ChannelBarButton::Icons ChannelBarButton::icons() const {
+	const auto bell = [](bool muted) {
+		return muted
+			? &st::historyChannelBarMutedIcon
+			: &st::historyChannelBarUnmutedIcon;
+	};
+	switch (_channelState) {
+	case ChannelBarState::None: return (_mutedBell && pill())
+		? Icons{
+			.leading = bell(*_mutedBell),
+			.leadingSkip = st::historyChannelBarBellSkip,
+		}
+		: Icons();
+	case ChannelBarState::AddToNews: return {
+		.leading = &st::historyChannelBarAddIcon,
+		.leadingSkip = st::historyChannelBarAddSkip,
+	};
+	case ChannelBarState::AddToChats: return {
+		.leading = &st::historyChannelBarChatsAddIcon,
+		.leadingSkip = st::historyChannelBarBellSkip,
+	};
+	case ChannelBarState::AddedToNews: return {
+		.trailing = &st::historyChannelBarArrowIcon,
+		.trailingSkip = st::historyChannelBarArrowSkip,
+	};
+	case ChannelBarState::AddedToChats: return {
+		.leading = bell(_muted),
+		.trailing = &st::historyChannelBarArrowIcon,
+		.leadingSkip = st::historyChannelBarBellSkip,
+		.trailingSkip = st::historyChannelBarArrowSkip,
+	};
+	}
+	Unexpected("State in ChannelBarButton::icons.");
 }
 
 void ChannelBarButton::showMenu(Fn<void(not_null<Ui::PopupMenu*>)> fill) {
@@ -415,7 +486,8 @@ void ChannelBarButton::hideMoveToast() {
 }
 
 void ChannelBarButton::paintEvent(QPaintEvent *e) {
-	if (_channelState == ChannelBarState::None) {
+	const auto none = (_channelState == ChannelBarState::None);
+	if (none && !icons().leading) {
 		FlatButton::paintEvent(e);
 		return;
 	}
@@ -432,62 +504,36 @@ void ChannelBarButton::paintEvent(QPaintEvent *e) {
 	p.setRenderHint(QPainter::TextAntialiasing);
 
 	const auto add = (_channelState == ChannelBarState::AddToNews);
-	const auto offer = (_channelState == ChannelBarState::AddToChats);
-	const auto chats = (_channelState == ChannelBarState::AddedToChats);
-	const auto added = !add && !offer;
-	const auto leading = add
-		? &st::historyChannelBarAddIcon
-		: offer
-		? &st::historyChannelBarChatsAddIcon
-		: !chats
-		? nullptr
-		: _muted
-		? &st::historyChannelBarMutedIcon
-		: &st::historyChannelBarUnmutedIcon;
-	const auto leadingSkip = add
-		? st::historyChannelBarAddSkip
-		: (offer || chats)
-		? st::historyChannelBarBellSkip
-		: 0;
-	const auto trailing = added ? &st::historyChannelBarArrowIcon : nullptr;
-	const auto trailingSkip = added ? st::historyChannelBarArrowSkip : 0;
+	const auto [leading, trailing, leadingSkip, trailingSkip] = icons();
 	const auto leadingWidth = leading ? leading->width() : 0;
-	const auto trailingWidth = trailing ? trailing->width() : 0;
-	const auto edge = std::max(
-		st::historyGiftToChannel.width,
-		st::historyDirectMessage.width);
+	const auto edge = pill()
+		? _st.capsulePadding
+		: std::max(
+			st::historyGiftToChannel.width,
+			st::historyDirectMessage.width);
 	const auto available = std::max(
-		width()
-			- 2 * edge
-			- leadingWidth
-			- leadingSkip
-			- trailingSkip
-			- trailingWidth,
+		width() - 2 * edge - icons().width(),
 		0);
 	const auto full = font->width(_label);
 	const auto fits = (full <= available);
 	const auto label = fits ? _label : font->elided(_label, available);
 	const auto labelWidth = fits ? full : font->width(label);
-	const auto group = leadingWidth
-		+ leadingSkip
-		+ labelWidth
-		+ trailingSkip
-		+ trailingWidth;
+	const auto group = icons().width() + labelWidth;
 	const auto outer = width();
 	const auto left = (outer - group) / 2;
 	const auto textLeft = left + leadingWidth + leadingSkip;
-	const auto &color = add
+	const auto &color = (add || none)
 		? (over ? _st.overColor : _st.color)
 		: st::historyChannelBarFg;
 	const auto tinted = paintCapsule(
 		p,
-		inner.marginsRemoved({ edge, 0, edge, 0 }),
+		pill() ? inner : inner.marginsRemoved({ edge, 0, edge, 0 }),
 		group,
 		color->c);
 	const auto paintIcon = [&](const style::icon &icon, int x) {
 		const auto y = inner.y() + (_st.height - icon.height()) / 2;
-		if (tinted) {
-			icon.paint(p, x, y, outer, *tinted);
+		if (tinted || none) {
+			icon.paint(p, x, y, outer, tinted.value_or(color->c));
 		} else {
 			icon.paint(p, x, y, outer);
 		}
@@ -548,6 +594,7 @@ void UpdateMuteBarButton(
 	button->setText(muted
 		? tr::lng_channel_unmute(tr::now, tr::upper)
 		: tr::lng_channel_mute(tr::now, tr::upper));
+	button->setMutedBell(muted);
 }
 
 bool HandleChannelBarClick(

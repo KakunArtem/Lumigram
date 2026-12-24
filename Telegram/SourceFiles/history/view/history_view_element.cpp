@@ -72,6 +72,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/painter.h"
 #include "ui/rect.h"
 #include "ui/round_rect.h"
+#include "ui/ui_material.h"
 #include "window/themes/window_theme.h" // IsNightMode.
 #include "window/section_widget.h"
 #include "window/window_session_controller.h"
@@ -798,6 +799,53 @@ int UnreadBar::marginTop() {
 	return st::lineWidth + st::historyUnreadBarMargin;
 }
 
+namespace {
+
+void PaintUnreadPill(
+		QPainter &p,
+		not_null<const Ui::ChatStyle*> st,
+		const QString &text,
+		int textWidth,
+		int y,
+		int w) {
+	const auto line = st->softService()
+		? st->historyUnreadBarBorder()->c
+		: st->windowBgActive()->c;
+	const auto available = UnreadBar::height() - UnreadBar::marginTop();
+	const auto width = textWidth + 2 * st::historyUnreadPillPadding;
+	const auto pill = QRect(
+		(w - width) / 2,
+		y + (available - st::historyUnreadPillHeight) / 2,
+		width,
+		st::historyUnreadPillHeight);
+	const auto left = pill.x() - st::historyUnreadPillSkip;
+	const auto right = pill.x() + pill.width() + st::historyUnreadPillSkip;
+	const auto middle = pill.y() + (pill.height() - st::lineWidth) / 2;
+	p.fillRect(0, middle, left, st::lineWidth, line);
+	p.fillRect(right, middle, w - right, st::lineWidth, line);
+	{
+		auto hq = PainterHighQualityEnabler(p);
+		const auto half = st::lineWidth / 2.;
+		const auto radius = pill.height() / 2. - half;
+		p.setPen(QPen(line, st::lineWidth));
+		p.setBrush(st->historyUnreadBarBg());
+		p.drawRoundedRect(
+			QRectF(pill).marginsRemoved({ half, half, half, half }),
+			radius,
+			radius);
+	}
+	p.setFont(st::historyUnreadBarFont);
+	p.setPen(st->historyUnreadBarFg());
+	p.drawText(
+		pill.x() + st::historyUnreadPillPadding,
+		pill.y()
+			+ (pill.height() - st::historyUnreadBarFont->height) / 2
+			+ st::historyUnreadBarFont->ascent,
+		text);
+}
+
+} // namespace
+
 void UnreadBar::paint(
 		QPainter &p,
 		const PaintContext &context,
@@ -809,6 +857,13 @@ void UnreadBar::paint(
 		p.translate(-previousTranslation, 0);
 	}
 	const auto st = context.st;
+	if (Ui::Material::SoftPanels()) {
+		PaintUnreadPill(p, st, text, width, y + marginTop(), w);
+		if (previousTranslation != 0) {
+			p.translate(previousTranslation, 0);
+		}
+		return;
+	}
 	const auto bottom = y + height();
 	y += marginTop();
 	p.fillRect(

@@ -384,8 +384,11 @@ public:
 		QPainter &p,
 		const QRect &rect,
 		int radius) const;
+	[[nodiscard]] bool softService() const {
+		return _serviceGround.isValid();
+	}
 	[[nodiscard]] QColor serviceIconOverride() const {
-		return _serviceGround.isValid() ? msgServiceFg()->c : QColor();
+		return softService() ? msgServiceFg()->c : QColor();
 	}
 	void reapplyPalette(const style::palette *palette);
 

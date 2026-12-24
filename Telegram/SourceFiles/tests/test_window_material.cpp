@@ -398,8 +398,14 @@ void TestSoftChatColors() {
 			"the count of a chosen reaction reads on it");
 		Check(colors.serviceBgSelected.rgb() != colors.serviceBg.rgb(),
 			"a selected soft bubble differs");
-		Check(colors.unreadBg == colors.serviceBg,
-			"the unread bar matches the bubbles");
+		Check(Ui::CountContrast(
+			Composite(colors.unreadBg, solid),
+			Composite(colors.serviceBg, solid)) >= 1.1,
+			"the unread bubble stands out from the dates");
+		Check(Ui::CountContrast(
+			Composite(colors.unreadBorder, solid),
+			solid) >= 1.8,
+			"the unread line is visible on the chat");
 		Check(colors.serviceGround.alphaF() > 0.9,
 			"a nearly solid ground goes under bubbles over pictures");
 		const auto range = AcrylicRange(isDark);
@@ -416,9 +422,11 @@ void TestSoftChatColors() {
 				const auto background = Composite(fill, under);
 				Check(Ui::CountContrast(colors.serviceFg, background) >= 4.5,
 					"soft service text reads on panels and pictures");
-				Check(Ui::CountContrast(colors.unreadFg, background) >= 4.5,
-					"soft unread bar text reads");
 			}
+			Check(Ui::CountContrast(
+				colors.unreadFg,
+				Composite(colors.unreadBg, under)) >= 4.5,
+				"soft unread bubble text reads");
 		}
 	}
 }

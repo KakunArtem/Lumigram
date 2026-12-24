@@ -304,8 +304,12 @@ Widget::Widget(
 , _settingsFilter(
 	this,
 	tr::lng_menu_settings(tr::now),
-	ComposeButtonStyle())
-, _whatIsThis(this, st::historyAdminLogWhatIsThis)
+	PillButtonStyle())
+, _whatIsThis(
+	this,
+	(Ui::Material::SoftPanels()
+		? st::softPanelsPillWhatIsThis
+		: st::historyAdminLogWhatIsThis))
 , _scrollDown(_scroll, st::historyToDown) {
 	_fixedBar->move(0, 0);
 	_fixedBar->resizeToWidth(width());
@@ -656,10 +660,17 @@ void Widget::resizeEvent(QResizeEvent *e) {
 		bottom - margins.bottom() - _settingsFilter->height(),
 		contentWidth - margins.left() - margins.right(),
 		_settingsFilter->height());
-	_settingsFilter->setGeometry(fullWidthButtonRect);
-	_whatIsThis->moveToRight(
-		margins.right() + st::historySendRight,
-		bottom - margins.bottom() - _whatIsThis->height());
+	PlaceComposeBar(
+		fullWidthButtonRect,
+		_settingsFilter.data(),
+		_settingsFilter->textWidth(),
+		nullptr,
+		_whatIsThis.data());
+	if (!Ui::Material::SoftPanels()) {
+		_whatIsThis->moveToRight(
+			margins.right() + st::historySendRight,
+			bottom - margins.bottom() - _whatIsThis->height());
+	}
 
 	updateScrollDownPosition();
 }
@@ -685,12 +696,10 @@ void Widget::paintEvent(QPaintEvent *e) {
 		this,
 		clip);
 	auto p = QPainter(this);
-	PaintComposeStrip(p, rect());
-}
-
-void Widget::paintAnimationBackground(QPainter &p) {
-	SectionWidget::paintAnimationBackground(p);
-	PaintComposeStrip(p, rect());
+	PaintComposeBar(p, {
+		_settingsFilter->geometry(),
+		_whatIsThis->geometry(),
+	});
 }
 
 void Widget::onScroll() {

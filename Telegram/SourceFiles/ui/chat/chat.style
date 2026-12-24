@@ -354,6 +354,9 @@ historyStatusFgTyping: historyStatusFgActive;
 historyUnreadBarHeight: 32px;
 historyUnreadBarMargin: 8px;
 historyUnreadBarFont: semiboldFont;
+historyUnreadPillHeight: 28px;
+historyUnreadPillPadding: 14px;
+historyUnreadPillSkip: 10px;
 
 historyForwardChooseMargins: margins(30px, 10px, 30px, 10px);
 historyForwardChooseFont: font(16px);

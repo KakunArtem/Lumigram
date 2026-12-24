@@ -69,6 +69,7 @@ public:
 	void updateControlsVisibility();
 	void setInReportMode(bool value);
 	void setSearching(bool value);
+	void setSliding(bool value);
 	void updateReportMessagesText(int selectedCount);
 	void setChannelBarVisit(not_null<QWidget*> list);
 
@@ -78,6 +79,7 @@ public:
 	[[nodiscard]] bool hasOpenChatButton() const;
 	[[nodiscard]] bool hasAboutHiddenAuthor() const;
 	[[nodiscard]] int contentHeight() const;
+	void paintStrip(QPainter &p, const QRect &section) const;
 
 	[[nodiscard]] rpl::producer<bool> isButtonActiveValue() const;
 	[[nodiscard]] rpl::producer<int> contentHeightValue() const;
@@ -104,6 +106,8 @@ private:
 	void refreshDirectMessageShown();
 
 	void recomputeContentHeight();
+	void updateButtonsGeometry();
+	[[nodiscard]] bool channelBarShown() const;
 
 	[[nodiscard]] bool isBotStart() const;
 	[[nodiscard]] bool isBlocked() const;
@@ -145,6 +149,7 @@ private:
 	bool _canSendTexts = false;
 	bool _inReportMode = false;
 	bool _searching = false;
+	bool _sliding = false;
 
 };
 

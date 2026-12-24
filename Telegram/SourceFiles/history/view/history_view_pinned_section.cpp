@@ -162,7 +162,7 @@ PinnedWidget::PinnedWidget(
 , _clearButton(std::make_unique<Ui::FlatButton>(
 	this,
 	QString(),
-	ComposeButtonStyle()))
+	PillButtonStyle()))
 , _cornerButtons(
 		_scroll.get(),
 		controller->chatStyle(),
@@ -617,6 +617,29 @@ void PinnedWidget::refreshClearButtonText() {
 			lt_count,
 			std::max(_messagesCount, 1)))
 		: tr::lng_pinned_hide_all(tr::now, tr::upper));
+	updateClearButtonGeometry();
+}
+
+void PinnedWidget::updateClearButtonGeometry() {
+	const auto margins = ComposeStripMargins();
+	const auto height = _clearButton->height();
+	PlaceComposeBar(
+		QRect(
+			margins.left(),
+			this->height() - margins.bottom() - height,
+			width() - margins.left() - margins.right(),
+			height),
+		_clearButton.get(),
+		_clearButton->textWidth());
+	update();
+}
+
+void PinnedWidget::paintStrip(QPainter &p) {
+	if (_composeSearch) {
+		PaintComposeStrip(p, rect());
+	} else {
+		PaintComposeBar(p, { _clearButton->geometry() });
+	}
 }
 
 void PinnedWidget::updateControlsGeometry() {
@@ -635,8 +658,7 @@ void PinnedWidget::updateControlsGeometry() {
 		- margins.bottom()
 		- _clearButton->height()
 		- margins.top();
-	_clearButton->resizeToWidth(width() - margins.left() - margins.right());
-	_clearButton->move(margins.left(), bottom + margins.top());
+	updateClearButtonGeometry();
 	const auto controlsHeight = 0;
 	auto top = _topBar->height();
 	_translateBar->move(0, top);
@@ -674,12 +696,14 @@ void PinnedWidget::paintEvent(QPaintEvent *e) {
 		QRect(0, aboveHeight, width(), height() - aboveHeight));
 	SectionWidget::PaintChatBackground(controller(), _theme.get(), this, bg);
 	auto p = QPainter(this);
-	PaintComposeStrip(p, rect());
+	paintStrip(p);
 }
 
 void PinnedWidget::paintAnimationBackground(QPainter &p) {
 	SectionWidget::paintAnimationBackground(p);
-	PaintComposeStrip(p, rect());
+	if (_composeSearch) {
+		PaintComposeStrip(p, rect());
+	}
 }
 
 void PinnedWidget::onScroll() {

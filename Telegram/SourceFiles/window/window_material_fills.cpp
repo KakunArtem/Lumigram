@@ -30,6 +30,9 @@ constexpr auto kSoftServiceOpacity = 0.55;
 constexpr auto kSoftServiceSelected = 0.35;
 constexpr auto kSoftServiceTextMix = 0.12;
 constexpr auto kServiceGroundOpacity = 0.92;
+constexpr auto kUnreadLineOpacity = 0.9;
+constexpr auto kUnreadAccent = 0.45;
+constexpr auto kUnreadOpacity = 0.75;
 
 auto TransparencyValue = kDefaultTransparency;
 
@@ -66,10 +69,15 @@ auto TransparencyValue = kDefaultTransparency;
 	const auto text = inputs.dark
 		? inputs.text
 		: Mix(inputs.text, ground, kSoftServiceTextMix);
+	auto unread = Mix(ground, inputs.accent, kUnreadAccent);
+	unread.setAlphaF(kUnreadOpacity);
 	ground.setAlphaF(kServiceGroundOpacity);
+	auto line = inputs.accent;
+	line.setAlphaF(kUnreadLineOpacity);
 
 	const auto range = AcrylicRange(inputs.dark);
 	auto backgrounds = std::vector<QColor>();
+	auto unreadBackgrounds = std::vector<QColor>();
 	for (const auto &under : {
 		Composite(inputs.ground, range.darkest),
 		Composite(inputs.ground, range.brightest),
@@ -78,16 +86,17 @@ auto TransparencyValue = kDefaultTransparency;
 	}) {
 		backgrounds.push_back(Composite(service, under));
 		backgrounds.push_back(Composite(selected, under));
+		unreadBackgrounds.push_back(Composite(unread, under));
 	}
 	return {
 		.serviceBg = service,
 		.serviceBgSelected = selected,
 		.serviceFg = Ui::EnsureTextContrast(text, backgrounds, 4.5),
-		.unreadBg = service,
-		.unreadBorder = inputs.barBorder,
+		.unreadBg = unread,
+		.unreadBorder = line,
 		.unreadFg = Ui::EnsureTextContrast(
 			inputs.unreadText,
-			backgrounds,
+			unreadBackgrounds,
 			4.5),
 		.serviceGround = ground,
 	};

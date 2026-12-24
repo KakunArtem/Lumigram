@@ -47,6 +47,7 @@ struct WriteRestriction;
 
 namespace Ui {
 class ChatStyle;
+class FlatButton;
 class GenericBox;
 class PopupMenu;
 class Show;
@@ -200,7 +201,15 @@ private:
 	not_null<PeerData*> peer,
 	QWidget *toastParent = nullptr);
 [[nodiscard]] const style::FlatButton &ComposeButtonStyle();
+[[nodiscard]] const style::FlatButton &PillButtonStyle();
 [[nodiscard]] const style::FlatButton &UnblockButtonStyle();
+void PlaceComposeBar(
+	const QRect &strip,
+	not_null<Ui::FlatButton*> button,
+	int contentWidth,
+	QWidget *left = nullptr,
+	QWidget *right = nullptr);
+void PaintComposeBar(QPainter &p, const std::vector<QRect> &parts);
 [[nodiscard]] QMargins ComposeStripMargins();
 void PaintComposeStrip(QPainter &p, const QRect &section);
 [[nodiscard]] std::unique_ptr<Ui::RpWidget> TextErrorSendRestriction(

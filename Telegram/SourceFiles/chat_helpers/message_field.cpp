@@ -39,8 +39,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/toast/toast.h"
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/shadow.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/wrap/vertical_layout.h"
 #include "ui/basic_click_handlers.h"
+#include "ui/effects/animation_value.h"
 #include "ui/power_saving.h"
 #include "ui/rect.h"
 #include "ui/ui_material.h"
@@ -76,6 +78,7 @@ using EditLinkSelection = Ui::InputField::EditLinkSelection;
 constexpr auto kParseLinksTimeout = crl::time(1000);
 constexpr auto kTypesDuration = 4 * crl::time(1000);
 constexpr auto kCodeLanguageLimit = 32;
+constexpr auto kBarDividerOpacity = 0.35;
 
 constexpr auto kLinkProtocols = {
     "http://",
@@ -1406,6 +1409,82 @@ const style::FlatButton &ComposeButtonStyle() {
 	return Ui::Material::SoftPanels()
 		? st::softPanelsComposeButton
 		: st::historyComposeButton;
+}
+
+const style::FlatButton &PillButtonStyle() {
+	return Ui::Material::SoftPanels()
+		? st::softPanelsPillButton
+		: st::historyComposeButton;
+}
+
+void PlaceComposeBar(
+		const QRect &strip,
+		not_null<Ui::FlatButton*> button,
+		int contentWidth,
+		QWidget *left,
+		QWidget *right) {
+	if (!Ui::Material::SoftPanels()) {
+		button->setGeometry(strip);
+		return;
+	}
+	const auto step = 2 * st::softPanelsPillBarSkip + st::lineWidth;
+	const auto leftWidth = left ? (left->width() + step) : 0;
+	const auto rightWidth = right ? (right->width() + step) : 0;
+	const auto available = strip.width()
+		- 2 * st::softPanelsPillBarPadding
+		- leftWidth
+		- rightWidth;
+	const auto width = std::min(
+		contentWidth + 2 * st::softPanelsPillButton.capsulePadding,
+		available);
+	const auto x = strip.x()
+		+ st::softPanelsPillBarPadding
+		+ (available - width) / 2;
+	button->setGeometry(x + leftWidth, strip.y(), width, strip.height());
+	if (left) {
+		left->move(x, strip.y());
+	}
+	if (right) {
+		right->move(x + leftWidth + width + step, strip.y());
+	}
+}
+
+void PaintComposeBar(QPainter &p, const std::vector<QRect> &parts) {
+	using namespace Ui::Material;
+
+	if (!SoftPanels() || parts.empty()) {
+		return;
+	}
+	const auto padding = st::softPanelsPillBarPadding;
+	const auto body = parts.front().united(
+		parts.back()
+	).marginsAdded({ padding, 0, padding, 0 });
+	const auto radius = st::softPanelsComposeRadius;
+	auto shape = QPainterPath();
+	shape.addRoundedRect(QRectF(body), radius, radius);
+	PaintFloatingShadow(p, body, radius);
+	if (Active()) {
+		PaintFill(p, shape, Fill(Surface::Composer));
+	} else {
+		p.save();
+		p.setRenderHint(QPainter::Antialiasing);
+		p.fillPath(shape, st::historyReplyBg);
+		p.restore();
+	}
+	PaintSurfaceOutline(p, body, radius, Surface::Composer);
+
+	const auto divider = anim::with_alpha(
+		st::windowSubTextFg->c,
+		kBarDividerOpacity);
+	const auto height = st::softPanelsPillBarDivider;
+	for (auto i = 1; i < int(parts.size()); ++i) {
+		p.fillRect(
+			parts[i].x() - st::softPanelsPillBarSkip - st::lineWidth,
+			body.y() + (body.height() - height) / 2,
+			st::lineWidth,
+			height,
+			divider);
+	}
 }
 
 const style::FlatButton &UnblockButtonStyle() {
