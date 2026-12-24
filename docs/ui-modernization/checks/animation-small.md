@@ -60,21 +60,43 @@ Measured like the [baseline](animation-baseline.md): the real window, 1280
 by 800, four counted repetitions, the same Debug build with Advanced on and
 off. Paint is median / 95th percentile / largest, in milliseconds.
 
-| Row | Transparency | Frames per repetition | Paint, Advanced | Paint, Standard |
-| --- | --- | --- | --- | --- |
-| Strip opening | On | 10 and 10 | 11.89 / 13.43 / 13.69 | 11.39 / 12.89 / 13.38 |
-| Strip closing | On | 9 and 10 | 12.08 / 12.68 / 12.84 | 11.34 / 12.61 / 12.69 |
-| Strip opening | Off | 10 and 10 | 12.15 / 13.72 / 13.93 | 12.20 / 13.92 / 13.93 |
-| Strip closing | Off | 10 and 10 | 11.71 / 12.45 / 12.50 | 12.33 / 12.79 / 12.79 |
-| Highlight | On | 34 and 33 | 2.71 / 3.62 / 7.01 | 2.66 / 3.27 / 7.34 |
-| Highlight | Off | 34 and 34 | 3.56 / 4.47 / 9.03 | 3.43 / 4.15 / 8.74 |
-| Chat scrolled by the wheel, for scale | On | - | 11.18 / 12.99 / 13.73 | 11.34 / 12.75 / 14.02 |
+**Corrected on 2026-12-24.** The first table here compared Advanced with
+itself: the run script's own loop variable replaced the mode it was given,
+so both runs had the switch on, and the conclusion drawn from it, that the
+strip adds no frames, was wrong. The script was fixed while the
+[larger transitions](animation-larger.md) were measured, and the figures
+below are from those runs, in a build that also holds the larger
+transitions.
 
-The strip adds no frames: setting a reply already repaints the chat about
-ten times with the switch off, and the moving strip rides on those. One of
-its frames costs what a frame of scrolling the chat costs. The spring runs
-one frame longer than the glide and paints the same. The tabs, the button
-and the counter repaint only themselves and were not timed.
+| Row | Transparency | Frames per repetition, Advanced and Standard | Paint, Advanced | Paint, Standard |
+| --- | --- | --- | --- | --- |
+| Strip opening | On | 10 and 2 | 12.09 / 13.74 / 13.97 | 10.79 / 12.61 / 12.61 |
+| Strip closing | On | 10 and 2 | 12.27 / 12.98 / 13.02 | 11.91 / 13.34 / 13.34 |
+| Strip opening | Off | 10 and 2 | 12.89 / 13.70 / 14.18 | 11.64 / 13.19 / 13.19 |
+| Strip closing | Off | 10 and 2 | 12.43 / 12.93 / 13.11 | 11.73 / 13.59 / 13.59 |
+| Highlight | On | 24 and 14 | 2.59 / 3.55 / 7.16 | 2.77 / 6.23 / 6.89 |
+| Highlight | Off | 24 and 15 | 2.92 / 3.89 / 8.31 | 3.11 / 8.07 / 8.26 |
+| Chat scrolled by the wheel, for scale | On | - | 10.71 / 12.71 / 13.81 | 10.93 / 13.22 / 13.75 |
+
+- **The strip adds about eight repaints of the chat** each time it opens or
+  closes. With the switch off a reply repaints the chat twice. One of the
+  added frames costs 3% to 17% more than Standard's own frame or a frame of
+  scrolling the chat, and in this Debug build each is longer than
+  one frame of the 120 Hz display, as a frame of scrolling the chat is.
+- **The highlight** runs about 300 ms on the spring against 180 ms, so it
+  paints about ten more frames; one of its frames costs no more than
+  Standard's.
+- The tabs, the button and the counter repaint only themselves and were not
+  timed.
+
+**Left open for the user.** The roadmap says that a strip costing more than
+the budget lets the chat take its final size at once, with only the strip
+moving. The budget is still the provisional one, since a Release build
+cannot be measured here, and by its Debug stand-in, "no dearer than today's
+frame of a like area", the strip is over by the 3% to 17% above. The strip
+was left as built: it follows the switch, and the simpler version makes the
+card jump to its new height first. A Release measurement, or the user's
+look, decides between the two.
 
 ## Review
 

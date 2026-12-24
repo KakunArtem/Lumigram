@@ -131,7 +131,10 @@ Windows 11 as the design target.
   is built too; its feel waits for the user. So is the
   [small new movement](checks/animation-small.md): the highlight on a
   spring, gliding small tabs, press feedback, the jump counter and the
-  sliding reply strip.
+  sliding reply strip. And the
+  [larger transitions](checks/animation-larger.md): dialogs that grow as
+  they fade, chats sliding to their new place in the list, and, in a
+  translucent window, a screen change by a short move and a fade.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

@@ -1,6 +1,6 @@
 # Larger Transitions Implementation Plan (A4)
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (used for this plan) or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (used for this plan) or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build the three larger transitions of group 3, each as its own candidate with its own measurement and its own yes or no: dialogs that grow as they fade in, a chat that slides to its new place in the list, and a screen change by a short move and a fade.
 
@@ -16,9 +16,11 @@
 
 ---
 
-Date: 2026-12-24. Status: written and started the same day; the user asked
-for the plans to be built one after another without waiting for approval.
-Written against tdesktop `a0d7f5d057` and `lib_ui` `11f1948c`.
+Date: 2026-12-24. Status: done the same day
+([record](../checks/animation-larger.md)); the screen change ended up
+limited to the translucent window. The user asked for the plans to be built
+one after another without waiting for approval. Written against tdesktop
+`a0d7f5d057` and `lib_ui` `11f1948c`.
 
 ## What the user will see
 
@@ -118,14 +120,14 @@ places.
 **Files:**
 - Modify: `Telegram/lib_ui/ui/layers/layer_widget.cpp`
 
-- [ ] **Step 1: The failing check**
+- [x] **Step 1: The failing check**
 
 In the scenario, an inform box is opened and read at 60 ms: the width of
 the box's picture, found by its opaque body against the dimmed window, is
 under its final width with Advanced on and equal to it otherwise. Closed at
 60 ms into opening, the next frame is no wider than the one before.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 In `BackgroundWidget::paintEvent`, the block that paints `_layerCache`: with
 `AdvancedMotion()` and an opacity under 1 the picture is drawn into its
@@ -133,7 +135,7 @@ rectangle shrunk around its centre by `kSoftShowScale + (1 - kSoftShowScale)
 * opacity`, with smooth scaling, in the mirrored place for right-to-left.
 At opacity 1 the old call runs unchanged.
 
-- [ ] **Step 3: Check, measure `dialog-open` and `dialog-close`, commit**
+- [x] **Step 3: Check, measure `dialog-open` and `dialog-close`, commit**
 
 ```
 git -C Telegram/lib_ui commit -am "Scaled a box's picture as it fades under advanced motion."
@@ -151,7 +153,7 @@ git -C Telegram/lib_ui commit -am "Scaled a box's picture as it fades under adva
   keeps it only for the sideways slide without `setWithFade` and without a
   duration of the caller's own.
 
-- [ ] **Step 1: The failing check**
+- [x] **Step 1: The failing check**
 
 A screen is opened forward and read at 50 and 120 ms in a band of the
 message area: with Advanced on the frame is the old picture under the new
@@ -159,7 +161,7 @@ one at the curve's opacity and shift, within a small tolerance; with it off
 the right part of the frame is the new picture at full strength, as the
 slide paints it. Back is read the same way with the shift mirrored.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 - `start()`: with the short move the duration is `kShortMoveDuration` and
   the curve linear; the two eases are applied in the paint.
@@ -170,7 +172,7 @@ slide paints it. Back is read the same way with the shift mirrored.
   painter's opacity is put back.
 - The three callers pass `Ui::AdvancedMotion()`.
 
-- [ ] **Step 3: Check, measure `section-forward` and `section-back`, commit**
+- [x] **Step 3: Check, measure `section-forward` and `section-back`, commit**
 
 ```
 git add Telegram/SourceFiles/window Telegram/SourceFiles/history/history_widget.cpp Telegram/SourceFiles/dialogs/dialogs_widget.cpp
@@ -190,7 +192,7 @@ git commit -m "Changed screens by a short move and a fade under advanced motion.
   moves, in the list's own coordinates) and `int shift(Key key, int top)
   const`: how far from its place a row is painted now.
 
-- [ ] **Step 1: The failing check**
+- [x] **Step 1: The failing check**
 
 In the scenario a message is added to the eighth chat. Read at 50 and
 120 ms, that row and the seven above it are where the curve puts them with
@@ -198,7 +200,7 @@ Advanced on, and in their final places otherwise. A second message to
 another chat at 60 ms lands both. A row repainted alone during the move
 leaves the list as a whole-list repaint paints it.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 - `MovedRowSlide`: one `Ui::Animations::Simple`. The moved row is painted
   `(from - to) * left` away; a row between the two places is painted one
@@ -211,7 +213,7 @@ leaves the list as a whole-list repaint paints it.
   the moved row last.
 - Stopped by `refresh()`, by a drag and by the start of a highlight glide.
 
-- [ ] **Step 3: Check, measure `list-move`, commit**
+- [x] **Step 3: Check, measure `list-move`, commit**
 
 ```
 git add Telegram/CMakeLists.txt Telegram/SourceFiles/dialogs
@@ -225,10 +227,10 @@ git commit -m "Slid a chat to its new place in the list under advanced motion."
   their build and run scripts (ignored),
   `docs/ui-modernization/checks/animation-larger.md`
 
-- [ ] **Step 1: Each candidate's yes or no** by the stop rule, with the
+- [x] **Step 1: Each candidate's yes or no** by the stop rule, with the
   figures; a dropped candidate's code is reverted.
-- [ ] **Step 2: One fresh-reader review** of what stayed.
-- [ ] **Step 3: The record, the design list, the tracking rows; commit**
+- [x] **Step 2: One fresh-reader review** of what stayed.
+- [x] **Step 3: The record, the design list, the tracking rows; commit**
 
 ```
 git add docs/ui-modernization

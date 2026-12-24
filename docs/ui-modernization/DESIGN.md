@@ -141,8 +141,9 @@ at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
 
 How things move. Built by the [motion plan](plans/2026-12-23-polish-motion.md)
 the [switch plan](plans/2026-12-24-animation-switch.md), the
-[pacing plan](plans/2026-12-24-animation-pacing.md) and the
-[small movement plan](plans/2026-12-24-animation-small.md); the
+[pacing plan](plans/2026-12-24-animation-pacing.md), the
+[small movement plan](plans/2026-12-24-animation-small.md) and the
+[larger transitions plan](plans/2026-12-24-animation-larger.md); the
 [animation plan](animation-plan.md) adds the rest.
 
 There are three levels, and one question decides between the last two:
@@ -168,6 +169,10 @@ Durations are constants in code, not style values, so the
 | 0.97, 120 ms, `anim::easeOutCubic` | `kPressScale`, `kPressDuration` | `lib_ui/ui/widgets/buttons.cpp` | A pill button (`FlatButton` with a capsule) while held. Advanced only |
 | 0.8, 150 ms, `anim::easeOutCubic` | `kBadgeScale`, `kBadgeDuration` | `SourceFiles/ui/controls/jump_down_button.cpp` | The jump button's counter appearing. Advanced only |
 | 150 ms, `anim::easeOutCubic` | `kHeaderSlideDuration` | `SourceFiles/history/view/controls/history_view_compose_controls.cpp` | The strip above the message field opening and closing. Advanced only |
+| 0.96 | `kSoftShowScale` | `lib_ui/ui/layers/layer_widget.cpp` | A box's size while it fades in or out; it follows the fade. Advanced only |
+| 200 ms, `anim::easeOutCubic` | `kMoveDuration` | `SourceFiles/dialogs/dialogs_moved_row_slide.cpp` | A chat sliding to its new place in the list, and the chats between making room. Advanced only |
+| 200 ms, `anim::easeOutCubic`; the old screen gone at half of it | `kShortMoveDuration` | `SourceFiles/window/window_slide_animation.cpp` | Going forward to a screen or back by a short move and a fade. Advanced and a translucent chat surface only; otherwise the slide |
+| `24px` | `slideShortShift` | `SourceFiles/window/window_soft_panels.style` | How far the new screen moves in that change |
 | 28 radians a second, critically damped | `Ui::kSpringResponse` | `lib_ui/ui/effects/soft_motion.h` | `Ui::Spring`: movement that can be given a new target on the way. It never passes its target |
 | 20 ms | `kSpringMaxStep` | `lib_ui/ui/effects/soft_motion.cpp` | The most one late frame counts for in a spring |
 | 1000 ms | `kSpringMaxDuration` | the same file | A spring lands on its target after this long at the latest |
@@ -186,7 +191,7 @@ A toast in the middle of the window rises and sinks by this much:
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `43 rows checked`:
+file, then `44 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"
