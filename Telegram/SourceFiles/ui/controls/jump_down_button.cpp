@@ -82,6 +82,7 @@ void JumpDownButton::setUnreadCount(int unreadCount) {
 		const auto appears = (unreadCount > 0) && (_unreadCount <= 0);
 		_unreadCount = unreadCount;
 		if (appears && AdvancedMotion() && !isHidden()) {
+			_badgeShown.stop();
 			_badgeShown.start(
 				[=] { update(); },
 				0.,

@@ -158,7 +158,11 @@ void SubTabs::setActive(int index) {
 		return;
 	}
 	const auto count = int(_buttons.size());
-	if (AdvancedMotion() && was >= 0 && was < count && index >= 0) {
+	if (AdvancedMotion()
+		&& !isHidden()
+		&& was >= 0
+		&& was < count
+		&& index >= 0) {
 		const auto old = pillRect(was);
 		_glide.start(_glide.rect(old).value_or(old), pillRect(index));
 	} else {
