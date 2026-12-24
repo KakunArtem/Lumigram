@@ -184,22 +184,30 @@ private:
 	auto p = QPainter(&result);
 
 	const auto column = st::filterLinkPreviewColumn;
-	p.fillRect(0, 0, column, size, st::sideBarBg);
+	const auto soft = Material::SoftPanels();
+	const auto &columnBg = (soft || Material::Active())
+		? st::dialogsBg
+		: st::sideBarBg;
+	p.fillRect(0, 0, column, size, columnBg);
 	p.fillRect(column, 0, size - column, size, st::emojiPanCategories);
 
-	const auto &st = st::windowFiltersButton;
+	const auto &st = soft
+		? st::windowFiltersButtonSoftPanels
+		: st::windowFiltersButton;
 	const auto skip = st.style.font->spacew;
 	const auto available = column - 2 * skip;
-	const auto &allIcon = Material::SoftPanels()
-		? st::foldersLineAll
-		: st::foldersAll;
+	const auto &allIcon = soft ? st::foldersLineAll : st::foldersAll;
+	const auto &allIconFg = soft ? st::menuIconFg : st::sideBarIconFg;
+	const auto &myIconFg = soft
+		? st::windowActiveTextFg
+		: st::sideBarIconFgActive;
 	const auto iconWidth = allIcon.width();
 	const auto iconHeight = allIcon.height();
 	const auto iconLeft = (column - iconWidth) / 2;
 	const auto allIconTop = st::filterLinkPreviewAllBottom - iconHeight;
-	allIcon.paint(p, iconLeft, allIconTop, size);
+	allIcon.paint(p, iconLeft, allIconTop, size, allIconFg->c);
 	const auto myIconTop = st::filterLinkPreviewMyBottom - iconHeight;
-	icon->paint(p, iconLeft, myIconTop, size);
+	icon->paint(p, iconLeft, myIconTop, size, myIconFg->c);
 
 	const auto fillName = [=](const TextWithEntities &text) {
 		state->string = Ui::Text::String(
@@ -263,7 +271,7 @@ private:
 		const auto badgeTop = st::filterLinkPreviewBadgeTop;
 
 		const auto add = st::lineWidth;
-		auto pen = st.textBg->p;
+		auto pen = columnBg->p;
 		pen.setWidthF(add * 2.);
 		p.setPen(pen);
 		p.setBrush(st.badgeBg);
