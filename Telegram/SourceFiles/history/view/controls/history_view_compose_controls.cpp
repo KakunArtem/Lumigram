@@ -131,6 +131,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/painter.h"
 #include "ui/power_saving.h"
 #include "ui/ui_material_bars.h"
+#include "ui/effects/soft_motion.h"
 #include "ui/ui_utility.h"
 #include "webrtc/webrtc_environment.h"
 #include "window/window_adaptive.h"
@@ -162,6 +163,7 @@ constexpr auto kMouseEvents = {
 	QEvent::MouseButtonRelease
 };
 constexpr auto kRefreshSlowmodeLabelTimeout = crl::time(200);
+constexpr auto kHeaderSlideDuration = crl::time(150);
 constexpr auto kMaxStarSendEffects = 4;
 constexpr auto kMaxStarEffects = 4;
 constexpr auto kStarEffectDuration = 2 * crl::time(1000);
@@ -3235,6 +3237,20 @@ void ComposeControls::init() {
 
 	_header->visibleChanged(
 	) | rpl::on_next([=](bool shown) {
+		const auto displayed = _header->isDisplayed();
+		if (_headerDisplayed != displayed) {
+			_headerDisplayed = displayed;
+			if (Ui::AdvancedMotion() && _wrap->isVisible()) {
+				_headerShownAnimation.start(
+					[=] { updateHeight(); },
+					_headerShownAnimation.value(displayed ? 0. : 1.),
+					displayed ? 1. : 0.,
+					kHeaderSlideDuration,
+					anim::easeOutCubic);
+			} else {
+				_headerShownAnimation.stop();
+			}
+		}
 		updateHeight();
 		if (shown) {
 			raisePanels();
@@ -5501,10 +5517,14 @@ void ComposeControls::updateControlsGeometry(QSize size) {
 		_fieldDisabled->moveToLeft(left, fieldTop);
 	}
 
-	_header->resizeToWidth(size.width());
-	_header->moveToLeft(
+	const auto headerHeight = _headerShownAnimation.animating()
+		? headerShownHeight()
+		: st::historyReplyHeight;
+	_header->setGeometry(
 		0,
-		fieldTop - _st.padding.top() - _header->height());
+		fieldTop - _st.padding.top() - headerHeight,
+		size.width(),
+		headerHeight);
 
 	auto right = 0;
 	if (_starsReaction) {
@@ -6338,8 +6358,15 @@ int ComposeControls::composeFieldHeight() const {
 		: _field->height();
 }
 
+int ComposeControls::headerShownHeight() const {
+	return anim::interpolate(
+		0,
+		st::historyReplyHeight,
+		_headerShownAnimation.value(_header->isDisplayed() ? 1. : 0.));
+}
+
 void ComposeControls::updateHeight() {
-	const auto height = (_header->isDisplayed() ? _header->height() : 0)
+	const auto height = headerShownHeight()
 		+ _st.padding.top()
 		+ composeFieldHeight()
 		+ _st.padding.bottom();

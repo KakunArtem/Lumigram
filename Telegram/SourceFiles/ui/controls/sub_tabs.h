@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "ui/effects/animations.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_selection_glide.h"
 
 namespace style {
 struct SubTabs;
@@ -95,6 +96,7 @@ private:
 	void setSelected(int index);
 	void setActive(int index);
 	[[nodiscard]] QPoint scroll() const;
+	[[nodiscard]] QRect pillRect(int index) const;
 	void shakeTransform(QPainter &p, int index, QPoint position, crl::time now) const;
 	[[nodiscard]] bool isIndexPinned(int index) const;
 
@@ -130,6 +132,7 @@ private:
 	int _active = -1;
 	bool _centered = false;
 	bool _reorderEnable = false;
+	SelectionGlide _glide;
 	Ui::Animations::Basic _shakeAnimation;
 	struct PinnedInterval {
 		int from = 0;

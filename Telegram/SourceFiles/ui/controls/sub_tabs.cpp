@@ -28,7 +28,8 @@ SubTabs::SubTabs(
 	Text::MarkedContext context)
 : RpWidget(parent)
 , _st(st)
-, _centered(options.centered) {
+, _centered(options.centered)
+, _glide([=] { update(); }) {
 	setMouseTracking(true);
 	_reorderScrollAnimation.init([this] { updateScrollCallback(); });
 	setTabs(std::move(tabs), context);
@@ -43,6 +44,7 @@ void SubTabs::setTabs(
 	auto x = st::giftBoxTabsMargin.left();
 	auto y = st::giftBoxTabsMargin.top();
 
+	_glide.stop();
 	setSelected(-1);
 	_buttons.resize(tabs.size());
 	const auto padding = st::giftBoxTabPadding;
@@ -154,6 +156,13 @@ void SubTabs::setActive(int index) {
 	const auto was = _active;
 	if (was == index) {
 		return;
+	}
+	const auto count = int(_buttons.size());
+	if (AdvancedMotion() && was >= 0 && was < count && index >= 0) {
+		const auto old = pillRect(was);
+		_glide.start(_glide.rect(old).value_or(old), pillRect(index));
+	} else {
+		_glide.stop();
 	}
 	if (was >= 0 && was < _buttons.size()) {
 		_buttons[was].active = false;
@@ -335,6 +344,15 @@ void SubTabs::paintEvent(QPaintEvent *e) {
 	const auto shift = -scroll();
 	const auto now = crl::now();
 	const auto hasShake = _shakeAnimation.animating();
+	const auto gliding = (_active >= 0 && _active < _buttons.size())
+		? _glide.rect(pillRect(_active))
+		: std::nullopt;
+	if (gliding) {
+		p.setBrush(st::giftBoxTabBgActive);
+		p.setPen(Qt::NoPen);
+		const auto radius = gliding->height() / 2.;
+		p.drawRoundedRect(gliding->translated(shift), radius, radius);
+	}
 	for (auto i = 0; i < _buttons.size(); ++i) {
 		const auto &button = _buttons[i];
 		const auto geometry = button.geometry.translated(shift);
@@ -347,10 +365,12 @@ void SubTabs::paintEvent(QPaintEvent *e) {
 			base::SafeRound(button.shift),
 			0);
 		if (button.active) {
-			p.setBrush(st::giftBoxTabBgActive);
-			p.setPen(Qt::NoPen);
-			const auto radius = shiftedGeometry.height() / 2.;
-			p.drawRoundedRect(shiftedGeometry, radius, radius);
+			if (!gliding) {
+				p.setBrush(st::giftBoxTabBgActive);
+				p.setPen(Qt::NoPen);
+				const auto radius = shiftedGeometry.height() / 2.;
+				p.drawRoundedRect(shiftedGeometry, radius, radius);
+			}
 			p.setPen(st::giftBoxTabFgActive);
 		} else {
 			p.setPen(st::giftBoxTabFg);
@@ -383,12 +403,18 @@ void SubTabs::paintEvent(QPaintEvent *e) {
 
 }
 
+QRect SubTabs::pillRect(int index) const {
+	const auto &button = _buttons[index];
+	return button.geometry.translated(base::SafeRound(button.shift), 0);
+}
+
 QPoint SubTabs::scroll() const {
 	return QPoint(int(base::SafeRound(_scroll)) - _fullShift, 0);
 }
 
 void SubTabs::startReorder(int index, QPoint globalPos) {
 	cancelReorder();
+	_glide.stop();
 	_reorderIndex = index;
 	_reorderStart = globalPos.x();
 	_reorderState = SubTabsReorderUpdate::State::Cancelled;

@@ -31,6 +31,7 @@ private:
 	const style::TwoIconButton &_st;
 
 	int _unreadCount = 0;
+	Animations::Simple _badgeShown;
 
 };
 

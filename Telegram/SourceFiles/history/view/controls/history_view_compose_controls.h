@@ -411,6 +411,7 @@ private:
 	bool updateSendAsButton(std::shared_ptr<Data::GroupCall> videoStream);
 	void updateAttachBotsMenu();
 	void updateHeight();
+	[[nodiscard]] int headerShownHeight() const;
 	void updateWrappingVisibility();
 	void updateFloatingShadow();
 	void refreshSendGiftToggle();
@@ -718,6 +719,8 @@ private:
 	mtpRequestId _inlineBotResolveRequestId = 0;
 	bool _isInlineBot = false;
 	bool _botCommandShown = false;
+	bool _headerDisplayed = false;
+	Ui::Animations::Simple _headerShownAnimation;
 	bool _likeShown = false;
 	Webrtc::RecordAvailability _recordAvailability = {};
 
