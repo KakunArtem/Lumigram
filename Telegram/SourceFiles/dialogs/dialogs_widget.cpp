@@ -3061,7 +3061,9 @@ void Widget::startSlideAnimation(
 
 	_showAnimation = std::make_unique<Window::SlideAnimation>();
 	_showAnimation->setDirection(direction);
-	_showAnimation->allowShortMove();
+	if (_layout != Layout::Child) {
+		_showAnimation->allowShortMove();
+	}
 	_showAnimation->setRepaintCallback([=] {
 		if (_shownProgressValue.current() < 1.) {
 			_shownProgressValue = _showAnimation->progress();

@@ -242,6 +242,7 @@ void SlideAnimation::start() {
 	_shortMove = _shortMove
 		&& !fromBottom
 		&& !_withFade
+		&& !_duration
 		&& Ui::Material::Active()
 		&& Ui::AdvancedMotion();
 	const auto curve = fromBottom
