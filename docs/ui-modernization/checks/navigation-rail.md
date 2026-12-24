@@ -83,6 +83,9 @@ not been seen in a real window.
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 There is no test-server account on this machine, and all of this needs a real window:
 
 - The rail in place at 64 px, and the chats list and layout around it.

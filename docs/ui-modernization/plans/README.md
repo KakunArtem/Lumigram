@@ -113,3 +113,5 @@ and follow the same ground rules.
 | 6 | V4 Branded surfaces | [2026-12-23-polish-branded-surfaces.md](2026-12-23-polish-branded-surfaces.md) |
 | 7 | V7 Rail icons | [2026-12-23-polish-rail-icons.md](2026-12-23-polish-rail-icons.md) |
 | 8 | V5 Ambient color | [2026-12-24-polish-ambient-color.md](2026-12-24-polish-ambient-color.md) |
+| 9 | V8 Buttons, second round | [2026-12-24-polish-buttons-second.md](2026-12-24-polish-buttons-second.md) |
+| 10 | Newer screens without solid blocks | [2026-12-24-polish-newer-screens.md](2026-12-24-polish-newer-screens.md) |

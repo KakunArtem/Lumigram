@@ -74,6 +74,9 @@ tried with the redesign on.
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 These need a real window, and most need a signed-in session:
 
 - Task 3 Step 1: each icon group at rest and on hover, measured over the test

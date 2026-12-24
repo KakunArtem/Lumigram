@@ -577,6 +577,8 @@ behavior unchanged.
 | `Ui::SetSoftButtonRadius(int)`, `Ui::ButtonRadius(int styleRadius, int height)`: the corner of every `RoundButton` whose style sets none, never more than half its height | `Window::SoftPanels::RefreshSoftControls()`, from `SoftPanels()`, with `softPanelsButtonRadius` | V8 |
 | `Ui::SetSoftButtonTint(resolver)`, `Ui::TintForButton(const QColor &label)`, `RoundButton::setSoftTinted(bool)`: a tint and a readable label for a box's first button, at least `softButtonMinWidth` wide | the same place; `BoxLayerWidget` marks the button | V8 |
 | Style fields `RoundButton.minWidth` and `FlatButton.capsuleHeight`, `capsulePadding`, all 0 upstream | the parallel sign-in, lock and compose styles, chosen under `SoftPanels()` | V8 |
+| `Ui::SetSoftBoxButtonHeight(int)`, `Ui::BoxButtonHeight(int styleHeight)`, `RoundButton::setBoxButton(bool)`: the largest height of a button at the bottom of a box. `Ui::ButtonRadius` also raises an old 6 or 8 px corner to the soft one | `Window::SoftPanels::RefreshSoftControls()`, with `softPanelsBoxButtonHeight`; `BoxLayerWidget` marks its buttons | V8, [second round](plans/2026-12-24-polish-buttons-second.md) |
+| No setter: `Ui::ControlFill` gives the section bars of a search (`searchedBarBg`) the hover color under `SoftControls()` | startup, from `SoftPanels()` | [Newer screens](plans/2026-12-24-polish-newer-screens.md) |
 | No setter: `SlideWrap` opens and closes on `anim::easeOutCubic` in place of `anim::linear` when `Ui::SoftControls()` is set | startup, from `SoftPanels()` | V3 |
 
 ### Settings and switches

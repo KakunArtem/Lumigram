@@ -130,9 +130,10 @@ Earlier documents the workstream plans also read:
 - 2026-12-23: for V7, line icons of 2 px (1A), with the open folder filled
   (2A), under Soft Panels only.
 - 2026-12-24: "implement all parts" and "run all other parts of the plan
-  also", without questions, for the night. Taken as the go for V5 and for the
-  [second round of buttons](plans/2026-12-24-polish-buttons-second.md). The
-  look of both is still the user's to judge.
+  also", without questions, for the night. Taken as the go for V5, the
+  [second round of buttons](plans/2026-12-24-polish-buttons-second.md) and
+  [newer screens](plans/2026-12-24-polish-newer-screens.md). The look of all
+  three is still the user's to judge.
 
 ### Open, with what this plan assumes
 
@@ -437,6 +438,8 @@ the component plans and adds:
 | V4 | Branded surfaces | [plan](plans/2026-12-23-polish-branded-surfaces.md) | [reference](polish-references/v4-branded-surfaces/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-branded-surfaces.md); approved by the user on 2026-12-23 |
 | V7 | Rail icons | [plan](plans/2026-12-23-polish-rail-icons.md) | [choices](polish-references/v7-icons/choice-weight.png) | 2 / 2 | Done: built with 1A and 2A, reviewed and [checked](checks/polish-rail-icons.md); approved by the user on 2026-12-23 |
 | V5 | Ambient color | [plan](plans/2026-12-24-polish-ambient-color.md) | [reference](polish-references/v5-ambient-color/README.md) | 4 / 4 | Built, reviewed and [checked](checks/polish-ambient-color.md); waits for the user's look |
+| V8 | Buttons, second round | [plan](plans/2026-12-24-polish-buttons-second.md) | [reference](polish-references/v8-buttons/README.md) | 3 / 4 | Built, reviewed and [checked](checks/polish-buttons-second.md); waits for the user's look |
+| - | Newer screens without solid blocks | [plan](plans/2026-12-24-polish-newer-screens.md) | None: the look of the panels beside them | 3 / 3 | Built, reviewed and [checked](checks/polish-newer-screens.md); waits for the user's look |
 
 Update a row when its plan is written and whenever one of its tasks commits.
 When the user answers an open decision, move it to "Confirmed by the user"

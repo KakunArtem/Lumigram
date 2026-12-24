@@ -105,6 +105,9 @@ theme with Soft Panels and material on. They show no opaque patches in these sta
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 There is no test-server account on this machine, and these need a real window:
 
 - Other settings pages and the info pane. Scrolling a long peer list: the overlay

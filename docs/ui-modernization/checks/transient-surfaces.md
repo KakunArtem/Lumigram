@@ -106,6 +106,9 @@ does not build them. Their shapes have not been painted by any test.
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 There is no test-server account on this machine, and all of this needs a real window:
 
 - The emoji, sticker and GIF panel: corners, border, show and hide animation, switching

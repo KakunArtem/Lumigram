@@ -152,6 +152,7 @@ the app's own label colors. Found in the captures: the greyer day tint above.
 
 ## What is left
 
+The [second round](polish-buttons-second.md) built part of this list.
 This is where the next button plan starts. Taken from the style files with
 inheritance resolved.
 

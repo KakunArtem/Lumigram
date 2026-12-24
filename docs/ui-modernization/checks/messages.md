@@ -74,6 +74,9 @@ over color reads weaker than the resting one.
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 There is no test-server account on this machine. All of the plan's survey needs a real
 window:
 

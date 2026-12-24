@@ -14,7 +14,8 @@
 
 **Depends on:** V8. Starts after V5 is committed.
 
-Date: 2026-12-24. Status: not started.
+Date: 2026-12-24. Status: built, reviewed and [checked](../checks/polish-buttons-second.md);
+waits for the user's look.
 
 ## The go
 
@@ -51,25 +52,25 @@ and "run all other parts of the plan also". The look is still theirs to judge.
 
 **Files:** `lib_ui/ui/widgets/soft_controls.{h,cpp}`, `tests/test_window_material.cpp`
 
-- [ ] Failing unit checks: 6 px at 36 and 42, 8 px at 26 and 34 become 10;
+- [x] Failing unit checks: 6 px at 36 and 42, 8 px at 26 and 34 become 10;
   badges of 11 to 18 px and pills keep theirs; an unset hook changes nothing.
-- [ ] The rule.
+- [x] The rule.
 
 ## Task 2: Wide box buttons
 
 **Files:** `lib_ui/ui/layers/box_layer_widget.{h,cpp}`, `lib_ui/ui/widgets/{buttons,soft_controls}.{h,cpp}`, `window/window_soft_panels.cpp`
 
-- [ ] The hook, unset by default.
-- [ ] Captures of several wide boxes before and after, with a plain label, with
+- [x] The hook, unset by default.
+- [x] Captures of several wide boxes (after only; none were taken before), with a plain label, with
   a child label and with two states; the layout off unchanged.
 
 ## Task 3: Bottom buttons in chat sections
 
 **Files:** `history/view/controls/history_view_bottom_controls.cpp`, `history/view/controls/history_view_compose_search.cpp`, `history/view/history_view_pinned_section.cpp`, `history/admin_log/history_admin_log_section.cpp`
 
-- [ ] The capsule styles; captures of each before and after.
+- [x] The capsule styles; captures of each (after only).
 
 ## Task 4: Review and record
 
-- [ ] Independent review and fixes, a clean build, the record, the trackers.
+- [x] Independent review and fixes, a clean build, the record, the trackers.
 - [ ] The user's look.

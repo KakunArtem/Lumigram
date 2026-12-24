@@ -104,6 +104,12 @@ Windows 11 as the design target.
   and start screens, with a setting to turn them off. Built from the
   [V5 plan](plans/2026-12-24-polish-ambient-color.md)
   ([checks](checks/polish-ambient-color.md)); the user has not judged it yet.
+- Second round of buttons and newer screens (2026-12-24): 36 px wide box
+  buttons, the floating strip under topics, pinned messages, the admin log and
+  search, and News and search panels without solid blocks. Built from
+  [two](plans/2026-12-24-polish-buttons-second.md)
+  [plans](plans/2026-12-24-polish-newer-screens.md); the user has not judged
+  them yet.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

@@ -66,6 +66,10 @@ for additional opaque paint owners. The disposable scenario is excluded.
 | `test/test_window_exposure.cpp` | Two opaque fixture assignments | Test | Stays opaque to test exposure |
 | `tests/test_window_material.cpp` | Four helper assertions | Test | Verifies C4 policy; no product owner |
 
+Added on 2026-12-24: News, the search panels and the moving pictures of the chat
+list, which came later or were missed here, are listed in the
+[newer screens record](polish-newer-screens.md).
+
 ## Other paint owners in these regions
 
 The grep inventory is not an inventory of every solid fill:

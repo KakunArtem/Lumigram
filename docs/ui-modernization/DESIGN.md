@@ -39,7 +39,9 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 | `18px` | `shareSoftSearchRadius` | `SourceFiles/boxes/share_box.style` | Search field of the share and forward boxes |
 
 - **Buttons:** `softPanelsButtonRadius` is never more than half a button's
-  height, and a button style that sets its own `radius` keeps it. The 32 px
+  height. A style's own `radius` of 6 or 8 px is raised to it; a smaller one or
+  a full pill stays. A button at the bottom of a box is at most 36 px high
+  (`softPanelsBoxButtonHeight`). The 32 px
   capsule of the conversation action uses it too, and so do the 28 px buttons
   over a conversation while messages are selected.
 - **Share box comment:** `shareSoftComment` has 18 px as its `borderRadius`,

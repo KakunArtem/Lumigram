@@ -86,6 +86,9 @@ behind the emoji icon.
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 Everything else in a real composer, in `HistoryWidget` and in a `ComposeControls`
 section:
 

@@ -124,6 +124,9 @@ bottom of the bar's row, just below the pill, where a shadow line used to mark i
 
 ## Not verified
 
+Part of this list was seen later with a made-up session; see
+[that record](made-up-session.md).
+
 There is no test-server account on this machine, so no automated check has run
 these. The screenshot is a single resting state and does not establish them.
 
