@@ -1265,7 +1265,8 @@ void ListWidget::scrollTo(
 		_delegate->listScrollTo(scrollTop);
 		return;
 	}
-	const auto transition = (type == AnimatedScroll::Full)
+	const auto transition = (type == AnimatedScroll::Full
+		&& !Ui::Material::SoftPanels())
 		? anim::sineInOut
 		: anim::easeOutCubic;
 	const auto consumed = [=] {

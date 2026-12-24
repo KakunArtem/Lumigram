@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/discrete_sliders.h"
 
 #include "ui/effects/ripple_animation.h"
+#include "ui/widgets/soft_controls.h"
 
 #include "styles/style_widgets.h"
 
@@ -237,8 +238,11 @@ void DiscreteSlider::setSelectedSection(int index) {
 		const auto to = getFinalActiveRange();
 		const auto duration = getAnimationDuration();
 		const auto updater = [this] { update(); };
-		_a_left.start(updater, from.left, to.left, duration);
-		_a_width.start(updater, from.width, to.width, duration);
+		const auto curve = SoftControls()
+			? anim::easeOutCubic
+			: anim::linear;
+		_a_left.start(updater, from.left, to.left, duration, curve);
+		_a_width.start(updater, from.width, to.width, duration, curve);
 		_callbackAfterMs = crl::now() + duration;
 	}
 }

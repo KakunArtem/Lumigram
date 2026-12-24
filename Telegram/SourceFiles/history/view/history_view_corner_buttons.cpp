@@ -469,7 +469,10 @@ void CornerButtons::updateVisibility(Type type, bool shown) {
 			[=] { updatePositions(); },
 			shown ? 0. : 1.,
 			shown ? 1. : 0.,
-			st::historyToDownDuration);
+			st::historyToDownDuration,
+			(Ui::Material::SoftPanels()
+				? anim::easeOutCubic
+				: anim::linear));
 	}
 }
 

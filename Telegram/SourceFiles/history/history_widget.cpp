@@ -2040,7 +2040,7 @@ void HistoryWidget::animatedScrollToY(
 		relativeFrom,
 		relativeTo,
 		st::slideDuration,
-		anim::sineInOut);
+		Ui::Material::SoftPanels() ? anim::easeOutCubic : anim::sineInOut);
 }
 
 void HistoryWidget::scrollToAnimationCallback(
