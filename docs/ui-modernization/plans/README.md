@@ -127,7 +127,7 @@ written just before its workstream starts.
 | --- | --- | --- |
 | 1 | A0 Baseline measurement | [2026-12-24-animation-baseline.md](2026-12-24-animation-baseline.md) |
 | 2 | A1 Switch and shared helpers | [2026-12-24-animation-switch.md](2026-12-24-animation-switch.md) |
-| 3 | A2 Pacing | Not written |
+| 3 | A2 Pacing | [2026-12-24-animation-pacing.md](2026-12-24-animation-pacing.md) |
 | 4 | A3 Small new movement | Not written |
 | 5 | A4 Larger transitions | Not written |
 | 6 | P1 Prototype: menu items | Not written |

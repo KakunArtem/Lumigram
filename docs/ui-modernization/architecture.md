@@ -61,7 +61,8 @@ None is open. The last one, the composer's drop shadow, was answered on
 [depth and edges plan](plans/2026-12-23-polish-depth-edges.md).
 
 The [visual polish plan](polish-plan.md) keeps its own tracking table and its
-own list of open decisions for the work that follows C1 to C19.
+own list of open decisions for the work that follows C1 to C19. So does the
+[animation plan](animation-plan.md), which follows the polish plan.
 
 ## After the plans
 
@@ -592,6 +593,7 @@ behavior unchanged.
 | `Ui::SetSoftBoxButtonHeight(int)`, `Ui::BoxButtonHeight(int styleHeight)`, `RoundButton::setBoxButton(bool)`: the largest height of a button at the bottom of a box. `Ui::ButtonRadius` also raises an old 6 or 8 px corner to the soft one | `Window::SoftPanels::RefreshSoftControls()`, with `softPanelsBoxButtonHeight`; `BoxLayerWidget` marks its buttons | V8, [second round](plans/2026-12-24-polish-buttons-second.md) |
 | No setter: `Ui::ControlFill` gives the section bars of a search (`searchedBarBg`) the hover color under `SoftControls()` | startup, from `SoftPanels()` | [Newer screens](plans/2026-12-24-polish-newer-screens.md) |
 | No setter: `SlideWrap` opens and closes on `anim::easeOutCubic` in place of `anim::linear` when `Ui::SoftControls()` is set | startup, from `SoftPanels()` | V3 |
+| `Ui::SetAdvancedMotion(bool)`, `Ui::AdvancedMotion()`, `Ui::AdvancedMotionValue()`: the one answer new movement asks, false until set. The same new file, `ui/effects/soft_motion`, holds `Ui::SpringValue`, `Ui::SpringStep` and `Ui::Spring`; nothing upstream reads them | `Window::Motion`, from the `advanced_animations` pref, `SoftPanels()`, `anim::Disabled()` and Windows' "Animation effects", again on every change of the last two | [A1](plans/2026-12-24-animation-switch.md) |
 
 ### Settings and switches
 
@@ -604,9 +606,11 @@ behavior unchanged.
 | `window_ambient_color`, "Soft color in panels and lock screen" | KV pref, Chat settings, only with the Soft Panels layout | On | Live | V5 |
 | `window_material_transparency`, "Window transparency" | KV pref holding 0 to 100, slider in Chat settings, only when `Capable()` | 50 | Live | Added 2026-11-14 after the plans; see [Material fills](#material-fills-c3) |
 | `app_icon`, "App icon" | KV pref holding the icon's family and colour, such as `spark_lime`; a grid of 20 icons in Chat settings, Windows only | Unset, which is Default (J4) | Live for the window and tray; Start menu, desktop and pinned taskbar shortcuts follow in the background and are rechecked on each start while an icon other than Default is chosen | Added 2026-11-29 after the plans; `Window::AppIcons()` lists the icons |
+| `advanced_animations`, "Advanced animations" | KV pref, a switch in Settings > Advanced > Battery and Animations, only with the Soft Panels layout. Locked while "Interface animations" is unchecked or a battery saving mode forces animations off | On | Live, on Save | [A1](plans/2026-12-24-animation-switch.md). Read only through `Ui::AdvancedMotion()`, which is also false with the layout off, with animations off and with Windows' "Animation effects" off |
 
 The two old options stay registered but unlisted, so a value stored by an
-older build is read once into the new pref. These six prefs survive
+older build is read once into the new pref. Every pref of this table except
+`window_ambient_color`, seven in all, survives
 `Settings::resetOnLastLogout`, which clears every other pref when the last
 account logs out, and on every start of a profile with no account.
 

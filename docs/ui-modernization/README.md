@@ -125,7 +125,8 @@ Windows 11 as the design target.
   another, without waiting for approvals, while away. The
   [baseline](checks/animation-baseline.md) was measured in a Debug build,
   because the Release dependencies are not built; rebuilding them is the
-  user's decision.
+  user's decision. The "Advanced animations" switch is
+  [built](checks/animation-switch.md); its look waits for the user.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

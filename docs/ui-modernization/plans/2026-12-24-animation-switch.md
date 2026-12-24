@@ -14,8 +14,10 @@
 
 **Depends on:** nothing. It does not wait for the [baseline](2026-12-24-animation-baseline.md).
 
-Date: 2026-12-24. Status: written and started the same day; the user asked
-for the plans to be built one after another without waiting for approval.
+Date: 2026-12-24. Status: done the same day ([record](../checks/animation-switch.md));
+the look waits for the user. The user asked for the plans to be built one
+after another without waiting for approval. What changed while building is
+in the record.
 Written against tdesktop `9eb14c0e8c` and `lib_ui` `2abcc7fd`.
 
 ## Decisions this plan builds on

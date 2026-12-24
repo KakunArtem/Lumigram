@@ -137,6 +137,36 @@ at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
 | `18px` | `softPanelsEmptyLetterSkip` | `SourceFiles/chat_helpers/chat_helpers.style` | Between the letter and its label |
 | `margins(16px, 6px, 16px, 7px)` | `softPanelsEmptyLabelPadding` | `SourceFiles/window/window_soft_panels.style` | Around that label on the see-through panel |
 
+## Motion
+
+How things move. Built by the [motion plan](plans/2026-12-23-polish-motion.md)
+and the [switch plan](plans/2026-12-24-animation-switch.md); the
+[animation plan](animation-plan.md) adds the rest.
+
+There are three levels, and one question decides between the last two:
+
+| Level | When | What moves |
+| --- | --- | --- |
+| Off | "Interface animations" is unchecked, or a battery saving mode is on | Nothing |
+| Standard | Animations are on and `Ui::AdvancedMotion()` is false | What moved before the animation plan |
+| Advanced | `Ui::AdvancedMotion()` is true: the "Advanced animations" switch is on, the Soft Panels layout is on, animations are on and Windows' "Animation effects" are on | Standard plus the animation plan's new movement |
+
+New movement asks `Ui::AdvancedMotion()` (`lib_ui/ui/effects/soft_motion.h`)
+and nothing else. When the answer is false it shows its end state at once.
+
+Durations are constants in code, not style values, so the
+[check](#checking-this-list) does not cover this table.
+
+| Value | Constant | File | Used for |
+| --- | --- | --- | --- |
+| 180 ms, `anim::easeOutCubic` | `kGlideDuration` | `SourceFiles/ui/ui_selection_glide.cpp` | The highlight of the open chat and folder gliding to the next one |
+| 20 ms | `kMaxStep` | the same file | The most one late frame counts for in a glide |
+| 150 ms, `anim::easeOutCubic` | `slideWrapDuration` in `lib_ui/ui/basic.style` | `lib_ui/ui/wrap/slide_wrap.cpp` | Bars and sections that slide open or closed; the curve is linear with the layout off |
+| 28 radians a second, critically damped | `Ui::kSpringResponse` | `lib_ui/ui/effects/soft_motion.h` | `Ui::Spring`: movement that can be given a new target on the way. It never passes its target |
+| 20 ms | `kSpringMaxStep` | `lib_ui/ui/effects/soft_motion.cpp` | The most one late frame counts for in a spring |
+| 1000 ms | `kSpringMaxDuration` | the same file | A spring lands on its target after this long at the latest |
+| 0.5 | `Ui::Spring`'s `precision` | `lib_ui/ui/effects/soft_motion.h` | How close, in the spring's own unit (a pixel), counts as arrived |
+
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
