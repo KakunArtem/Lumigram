@@ -398,8 +398,8 @@ the polish plan's
 | A0 | Baseline measurement | [plan](plans/2026-12-24-animation-baseline.md) | [Performance rules](research-animation.md#performance-rules) | 3 / 4 | Measured in a Debug build on 2026-12-24 ([record](checks/animation-baseline.md)). Blocked on the user for the rest: a Release build cannot link until the Release dependencies are built, so the budget stays the provisional 4 ms and the timer question stays open |
 | A1 | Switch and shared helpers | [plan](plans/2026-12-24-animation-switch.md) | [The toggle](research-animation.md#the-toggle) | 3 / 3 | Built and checked on 2026-12-24 ([record](checks/animation-switch.md)). The look waits for the user |
 | A2 | Pacing | [plan](plans/2026-12-24-animation-pacing.md) | [Group 1](animation-references/README.md#cards) | 4 / 4 | Built and checked on 2026-12-24 ([record](checks/animation-pacing.md)). The feel waits for the user |
-| A3 | Small new movement | [plan](plans/2026-12-24-animation-small.md) | [Group 2](animation-references/README.md#cards) | 0 / 5 | Started on 2026-12-24 |
-| A4 | Larger transitions | Not written | [Group 3](animation-references/README.md#cards) | 0 | Not started |
+| A3 | Small new movement | [plan](plans/2026-12-24-animation-small.md) | [Group 2](animation-references/README.md#cards) | 5 / 5 | Built and checked on 2026-12-24 ([record](checks/animation-small.md)). Unread badges in the chat list and the other kinds of pill were left out, with reasons in the plan. The look waits for the user |
+| A4 | Larger transitions | [plan](plans/2026-12-24-animation-larger.md) | [Group 3](animation-references/README.md#cards) | 0 / 4 | Started on 2026-12-24 |
 | P1 | Prototype: menu items | Not written | [Group 4](animation-references/README.md#cards) | 0 | Not started |
 | P2 | Prototype: photo into the viewer | Not written | [Group 4](animation-references/README.md#cards) | 0 | Not started |
 | P3 | Prototype: wheel scrolling | Not written | [Group 4](animation-references/README.md#cards) | 0 | Not started |

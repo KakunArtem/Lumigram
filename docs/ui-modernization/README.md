@@ -128,7 +128,10 @@ Windows 11 as the design target.
   user's decision. The "Advanced animations" switch is
   [built](checks/animation-switch.md); its look waits for the user. The
   [pacing](checks/animation-pacing.md) of tabs, toasts, dialogs and jumps
-  is built too; its feel waits for the user.
+  is built too; its feel waits for the user. So is the
+  [small new movement](checks/animation-small.md): the highlight on a
+  spring, gliding small tabs, press feedback, the jump counter and the
+  sliding reply strip.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

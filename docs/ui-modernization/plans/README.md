@@ -129,7 +129,7 @@ written just before its workstream starts.
 | 2 | A1 Switch and shared helpers | [2026-12-24-animation-switch.md](2026-12-24-animation-switch.md) |
 | 3 | A2 Pacing | [2026-12-24-animation-pacing.md](2026-12-24-animation-pacing.md) |
 | 4 | A3 Small new movement | [2026-12-24-animation-small.md](2026-12-24-animation-small.md) |
-| 5 | A4 Larger transitions | Not written |
+| 5 | A4 Larger transitions | [2026-12-24-animation-larger.md](2026-12-24-animation-larger.md) |
 | 6 | P1 Prototype: menu items | Not written |
 | 7 | P2 Prototype: photo into the viewer | Not written |
 | 8 | P3 Prototype: wheel scrolling | Not written |

@@ -140,8 +140,9 @@ at least 4.95:1. With no chat open the letter takes the theme's color at 0.22.
 ## Motion
 
 How things move. Built by the [motion plan](plans/2026-12-23-polish-motion.md)
-the [switch plan](plans/2026-12-24-animation-switch.md) and the
-[pacing plan](plans/2026-12-24-animation-pacing.md); the
+the [switch plan](plans/2026-12-24-animation-switch.md), the
+[pacing plan](plans/2026-12-24-animation-pacing.md) and the
+[small movement plan](plans/2026-12-24-animation-small.md); the
 [animation plan](animation-plan.md) adds the rest.
 
 There are three levels, and one question decides between the last two:
@@ -163,6 +164,10 @@ Durations are constants in code, not style values, so the
 | 180 ms, `anim::easeOutCubic` | `kGlideDuration` | `SourceFiles/ui/ui_selection_glide.cpp` | The highlight of the open chat and folder gliding to the next one |
 | 20 ms | `kMaxStep` | the same file | The most one late frame counts for in a glide |
 | 150 ms, `anim::easeOutCubic` | `slideWrapDuration` in `lib_ui/ui/basic.style` | `lib_ui/ui/wrap/slide_wrap.cpp` | Bars and sections that slide open or closed; the curve is linear with the layout off |
+| The same spring, 0.5 px, 1000 ms at most | `kSpringPrecision`, `kSpringMaxDuration` | the same file | The highlight with Advanced on: a second click turns it without losing its speed |
+| 0.97, 120 ms, `anim::easeOutCubic` | `kPressScale`, `kPressDuration` | `lib_ui/ui/widgets/buttons.cpp` | A pill button (`FlatButton` with a capsule) while held. Advanced only |
+| 0.8, 150 ms, `anim::easeOutCubic` | `kBadgeScale`, `kBadgeDuration` | `SourceFiles/ui/controls/jump_down_button.cpp` | The jump button's counter appearing. Advanced only |
+| 150 ms, `anim::easeOutCubic` | `kHeaderSlideDuration` | `SourceFiles/history/view/controls/history_view_compose_controls.cpp` | The strip above the message field opening and closing. Advanced only |
 | 28 radians a second, critically damped | `Ui::kSpringResponse` | `lib_ui/ui/effects/soft_motion.h` | `Ui::Spring`: movement that can be given a new target on the way. It never passes its target |
 | 20 ms | `kSpringMaxStep` | `lib_ui/ui/effects/soft_motion.cpp` | The most one late frame counts for in a spring |
 | 1000 ms | `kSpringMaxDuration` | the same file | A spring lands on its target after this long at the latest |

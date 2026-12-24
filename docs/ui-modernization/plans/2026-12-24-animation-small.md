@@ -14,7 +14,7 @@
 
 **Depends on:** [A1](2026-12-24-animation-switch.md) and [A2](2026-12-24-animation-pacing.md).
 
-Date: 2026-12-24. Status: written and started the same day; the user asked
+Date: 2026-12-24. Status: done the same day ([record](../checks/animation-small.md)); the user asked
 for the plans to be built one after another without waiting for approval.
 
 ## What the user will see
