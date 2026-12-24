@@ -10,8 +10,10 @@
 
 **Spec:** the [animation research](research-animation.md) and the [try-it page](animation-references/README.md), whose 16 cards are the candidates.
 
-Date: 2026-12-24. Status: proposed; nothing is built. The user chose what to
-plan (see [Decisions](#decisions)). The order, the technical approaches and
+Date: 2026-12-24. Status: every workstream was built and checked the same
+day, see [Tracking](#tracking); nothing is pushed, and the look and feel
+wait for the user. The user chose what to plan (see
+[Decisions](#decisions)). The order, the technical approaches and
 every "plan assumes" entry are this plan's proposals. The earlier
 [architecture](architecture.md) and [polish plan](polish-plan.md) stay in
 force; this plan adds to them.
@@ -402,7 +404,7 @@ the polish plan's
 | A4 | Larger transitions | [plan](plans/2026-12-24-animation-larger.md) | [Group 3](animation-references/README.md#cards) | 4 / 4 | Built, checked and reviewed on 2026-12-24 ([record](checks/animation-larger.md)). The dialog scale and the chat move stayed; the screen change stayed only for a translucent chat surface, by the cost. The look waits for the user |
 | P1 | Prototype: menu items | [plan](plans/2026-12-24-animation-menu-fade.md) | [Group 4](animation-references/README.md#cards) | 2 / 2 | Built and checked on 2026-12-24 ([record](decisions/menu-item-fade.md)): it works and costs nothing; no-go by default until the user has tried it behind the experimental option "Fade menu items in" |
 | P2 | Prototype: photo into the viewer | [plan](plans/2026-12-24-animation-viewer-open.md) | [Group 4](animation-references/README.md#cards) | 2 / 2 | Built and checked on 2026-12-24 ([record](decisions/viewer-open.md)): the first frame is not late and the animation runs at the display's rate on QRhi; proposed go after the user has tried it behind the experimental option "Open photos from their place" |
-| P3 | Prototype: wheel scrolling | Not written | [Group 4](animation-references/README.md#cards) | 0 | Not started |
+| P3 | Prototype: wheel scrolling | [plan](plans/2026-12-24-animation-wheel-scroll.md) | [Group 4](animation-references/README.md#cards) | 2 / 2 | Built and checked on 2026-12-24 ([record](decisions/wheel-scrolling.md)): the glide is exact, but a chat repaint does not fit a 120 Hz frame in a Debug build and the first movement is later and smaller; no-go by the roadmap's rule, behind the experimental option "Smooth mouse wheel scrolling" |
 
 Update a row when its plan is written and whenever one of its tasks commits.
 When the user answers an open decision, move it to "Confirmed by the user"

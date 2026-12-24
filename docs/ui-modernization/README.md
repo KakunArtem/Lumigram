@@ -134,7 +134,12 @@ Windows 11 as the design target.
   sliding reply strip. And the
   [larger transitions](checks/animation-larger.md): dialogs that grow as
   they fade, chats sliding to their new place in the list, and, in a
-  translucent window, a screen change by a short move and a fade.
+  translucent window, a screen change by a short move and a fade. The
+  three prototypes are built behind experimental options that are off, each
+  with a record: [menu items fading in](decisions/menu-item-fade.md),
+  [a photo growing into the viewer](decisions/viewer-open.md) and
+  [smooth wheel scrolling](decisions/wheel-scrolling.md). Whether any of
+  them stays is the user's decision after trying it.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and
