@@ -324,7 +324,11 @@ InnerWidget::InnerWidget(
 	+ st::defaultDialogRow.photoSize
 	+ st::defaultDialogRow.padding.left())
 , _childListShown(std::move(childListShown))
-, _freezeTimer([=] { _shownList->unfreeze(); update(); })
+, _freezeTimer([=] {
+	_movedRowSlide.stop();
+	_shownList->unfreeze();
+	update();
+})
 , _listViews(std::make_unique<ListViews>(
 	[=] { return listViewRows(); },
 	[=](FullMsgId id, TimeId start, crl::time duration) {
@@ -1496,7 +1500,7 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 				}
 			};
 
-			const auto removedHeight = reorderingPinned
+			const auto removedHeight = (reorderingPinned || movedRow)
 				? 0
 				: _removedRowSlide.height(_shownList);
 			const auto removedTop = _removedRowSlide.top();
@@ -2489,6 +2493,9 @@ bool InnerWidget::skipChatsListFreeze() const {
 void InnerWidget::unfreezeShownList(bool updateIfWasFrozen) {
 	const auto wasFrozen = _freezeTimer.isActive();
 	_freezeTimer.cancel();
+	if (wasFrozen) {
+		_movedRowSlide.stop();
+	}
 	_shownList->unfreeze();
 	if (updateIfWasFrozen && wasFrozen) {
 		update();
@@ -4307,6 +4314,7 @@ void InnerWidget::refreshShownList() {
 	if (_shownList != list) {
 		clearPressed();
 		_selectionGlide.stop();
+		_movedRowSlide.stop();
 		_shownList->unfreeze();
 		_shownList = list;
 		_shownList->updateHeights(_narrowRatio);

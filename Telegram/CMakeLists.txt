@@ -1021,6 +1021,8 @@ PRIVATE
     dialogs/dialogs_list_views.h
     dialogs/dialogs_main_list.cpp
     dialogs/dialogs_main_list.h
+    dialogs/dialogs_moved_row_slide.cpp
+    dialogs/dialogs_moved_row_slide.h
     dialogs/dialogs_news_ad.cpp
     dialogs/dialogs_news_ad.h
     dialogs/dialogs_news_hidden_card.cpp
@@ -1038,8 +1040,6 @@ PRIVATE
     dialogs/dialogs_pinned_list.h
     dialogs/dialogs_quick_action.cpp
     dialogs/dialogs_quick_action.h
-    dialogs/dialogs_moved_row_slide.cpp
-    dialogs/dialogs_moved_row_slide.h
     dialogs/dialogs_removed_row_slide.cpp
     dialogs/dialogs_removed_row_slide.h
     dialogs/dialogs_row.cpp
