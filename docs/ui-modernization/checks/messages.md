@@ -48,9 +48,13 @@ An independent review and the captures found these, fixed before the final build
 Pass: 12 runs at 100% and 200%, day and night, with transparency, without it and with
 the layout off, 0 failures; 623 unit checks, 0 failures. Captured in a hidden window
 with a made-up session. Not seen: the topic bar, stickers, round videos and bot buttons
-in a running app. After a live theme switch the big emoji were missing in the test, also
-on a wallpaper and with the layout off; not looked into. The user approved the pills on
-2026-12-24.
+in a running app. The user approved the pills on 2026-12-24.
+
+Big emoji were missing in the captures taken right after a theme switch. That came from
+the test, not the app: their images load on the first paint, a hidden window first paints
+for the capture, and the scene had just reopened the chat. With the chat left open they
+stay through a switch both ways, and after reopening the next capture has them, with the
+layout on and off (4 runs, 0 failures).
 
 ## Changes from the plan
 
