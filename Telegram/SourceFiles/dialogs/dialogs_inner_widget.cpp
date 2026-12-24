@@ -79,6 +79,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/controls/delete_message_context_action.h"
 #include "ui/effects/ripple_animation.h"
 #include "ui/effects/skeleton_rows.h"
+#include "ui/effects/soft_motion.h"
 #include "ui/effects/thanos_effect_session.h"
 #include "ui/text/text_options.h"
 #include "ui/text/text_utilities.h"
@@ -1463,6 +1464,19 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 					reorderingRow->height(),
 				});
 			}
+			const auto movedBand = _movedRowSlide.animating()
+				? QRect(
+					0,
+					skip + _movedRowSlide.top(),
+					fullWidth,
+					_movedRowSlide.height())
+				: QRect();
+			const auto movedRow = dialogsClip.intersects(movedBand)
+				? _shownList->getRow(_movedRowSlide.key())
+				: nullptr;
+			if (movedRow) {
+				dialogsClip = dialogsClip.united(movedBand);
+			}
 			const auto skippedTop = skipTopHeight();
 			const auto paintDialog = [&](not_null<Row*> row) {
 				const auto pinned = row->index() - promoted;
@@ -1470,6 +1484,8 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 				const auto xadd = 0;
 				const auto yadd = base::in_range(pinned, 0, count)
 					? int(base::SafeRound(_pinnedRows[pinned].yadd.current()))
+					: movedRow
+					? _movedRowSlide.shift(row->key(), row->top())
 					: 0;
 				if (xadd || yadd) {
 					p.translate(xadd, yadd);
@@ -1502,6 +1518,10 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 					const auto pinnedBottom = shownHeight(promoted + _pinnedRows.size());
 					const auto pinnedTop = shownHeight(promoted);
 					p.fillRect(0, pinnedTop - skippedTop, fullWidth, pinnedBottom - pinnedTop, currentBg());
+				} else if (movedRow) {
+					p.fillRect(
+						movedBand.translated(0, -skip - skippedTop),
+						currentBg());
 				}
 
 				p.translate(0, top - skippedTop);
@@ -1514,7 +1534,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 					}
 
 					// Skip currently dragged chat to paint it above others after.
-					if (row->index() != promoted + _aboveIndex || _aboveIndex < 0) {
+					if (row != movedRow
+						&& (row->index() != promoted + _aboveIndex
+							|| _aboveIndex < 0)) {
 						paintDialog(row);
 					}
 
@@ -1533,6 +1555,10 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 					p.translate(0, reorderingRow->top() - top);
 					paintDialog(reorderingRow);
 					p.translate(0, top - reorderingRow->top());
+				} else if (movedRow) {
+					p.translate(0, movedRow->top() - top);
+					paintDialog(movedRow);
+					p.translate(0, top - movedRow->top());
 				}
 			}
 		} else {
@@ -2192,6 +2218,7 @@ void InnerWidget::startSelectionGlide(
 		const auto from = _selectionGlide.rect(wasRect).value_or(wasRect);
 		const auto to = shownRowRect(now);
 		if (visible(from) && visible(to)) {
+			_movedRowSlide.stop();
 			_selectionGlide.start(from, to);
 			return;
 		}
@@ -2200,6 +2227,15 @@ void InnerWidget::startSelectionGlide(
 		_selectionGlide.stop();
 		update();
 	}
+}
+
+void InnerWidget::repaintMovedRowSlide() {
+	_rowsScrollCache.markScrolling();
+	update(
+		0,
+		dialogsOffset() + _movedRowSlide.top(),
+		width(),
+		_movedRowSlide.height());
 }
 
 void InnerWidget::repaintSelectionGlide() {
@@ -3110,6 +3146,7 @@ void InnerWidget::checkReorderPinnedStart(QPoint localPosition) {
 void InnerWidget::startReorderPinned(QPoint localPosition) {
 	Expects(_dragging != nullptr);
 
+	_movedRowSlide.stop();
 	cancelChatPreview();
 	if (updateReorderIndexGetCount() < 2) {
 		_dragging = nullptr;
@@ -3765,6 +3802,7 @@ void InnerWidget::handleChatListEntryRefreshes() {
 		const auto entry = key.entry();
 
 		// Don't jump in chats list scroll position while dragging.
+		auto shownMoved = false;
 		if (!_dragging
 			&& (from != to)
 			&& (_state == WidgetState::Default)
@@ -3784,6 +3822,7 @@ void InnerWidget::handleChatListEntryRefreshes() {
 						&& entry->asHistory()->communityListInfo()
 							->collapsedInDialogs())))) {
 			_dialogMoved.fire({ from, to });
+			shownMoved = true;
 		}
 
 		if (event.existenceChanged) {
@@ -3815,11 +3854,28 @@ void InnerWidget::handleChatListEntryRefreshes() {
 			}
 			refresh();
 		} else if (_state == WidgetState::Default && from != to) {
-			update(
-				0,
-				std::min(from, to),
-				width(),
-				std::abs(from - to) + event.moved.height);
+			const auto top = std::min(from, to);
+			const auto height = std::abs(from - to) + event.moved.height;
+			if (shownMoved
+				&& Ui::AdvancedMotion()
+				&& !_movedRowSlide.animating()
+				&& _pinnedRows.empty()
+				&& !_rowsScrollCache.scrolling()
+				&& (top >= _visibleTop)
+				&& (top + height <= _visibleBottom)) {
+				if (_selectionGlide.animating()) {
+					_selectionGlide.stop();
+					update();
+				}
+				_movedRowSlide.start(
+					key,
+					event.moved.from,
+					event.moved.to,
+					event.moved.height);
+			} else {
+				_movedRowSlide.stop();
+			}
+			update(0, top, width(), height);
 		}
 	}, lifetime());
 }
@@ -5465,6 +5521,7 @@ void InnerWidget::editOpenedFilter() {
 }
 
 void InnerWidget::refresh(bool toTop) {
+	_movedRowSlide.stop();
 	_rowsScrollCache.clear();
 	_cachedRows.clear();
 	_activeSubItemsRow = nullptr;

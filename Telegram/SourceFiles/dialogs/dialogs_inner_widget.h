@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "dialogs/dialogs_community_rows_view.h"
 #include "dialogs/dialogs_inner_widget_accessibility.h"
 #include "dialogs/dialogs_key.h"
+#include "dialogs/dialogs_moved_row_slide.h"
 #include "dialogs/dialogs_removed_row_slide.h"
 #include "lang/lang_keys.h"
 #include "ui/effects/animations.h"
@@ -365,6 +366,7 @@ private:
 		const RowDescriptor &previous,
 		const RowDescriptor &next);
 	void repaintSelectionGlide();
+	void repaintMovedRowSlide();
 	bool isSearchResultActive(
 		not_null<FakeRow*> result,
 		const RowDescriptor &entry) const;
@@ -670,6 +672,7 @@ private:
 		_rowsScrollCache.markScrolling();
 		update(0, _visibleTop, width(), _visibleBottom - _visibleTop);
 	}};
+	MovedRowSlide _movedRowSlide{[this] { repaintMovedRowSlide(); }};
 	Ui::SelectionGlide _selectionGlide{[this] { repaintSelectionGlide(); }};
 	bool _selectedChatTypeFilter = false;
 	bool _pressedChatTypeFilter = false;
