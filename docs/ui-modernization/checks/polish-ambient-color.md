@@ -1,7 +1,7 @@
 # V5 ambient color checks
 
 Date: 2026-12-24. Built during the night on the user's word to "implement all
-parts"; the user has not looked at it yet. Plan:
+parts"; the user approved the look the same day. Plan:
 [ambient color](../plans/2026-12-24-polish-ambient-color.md). Reference:
 [V5 record](../polish-references/v5-ambient-color/README.md).
 

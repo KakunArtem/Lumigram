@@ -14,14 +14,14 @@
 
 **Depends on:** V1 and V4. `lib_ui` does not change.
 
-Date: 2026-12-24. Status: built and [checked](../checks/polish-ambient-color.md); waits for the user's look.
+Date: 2026-12-24. Status: built and [checked](../checks/polish-ambient-color.md); approved by the user on 2026-12-24.
 Written against tdesktop `d3b2f16cad`.
 
 ## The go
 
 The roadmap asked for the user's go after the prototype. On 2026-12-24, before
 the night, the user asked to continue without questions and "implement all
-parts". That is taken as the go to build. The look is still theirs to judge,
+parts". That is taken as the go to build. They approved the look later that day,
 and one setting turns all of it off.
 
 Choices made without asking, each easy to change:
@@ -113,4 +113,4 @@ Choices made without asking, each easy to change:
 - [x] Independent review and fixes.
 - [x] Clean build, `checks/polish-ambient-color.md` with pictures, the
   trackers.
-- [ ] The user's look.
+- [x] The user's look.

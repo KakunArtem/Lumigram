@@ -65,9 +65,9 @@ Windows 11 as the design target.
   After seeing them the user said they like all of the ideas, asked for the
   buttons to be softer and maybe smaller, and chose option 2 with 10 px
   corners from the buttons reference. The user then asked for a high-level
-  implementation plan with the references linked. The choices inside the
-  other references are still open; the [polish plan](polish-plan.md) lists
-  them.
+  implementation plan with the references linked. The choices they made
+  since are in the [polish plan](polish-plan.md); all of it is built and
+  approved as of 2026-12-24.
 - Shape scale (2026-12-23): the 9 px corners become 10 px. Boxes stay at 8 and
   menus at 12. The fork's radii and insets are kept as a list in
   [DESIGN.md](DESIGN.md).
@@ -103,13 +103,13 @@ Windows 11 as the design target.
   conversation and of the accent in the chat list, and a slow glow on the lock
   and start screens, with a setting to turn them off. Built from the
   [V5 plan](plans/2026-12-24-polish-ambient-color.md)
-  ([checks](checks/polish-ambient-color.md)); the user has not judged it yet.
+  ([checks](checks/polish-ambient-color.md)) and approved by the
+  user.
 - Second round of buttons and newer screens (2026-12-24): 36 px wide box
   buttons, the floating strip under topics, pinned messages, the admin log and
   search, and News and search panels without solid blocks. Built from
   [two](plans/2026-12-24-polish-buttons-second.md)
-  [plans](plans/2026-12-24-polish-newer-screens.md); the user has not judged
-  them yet.
+  [plans](plans/2026-12-24-polish-newer-screens.md) and approved by the user.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

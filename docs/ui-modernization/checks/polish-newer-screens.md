@@ -1,7 +1,7 @@
 # Newer screens checks
 
 Date: 2026-12-24. Built during the night on the user's word to
-continue without questions; the user has not judged the look yet. Plan:
+continue without questions; the user approved the look the same day. Plan:
 [newer screens without solid blocks](../plans/2026-12-24-polish-newer-screens.md).
 
 Commit: `275a8ebfc2`, with one more `lib_ui` commit pinned by it. Windows: 11 Pro,

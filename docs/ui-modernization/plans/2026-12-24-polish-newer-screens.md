@@ -11,12 +11,12 @@
 **Spec:** [the audit of opaque painting](../checks/opaque-paint-audit.md).
 
 Date: 2026-12-24. Status: built, reviewed and [checked](../checks/polish-newer-screens.md);
-waits for the user's look.
+approved by the user on 2026-12-24.
 
 ## The go
 
 On 2026-12-24 the user asked, before the night, to continue without questions
-and "run all other parts of the plan also". The look is still theirs to judge.
+and "run all other parts of the plan also". They approved the look later that day.
 
 ## What stays solid, and why
 

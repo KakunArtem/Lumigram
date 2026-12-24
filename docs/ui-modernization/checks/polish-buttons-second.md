@@ -1,7 +1,7 @@
 # Buttons, second round, checks
 
 Date: 2026-12-24. Built during the night on the user's word to
-continue without questions; the user has not judged the look yet. Plan:
+continue without questions; the user approved the look the same day. Plan:
 [buttons, second round](../plans/2026-12-24-polish-buttons-second.md).
 Reference: [V8 sheet](../polish-references/v8-buttons/README.md), option 2.
 

@@ -10,8 +10,9 @@
 
 **Spec:** the [visual polish references](polish-references/README.md): eight sheets, each with a record, a standalone HTML sheet and its screenshot. They are listed under [References](#references).
 
-Date: 2026-12-22. Status: proposal for review. The order, the technical
-approaches and every "plan assumes" entry are this plan's proposals. What
+Date: 2026-12-22. Status: every workstream is built and approved by the user,
+the last three on 2026-12-24. The order, the technical approaches and every
+"plan assumes" entry are this plan's proposals. What
 the user has decided is listed under [Decisions](#decisions). The redesign's
 earlier [roadmap](implementation-plan.md) and
 [architecture](architecture.md) stay in force; this plan adds to them.
@@ -32,10 +33,10 @@ added to the [component plans index](plans/README.md).
 | 2 | V2 | Shape scale | Small: four style literals and a token list | [Done](plans/2026-12-23-polish-shape-scale.md) |
 | 3 | V1 | Depth and edges | Medium: painting only | [Done](plans/2026-12-23-polish-depth-edges.md) |
 | 4 | V6 | Header picture | Small: one condition and a style | [Done](plans/2026-12-23-polish-header-picture.md) |
-| 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | The user picks which motions |
-| 6 | V4 | Branded surfaces | Medium: three screens | After V8; the user sets the scope |
+| 5 | V3 | Motion | Medium: one new animation, one curve, one prototype | [Done](plans/2026-12-23-polish-motion.md) |
+| 6 | V4 | Branded surfaces | Medium: three screens | [Done](plans/2026-12-23-polish-branded-surfaces.md) |
 | 7 | V7 | Rail icons | Artwork: 31 icons | [Done](plans/2026-12-23-polish-rail-icons.md) |
-| 8 | V5 | Ambient color | Medium: one tint and one slow glow | [Built](plans/2026-12-24-polish-ambient-color.md), waits for the user's look |
+| 8 | V5 | Ambient color | Medium: one tint and one slow glow | [Done](plans/2026-12-24-polish-ambient-color.md) |
 
 Reasons for the order:
 
@@ -132,8 +133,9 @@ Earlier documents the workstream plans also read:
 - 2026-12-24: "implement all parts" and "run all other parts of the plan
   also", without questions, for the night. Taken as the go for V5, the
   [second round of buttons](plans/2026-12-24-polish-buttons-second.md) and
-  [newer screens](plans/2026-12-24-polish-newer-screens.md). The look of all
-  three is still the user's to judge.
+  [newer screens](plans/2026-12-24-polish-newer-screens.md).
+- 2026-12-24: the user is happy with the look of these three and asked to mark
+  them done. The tint and the glow of V5 stay on at first.
 
 ### Open, with what this plan assumes
 
@@ -144,8 +146,6 @@ only.
 | ID | Decision | Plan assumes | Needed before |
 | --- | --- | --- | --- |
 | V6 | A heading above the chat list | No: the single row stays | Nothing; no work follows from "no" |
-| V3 | Which motions | The slide curve and the selection glide. The menu fade only after its prototype | The V3 plan is written |
-| V5 | Keep the tint and the glow as built, and on at first | Yes; one setting turns both off | V5 is called done |
 
 ## Global Constraints
 
@@ -437,9 +437,9 @@ the component plans and adds:
 | V3 | Motion | [plan](plans/2026-12-23-polish-motion.md) | [try it](polish-references/v3-motion/motion-live.html) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-motion.md); approved by the user on 2026-12-23 |
 | V4 | Branded surfaces | [plan](plans/2026-12-23-polish-branded-surfaces.md) | [reference](polish-references/v4-branded-surfaces/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-branded-surfaces.md); approved by the user on 2026-12-23 |
 | V7 | Rail icons | [plan](plans/2026-12-23-polish-rail-icons.md) | [choices](polish-references/v7-icons/choice-weight.png) | 2 / 2 | Done: built with 1A and 2A, reviewed and [checked](checks/polish-rail-icons.md); approved by the user on 2026-12-23 |
-| V5 | Ambient color | [plan](plans/2026-12-24-polish-ambient-color.md) | [reference](polish-references/v5-ambient-color/README.md) | 4 / 4 | Built, reviewed and [checked](checks/polish-ambient-color.md); waits for the user's look |
-| V8 | Buttons, second round | [plan](plans/2026-12-24-polish-buttons-second.md) | [reference](polish-references/v8-buttons/README.md) | 3 / 4 | Built, reviewed and [checked](checks/polish-buttons-second.md); waits for the user's look |
-| - | Newer screens without solid blocks | [plan](plans/2026-12-24-polish-newer-screens.md) | None: the look of the panels beside them | 3 / 3 | Built, reviewed and [checked](checks/polish-newer-screens.md); waits for the user's look |
+| V5 | Ambient color | [plan](plans/2026-12-24-polish-ambient-color.md) | [reference](polish-references/v5-ambient-color/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-ambient-color.md); approved by the user on 2026-12-24 |
+| V8 | Buttons, second round | [plan](plans/2026-12-24-polish-buttons-second.md) | [reference](polish-references/v8-buttons/README.md) | 4 / 4 | Done: built, reviewed and [checked](checks/polish-buttons-second.md); approved by the user on 2026-12-24 |
+| - | Newer screens without solid blocks | [plan](plans/2026-12-24-polish-newer-screens.md) | None: the look of the panels beside them | 3 / 3 | Done: built, reviewed and [checked](checks/polish-newer-screens.md); approved by the user on 2026-12-24 |
 
 Update a row when its plan is written and whenever one of its tasks commits.
 When the user answers an open decision, move it to "Confirmed by the user"
