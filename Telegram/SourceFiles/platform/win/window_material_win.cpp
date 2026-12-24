@@ -131,6 +131,12 @@ bool Supported() {
 		>= Window::Material::kMinimumBackdropBuild;
 }
 
+bool SystemAnimationsEnabled() {
+	auto value = BOOL(TRUE);
+	return !SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &value, 0)
+		|| (value != FALSE);
+}
+
 Window::Material::Environment ReadEnvironment() {
 	return {
 		.requested = Window::Material::SettingEnabled(),

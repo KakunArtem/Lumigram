@@ -7,11 +7,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "window/window_material_policy.h"
 #include "window/window_material_fills.h"
+#include "window/window_motion_policy.h"
 #include "window/window_soft_panels_layout.h"
 #include "ui/ui_material.h"
 #include "ui/ui_selection_glide.h"
 #include "ui/ui_utility.h"
 #include "ui/widgets/soft_controls.h"
+#include "ui/effects/soft_motion.h"
 #include "ui/chat/chat_theme_readability.h"
 #include "ui/color_contrast.h"
 #include "ui/ui_brand.h"
@@ -28,6 +30,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QWidget>
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <string>
@@ -1093,6 +1096,128 @@ void TestSelectionGlideRect() {
 		"glide works upwards");
 }
 
+void TestAdvancedMotion() {
+	auto seen = std::vector<bool>();
+	auto lifetime = rpl::lifetime();
+	Ui::AdvancedMotionValue() | rpl::on_next([&](bool value) {
+		seen.push_back(value);
+	}, lifetime);
+	Check(!Ui::AdvancedMotion(), "advanced motion is off until set");
+	Ui::SetAdvancedMotion(true);
+	Ui::SetAdvancedMotion(true);
+	Check(Ui::AdvancedMotion(), "advanced motion follows the push");
+	Ui::SetAdvancedMotion(false);
+	Check(seen == std::vector<bool>{ false, true, false },
+		"advanced motion reports each change once");
+}
+
+void TestSpringValue() {
+	const auto step = 0.008;
+	auto spring = Ui::SpringValue();
+	spring.retarget(100.);
+	auto last = 0.;
+	auto passed = false;
+	auto backwards = false;
+	auto settledAt = -1.;
+	for (auto i = 1; i <= 125; ++i) {
+		spring.advance(step);
+		passed = passed || (spring.value > 100.);
+		backwards = backwards || (spring.value < last);
+		last = spring.value;
+		if (settledAt < 0. && spring.settled(0.5)) {
+			settledAt = i * step;
+		}
+	}
+	Check(!passed, "spring does not pass its target");
+	Check(!backwards, "spring from rest only moves forward");
+	Check(settledAt > 0.15 && settledAt < 0.4,
+		"spring arrives in a bounded time");
+
+	auto once = Ui::SpringValue();
+	auto twice = Ui::SpringValue();
+	once.retarget(100.);
+	twice.retarget(100.);
+	once.advance(0.016);
+	twice.advance(0.008);
+	twice.advance(0.008);
+	Check(std::abs(once.value - twice.value) < 1e-9
+		&& std::abs(once.velocity - twice.velocity) < 1e-7,
+		"spring is the same at any frame rate");
+
+	auto turned = Ui::SpringValue();
+	turned.retarget(100.);
+	for (auto i = 0; i != 5; ++i) {
+		turned.advance(step);
+	}
+	const auto value = turned.value;
+	const auto speed = turned.velocity;
+	turned.retarget(300.);
+	Check(speed > 0. && turned.value == value && turned.velocity == speed,
+		"a farther target keeps place and speed");
+	turned.retarget(0.);
+	Check(turned.velocity == speed, "a target behind keeps the speed");
+	auto low = turned.value;
+	for (auto i = 0; i != 125; ++i) {
+		turned.advance(step);
+		low = std::min(low, turned.value);
+	}
+	Check(low >= 0. && turned.settled(0.5),
+		"turning back arrives without passing");
+
+	auto close = Ui::SpringValue();
+	close.retarget(100.);
+	for (auto i = 0; i != 5; ++i) {
+		close.advance(step);
+	}
+	const auto near = close.value + 1.;
+	close.retarget(near);
+	Check(close.velocity > 0.
+		&& close.velocity <= Ui::kSpringResponse * 1. + 1e-9,
+		"a close target limits the speed toward it");
+	auto high = close.value;
+	for (auto i = 0; i != 125; ++i) {
+		close.advance(step);
+		high = std::max(high, close.value);
+	}
+	Check(high <= near, "a close target is not passed");
+
+	auto still = Ui::SpringValue{ .value = 40., .target = 40. };
+	still.retarget(40.);
+	Check(still.settled(0.5), "the same target is settled at once");
+
+	for (const auto speed : { -500., 500. }) {
+		auto stopped = Ui::SpringValue{
+			.value = 40.,
+			.velocity = speed,
+			.target = 0.,
+		};
+		stopped.retarget(40.);
+		Check(stopped.velocity == 0. && stopped.settled(0.5),
+			"a target at the place stops the spring");
+	}
+
+	Check(Ui::SpringStep(500) == Ui::SpringStep(20)
+		&& std::abs(Ui::SpringStep(20) - 0.02) < 1e-12
+		&& Ui::SpringStep(-5) == 0.
+		&& std::abs(Ui::SpringStep(8) - 0.008) < 1e-12,
+		"a late frame counts for 20 ms");
+}
+
+void TestAdvancedAllowed() {
+	using Window::Motion::AdvancedAllowed;
+	for (auto i = 0; i != 16; ++i) {
+		const auto environment = Window::Motion::Environment{
+			.setting = (i & 1) != 0,
+			.softPanels = (i & 2) != 0,
+			.animationsDisabled = (i & 4) != 0,
+			.systemAnimations = (i & 8) != 0,
+		};
+		Check(AdvancedAllowed(environment) == (i == 11),
+			"advanced needs the setting, the layout, animations and Windows");
+	}
+	Check(!AdvancedAllowed({}), "advanced is off without the layout");
+}
+
 int main(int argc, char *argv[]) {
 	const auto application = QApplication(argc, argv);
 	TestDecide();
@@ -1125,6 +1250,9 @@ int main(int argc, char *argv[]) {
 	TestRowHoverTextReads();
 	TestSelectedTintTextReads();
 	TestSelectionGlideRect();
+	TestAdvancedMotion();
+	TestSpringValue();
+	TestAdvancedAllowed();
 	TestAmbientFill();
 	std::cout << "Checks: " << TotalChecks
 		<< ", failures: " << FailedChecks << std::endl;

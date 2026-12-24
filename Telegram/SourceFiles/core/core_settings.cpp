@@ -28,12 +28,13 @@ constexpr auto kInitialVideoQuality = 480; // Start with SD.
 constexpr auto kMinIvZoom = 25;
 constexpr auto kMaxIvZoom = 400;
 constexpr auto kLanguageCodesFormat = qint32(1);
-constexpr auto kKeptOnLastLogout = std::array<std::string_view, 6>{
+constexpr auto kKeptOnLastLogout = std::array<std::string_view, 7>{
 	"window_material",
 	"window_material_chat_background",
 	"window_material_transparency",
 	"soft_panels_layout",
 	"popup_material",
+	"advanced_animations",
 	"app_icon",
 };
 

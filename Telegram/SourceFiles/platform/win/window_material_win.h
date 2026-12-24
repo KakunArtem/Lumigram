@@ -22,6 +22,7 @@ class RpWindow;
 namespace Platform::Material {
 
 [[nodiscard]] bool Supported();
+[[nodiscard]] bool SystemAnimationsEnabled();
 [[nodiscard]] bool BackdropDark();
 [[nodiscard]] const style::WindowTitle &TitleStyle(
 	bool material,

@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/empty_userpic.h"
 #include "ui/ui_material.h"
 #include "window/window_material_fills.h"
+#include "window/window_motion.h"
 #include "window/window_soft_panels.h"
 
 #include <algorithm>
@@ -540,6 +541,7 @@ rpl::producer<bool> ChatBackgroundActiveValue() {
 bool Capable() {
 	if (!StartupCapability.has_value()) {
 		SoftPanels::Initialize();
+		Motion::Initialize();
 		ChatBackgroundState = ChatBackgroundEnabled();
 		SetTransparency(WindowTransparency() / 100.);
 #ifdef Q_OS_WIN

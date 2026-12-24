@@ -2903,6 +2903,9 @@ PRIVATE
     window/window_soft_panels.h
     window/window_soft_panels_layout.cpp
     window/window_soft_panels_layout.h
+    window/window_motion.cpp
+    window/window_motion.h
+    window/window_motion_policy.h
     window/window_media_preview.cpp
     window/window_media_preview.h
     window/window_no_paid_token.cpp
