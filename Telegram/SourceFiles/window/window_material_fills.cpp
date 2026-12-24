@@ -23,6 +23,9 @@ constexpr auto kButtonTintDark = 0.20;
 constexpr auto kButtonTintOverLight = 0.22;
 constexpr auto kButtonTintOverDark = 0.28;
 constexpr auto kButtonLabelContrast = 4.5;
+constexpr auto kAmbientStrength = 0.34;
+constexpr auto kAmbientBrightness = 1.12;
+constexpr auto kAmbientSteps = 100;
 
 auto TransparencyValue = kDefaultTransparency;
 
@@ -111,6 +114,24 @@ QColor ComputeFill(Surface surface, const FillInputs &inputs) {
 		}
 	}
 	fill.setAlpha(255);
+	return fill;
+}
+
+QColor AmbientFill(const QColor &fill, const QColor &color, bool dark) {
+	auto base = fill;
+	base.setAlpha(255);
+	const auto edge = dark ? QColor(0, 0, 0) : QColor(255, 255, 255);
+	for (auto step = 0; step != kAmbientSteps; ++step) {
+		auto toward = edge;
+		toward.setAlphaF(step / float64(kAmbientSteps));
+		auto tint = Composite(toward, color);
+		tint.setAlphaF(kAmbientStrength);
+		auto result = Composite(tint, base);
+		if (Ui::CountContrast(result, base) <= kAmbientBrightness) {
+			result.setAlpha(fill.alpha());
+			return result;
+		}
+	}
 	return fill;
 }
 

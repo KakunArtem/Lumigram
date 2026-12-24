@@ -2883,6 +2883,8 @@ PRIVATE
     window/window_filters_menu.h
     window/window_history_hider.cpp
     window/window_history_hider.h
+    window/window_ambient_glow.cpp
+    window/window_ambient_glow.h
     window/window_lock_widgets.cpp
     window/window_lock_widgets.h
     window/window_logout_box.cpp

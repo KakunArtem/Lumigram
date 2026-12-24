@@ -71,6 +71,10 @@ void SetTransparency(float64 value);
 [[nodiscard]] BackdropRange AcrylicRange(bool dark);
 [[nodiscard]] QColor Composite(const QColor &over, const QColor &under);
 [[nodiscard]] QColor ComputeFill(Surface surface, const FillInputs &inputs);
+[[nodiscard]] QColor AmbientFill(
+	const QColor &fill,
+	const QColor &color,
+	bool dark);
 [[nodiscard]] QColor BorderColor(const QColor &text);
 [[nodiscard]] ChatColors ComputeChatColors(const ChatColorInputs &inputs);
 [[nodiscard]] QColor ReadableOver(

@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/style/style_core_palette.h"
 #include "ui/color_contrast.h"
 #include "ui/platform/ui_popup_backdrop.h"
+#include "ui/empty_userpic.h"
 #include "ui/ui_material.h"
 #include "window/window_material_fills.h"
 #include "window/window_soft_panels.h"
@@ -37,6 +38,9 @@ constexpr auto kPopupBackdropFillOpacity = 0.80;
 constexpr auto kPopupMaterialPref = std::string_view("popup_material");
 constexpr auto kTransparencyPref = std::string_view(
 	"window_material_transparency");
+constexpr auto kAmbientColorPref = std::string_view("window_ambient_color");
+constexpr auto kAmbientChatColors = uint8(7);
+constexpr auto kAmbientExtraCoverage = 0.05;
 
 // WHY: the experimental option is no longer listed; it stays registered so
 // a value stored by an older build is read once into the setting.
@@ -57,9 +61,12 @@ auto StateLifetime = rpl::lifetime();
 auto Adjustments = base::flat_map<const style::color*, Adjustment>();
 auto PaletteSnapshot = QByteArray();
 auto Adjusting = false;
+auto AmbientChatColor = std::optional<uint8>();
+auto AmbientBase = std::optional<QColor>();
 
 using Colors = base::flat_map<const style::color*, QColor>;
 using Fills = base::flat_map<Surface, QColor>;
+using Tints = base::flat_map<Surface, std::vector<QColor>>;
 
 constexpr auto Surfaces = std::array{
 	Surface::Window, Surface::Navigation, Surface::Conversation,
@@ -188,11 +195,43 @@ bool SetPaletteEntry(const style::color &entry, const QColor &color) {
 	return Ui::CountContrast(Composite(text, background), background);
 }
 
-[[nodiscard]] std::pair<Colors, Fills> CalculateFills(
+[[nodiscard]] QColor AmbientColor(std::optional<uint8> chat) {
+	return chat
+		? Ui::EmptyUserpic::UserpicColor(*chat).color1->c
+		: st::windowBgActive->c;
+}
+
+[[nodiscard]] Tints AmbientTints() {
+	const auto accent = AmbientColor({});
+	auto result = Tints();
+	result[Surface::Navigation].push_back(accent);
+	result[Surface::Conversation].push_back(accent);
+	for (auto i = uint8(); i != kAmbientChatColors; ++i) {
+		result[Surface::Conversation].push_back(AmbientColor(i));
+	}
+	return result;
+}
+
+struct Calculated {
+	Colors colors;
+	Fills fills;
+	int blocked = 0;
+};
+
+[[nodiscard]] Calculated CalculateFills(
 		const Colors &originals,
-		bool dark) {
+		bool dark,
+		const Tints &tints) {
 	auto coverage = base::flat_map<Surface, int>();
+	auto grounds = Tints();
 	for (const auto role : Surfaces) {
+		const auto surface = Inputs(role, dark).surface;
+		grounds[role].push_back(surface);
+		if (const auto i = tints.find(role); i != end(tints)) {
+			for (const auto &tint : i->second) {
+				grounds[role].push_back(AmbientFill(surface, tint, dark));
+			}
+		}
 		const auto inputs = Inputs(role, dark, originals);
 		auto opaque = inputs.surface;
 		opaque.setAlpha(255);
@@ -219,10 +258,11 @@ bool SetPaletteEntry(const style::color &entry, const QColor &color) {
 			}
 			auto backgrounds = std::vector<QColor>();
 			for (const auto role : rule.roles) {
-				auto fill = Inputs(role, dark).surface;
-				fill.setAlphaF(coverage[role] / 100.);
-				backgrounds.push_back(Composite(fill, range.darkest));
-				backgrounds.push_back(Composite(fill, range.brightest));
+				for (auto fill : grounds[role]) {
+					fill.setAlphaF(coverage[role] / 100.);
+					backgrounds.push_back(Composite(fill, range.darkest));
+					backgrounds.push_back(Composite(fill, range.brightest));
+				}
 			}
 			if (rule.under) {
 				backgrounds.push_back((*rule.under)->c);
@@ -270,7 +310,7 @@ bool SetPaletteEntry(const style::color &entry, const QColor &color) {
 			fills[role] = fill;
 		}
 		if (!changed) {
-			return { std::move(colors), std::move(fills) };
+			return { std::move(colors), std::move(fills), int(blocked.size()) };
 		}
 	}
 	for (const auto role : Surfaces) {
@@ -278,7 +318,62 @@ bool SetPaletteEntry(const style::color &entry, const QColor &color) {
 		fill.setAlpha(255);
 		fills[role] = fill;
 	}
-	return { originals, std::move(fills) };
+	return { originals, std::move(fills), int(originals.size()) };
+}
+
+[[nodiscard]] bool TintsKeepText(
+		const Calculated &tinted,
+		const Calculated &plain,
+		const Tints &tints,
+		bool dark) {
+	if (tinted.blocked > plain.blocked) {
+		return false;
+	}
+	const auto range = AcrylicRange(dark);
+	for (const auto &[role, colors] : tints) {
+		const auto &was = plain.fills.find(role)->second;
+		const auto &fill = tinted.fills.find(role)->second;
+		if (fill.alphaF() > was.alphaF() + kAmbientExtraCoverage) {
+			return false;
+		}
+		const auto text = Inputs(role, dark).text;
+		for (const auto &under : { range.darkest, range.brightest }) {
+			const auto needed = std::min(
+				ContrastOver(text, Composite(was, under)),
+				4.5);
+			for (const auto &color : colors) {
+				const auto ground = AmbientFill(fill, color, dark);
+				if (ContrastOver(text, Composite(ground, under)) < needed) {
+					return false;
+				}
+			}
+		}
+	}
+	return true;
+}
+
+[[nodiscard]] Calculated CalculateAmbientFills(
+		const Colors &originals,
+		bool dark) {
+	auto plain = CalculateFills(originals, dark, {});
+	AmbientBase = std::nullopt;
+	if (!Ui::Material::SoftPanels() || !AmbientColorEnabled()) {
+		return plain;
+	}
+	const auto tints = AmbientTints();
+	auto result = CalculateFills(originals, dark, tints);
+	if (!TintsKeepText(result, plain, tints, dark)) {
+		return plain;
+	}
+	auto &navigation = result.fills[Surface::Navigation];
+	navigation = AmbientFill(navigation, AmbientColor({}), dark);
+	auto &conversation = result.fills[Surface::Conversation];
+	AmbientBase = conversation;
+	conversation = AmbientFill(
+		conversation,
+		AmbientColor(AmbientChatColor),
+		dark);
+	return result;
 }
 
 void RecomputeFills(bool active) {
@@ -298,13 +393,14 @@ void RecomputeFills(bool active) {
 				? i->second.original
 				: entry->c;
 		}
-		auto calculated = CalculateFills(originals, dark);
-		fills = std::move(calculated.second);
-		for (const auto &[entry, adjusted] : calculated.first) {
+		auto calculated = CalculateAmbientFills(originals, dark);
+		fills = std::move(calculated.fills);
+		for (const auto &[entry, adjusted] : calculated.colors) {
 			Adjustments[entry] = { originals.find(entry)->second, adjusted };
 			changed = SetPaletteEntry(*entry, adjusted) || changed;
 		}
 	} else {
+		AmbientBase = std::nullopt;
 		for (const auto &[entry, adjustment] : Adjustments) {
 			changed = SetPaletteEntry(*entry, adjustment.original) || changed;
 		}
@@ -403,6 +499,28 @@ void SetWindowTransparency(int value) {
 	SetTransparency(value / 100.);
 	if (Active()) {
 		RecomputeFills(true);
+	}
+}
+
+bool AmbientColorEnabled() {
+	return Core::App().settings().readPref<bool>(kAmbientColorPref, true);
+}
+
+void SetAmbientColorEnabled(bool enabled) {
+	Core::App().settings().writePref<bool>(kAmbientColorPref, enabled);
+	Core::App().saveSettingsDelayed();
+	if (Active()) {
+		RecomputeFills(true);
+	}
+}
+
+void SetAmbientChatColor(std::optional<uint8> colorIndex) {
+	AmbientChatColor = colorIndex;
+	if (AmbientBase) {
+		const auto dark = Ui::IsDarkPalette(*style::main_palette::get());
+		Ui::Material::ReplaceFill(
+			Surface::Conversation,
+			AmbientFill(*AmbientBase, AmbientColor(colorIndex), dark));
 	}
 }
 

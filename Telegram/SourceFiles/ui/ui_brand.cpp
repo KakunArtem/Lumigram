@@ -13,6 +13,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QImage>
 #include <QtGui/QPainter>
 
+#include <cmath>
+
 namespace Ui::Brand {
 namespace {
 
@@ -20,6 +22,8 @@ constexpr auto kOverLighten = 0.12;
 constexpr auto kMarkGlowAlpha = 0.62;
 constexpr auto kMarkGlowShift = 0.12;
 constexpr auto kMarkGlowRadius = 0.62;
+constexpr auto kDriftAcross = 0.24;
+constexpr auto kDriftAlong = 0.04;
 
 [[nodiscard]] QColor Cyan() {
 	return QColor(0x3e, 0xe6, 0xd6);
@@ -107,21 +111,24 @@ void PaintWindowGlow(
 		QPainter &p,
 		const QRect &window,
 		bool dark,
-		float64 opacity) {
+		float64 opacity,
+		float64 drift) {
+	const auto across = kDriftAcross * (1. - std::cos(2 * M_PI * drift)) / 2.;
+	const auto along = kDriftAlong * std::sin(2 * M_PI * drift);
 	const auto area = QRectF(window);
 	const auto width = area.width();
 	const auto height = area.height();
 	PaintSpot(
 		p,
 		area,
-		area.topLeft() + QPointF(0., 0.5 * height),
+		area.topLeft() + QPointF(across * width, (0.5 + along) * height),
 		QSizeF(0.6 * width, 0.46 * height),
 		Cyan(),
 		(dark ? 0.24 : 0.34) * opacity);
 	PaintSpot(
 		p,
 		area,
-		area.topLeft() + QPointF(width, 0.8 * height),
+		area.topLeft() + QPointF((1. - across) * width, (0.8 - along) * height),
 		QSizeF(0.65 * width, 0.72 * height),
 		Violet(),
 		(dark ? 0.26 : 0.3) * opacity);

@@ -28,6 +28,7 @@ class FadeWrap;
 } // namespace Ui
 
 namespace Window {
+class AmbientGlow;
 class ConnectionState;
 class Controller;
 class SlideAnimation;
@@ -191,6 +192,7 @@ private:
 	mtpRequestId _nearestDcRequestId = 0;
 
 	std::unique_ptr<Window::SlideAnimation> _showAnimation;
+	std::unique_ptr<Window::AmbientGlow> _glow;
 
 	std::vector<details::Step*> _stepHistory;
 	rpl::lifetime _stepLifetime;

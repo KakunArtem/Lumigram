@@ -63,6 +63,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/wrap/vertical_layout.h"
 #include "ui/painter.h"
 #include "ui/rect.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "ui/vertical_list.h"
 #include "window/themes/window_theme.h"
@@ -1031,6 +1032,19 @@ void BuildChatBackgroundSection(SectionBuilder &builder) {
 			}
 			: SearchEntry();
 	});
+
+	builder.add(nullptr, [] {
+		return Ui::Material::SoftPanels()
+			? SearchEntry{
+				.id = u"chat/ambient-color"_q,
+				.title = tr::lng_settings_ambient_color(tr::now),
+				.keywords = { u"color"_q, u"tint"_q, u"glow"_q },
+				.checkIcon = Window::Material::AmbientColorEnabled()
+					? SearchEntryCheckIcon::Checked
+					: SearchEntryCheckIcon::Unchecked,
+			}
+			: SearchEntry();
+	});
 }
 
 void BuildChatListQuickActionSection(SectionBuilder &builder) {
@@ -1746,6 +1760,26 @@ void SetupChatBackground(
 			adaptive->entity(),
 			{ .radius = st::boxRadius },
 		} });
+	}
+
+	if (Ui::Material::SoftPanels()) {
+		const auto ambient = inner->add(
+			object_ptr<Ui::Checkbox>(
+				inner,
+				tr::lng_settings_ambient_color(tr::now),
+				Window::Material::AmbientColorEnabled(),
+				st::settingsCheckbox),
+			st::settingsSendTypePadding);
+		ambient->checkedChanges(
+		) | rpl::on_next([=](bool checked) {
+			Window::Material::SetAmbientColorEnabled(checked);
+		}, ambient->lifetime());
+		if (highlights) {
+			highlights->push_back({ u"chat/ambient-color"_q, {
+				ambient,
+				{ .radius = st::boxRadius },
+			} });
+		}
 	}
 
 	if (Window::Material::Capable()) {

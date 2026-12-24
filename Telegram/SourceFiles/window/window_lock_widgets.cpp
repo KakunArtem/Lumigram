@@ -24,7 +24,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/wrap/vertical_layout.h"
 #include "ui/ui_material.h"
 #include "ui/ui_utility.h"
+#include "window/window_ambient_glow.h"
 #include "window/window_controller.h"
+#include "window/window_material.h"
 #include "window/window_session_controller.h"
 #include "window/window_slide_animation.h"
 #include "window/window_soft_panels.h"
@@ -66,7 +68,13 @@ PasscodeAttempt TryPasscode(
 
 LockWidget::LockWidget(QWidget *parent, not_null<Controller*> window)
 : RpWidget(parent)
-, _window(window) {
+, _window(window)
+, _glow(std::make_unique<AmbientGlow>(this, [=] {
+	const auto card = cardRect();
+	return (Ui::Material::SoftPanels() && !card.isEmpty())
+		? AreaAroundCard(rect(), card)
+		: QRegion();
+})) {
 	Ui::Material::RepaintOnFillsChanged(this);
 	show();
 }
@@ -102,6 +110,7 @@ void LockWidget::showFinished() {
 	showChildren();
 	_window->widget()->setInnerFocus();
 	_showAnimation = nullptr;
+	refreshGlow();
 	if (const auto controller = _window->sessionController()) {
 		controller->clearSectionStack();
 	}
@@ -122,12 +131,19 @@ void LockWidget::paintContent(QPainter &p) {
 	Ui::Material::PaintSurface(p, rect(), Surface::Window, st::windowBg);
 	const auto card = cardRect();
 	if (Ui::Material::SoftPanels() && !card.isEmpty()) {
+		if (Material::AmbientColorEnabled()) {
+			_glow->paint(p);
+		}
 		SoftPanels::PaintCard(p, card);
 	}
 }
 
 QRect LockWidget::cardRect() const {
 	return QRect();
+}
+
+void LockWidget::refreshGlow() {
+	_glow->refresh();
 }
 
 PasscodeLockWidget::PasscodeLockWidget(
@@ -380,6 +396,7 @@ void PasscodeLockWidget::resizeEvent(QResizeEvent *e) {
 	_passcode->move((width() - _passcode->width()) / 2, (height() / 3));
 	_submit->move(_passcode->x() + (_passcode->width() - _submit->width()) / 2, _passcode->y() + _passcode->height() + st::passcodeSubmitSkip);
 	_logout->move(_passcode->x() + (_passcode->width() - _logout->width()) / 2, _submit->y() + _submit->height() + st::linkFont->ascent);
+	refreshGlow();
 }
 
 void PasscodeLockWidget::setInnerFocus() {

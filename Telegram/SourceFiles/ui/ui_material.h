@@ -41,6 +41,7 @@ void SetActive(bool active);
 void SetFills(
 	base::flat_map<Surface, QColor> fills,
 	base::flat_map<Surface, QColor> borders);
+void ReplaceFill(Surface surface, const QColor &fill);
 [[nodiscard]] QColor Fill(Surface surface);
 [[nodiscard]] QColor Border(Surface surface);
 [[nodiscard]] rpl::producer<> FillsChanged();

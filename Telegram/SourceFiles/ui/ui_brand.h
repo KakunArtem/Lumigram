@@ -23,6 +23,7 @@ void PaintWindowGlow(
 	QPainter &p,
 	const QRect &window,
 	bool dark,
-	float64 opacity);
+	float64 opacity,
+	float64 drift = 0.);
 
 } // namespace Ui::Brand

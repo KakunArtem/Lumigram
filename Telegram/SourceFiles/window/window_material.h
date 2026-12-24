@@ -7,9 +7,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #pragma once
 
+#include "base/basic_types.h"
 #include "rpl/producer.h"
 
 #include <QtCore/QByteArray>
+
+#include <optional>
 
 namespace Window::Material {
 
@@ -27,6 +30,10 @@ void SetWindowTransparency(int value);
 void SetPopupMaterialEnabled(bool enabled);
 [[nodiscard]] bool ChatBackgroundActive();
 [[nodiscard]] rpl::producer<bool> ChatBackgroundActiveValue();
+
+[[nodiscard]] bool AmbientColorEnabled();
+void SetAmbientColorEnabled(bool enabled);
+void SetAmbientChatColor(std::optional<uint8> colorIndex);
 
 [[nodiscard]] bool Capable();
 [[nodiscard]] bool Active();

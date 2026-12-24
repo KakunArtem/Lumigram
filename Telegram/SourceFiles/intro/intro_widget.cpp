@@ -33,7 +33,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mtproto/mtproto_dc_options.h"
 #include "storage/localstorage.h"
 #include "ui/boxes/confirm_box.h"
-#include "ui/chat/chat_theme_readability.h"
 #include "ui/text/format_values.h" // Ui::FormatPhone
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/labels.h"
@@ -42,6 +41,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "window/section_widget.h"
+#include "window/window_ambient_glow.h"
 #include "window/window_connecting_widget.h"
 #include "window/window_controller.h"
 #include "window/window_session_controller.h"
@@ -138,6 +138,12 @@ Widget::Widget(
 
 	setupStep();
 	fixOrder();
+	_glow = std::make_unique<Window::AmbientGlow>(this, [=] {
+		const auto card = cardRect();
+		return (!_showAnimation && !card.isEmpty() && getStep()->hasCover())
+			? Window::AreaAroundCard(rect(), card)
+			: QRegion();
+	});
 
 	if (_account->mtp().isTestMode()) {
 		_testModeLabel.create(
@@ -835,6 +841,7 @@ void Widget::showAnimated(QPixmap oldContentCache, bool back) {
 
 void Widget::showFinished() {
 	_showAnimation = nullptr;
+	_glow->refresh();
 
 	showControls();
 	getStep()->activate();
@@ -862,11 +869,7 @@ void Widget::paintEvent(QPaintEvent *e) {
 		const auto shown = _coverShownAnimation.value(1.);
 		const auto glow = getStep()->hasCover() ? shown : (1. - shown);
 		if (glow > 0.) {
-			Ui::Brand::PaintWindowGlow(
-				p,
-				rect(),
-				Ui::IsDarkPalette(*style::main_palette::get()),
-				glow);
+			_glow->paint(p, glow);
 		}
 		Window::SoftPanels::PaintCard(p, card);
 	}
@@ -957,6 +960,9 @@ void Widget::updateControlsGeometry() {
 		_terms->moveToLeft(
 			(width() - _terms->width()) / 2,
 			height() - st::introTermsBottom - _terms->height());
+	}
+	if (_glow) {
+		_glow->refresh();
 	}
 }
 

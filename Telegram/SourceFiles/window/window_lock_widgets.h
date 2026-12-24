@@ -31,6 +31,7 @@ class Session;
 
 namespace Window {
 
+class AmbientGlow;
 class Controller;
 class SlideAnimation;
 
@@ -67,9 +68,11 @@ protected:
 	void paintEvent(QPaintEvent *e) override;
 	virtual void paintContent(QPainter &p);
 	[[nodiscard]] virtual QRect cardRect() const;
+	void refreshGlow();
 
 private:
 	const not_null<Controller*> _window;
+	const std::unique_ptr<AmbientGlow> _glow;
 	std::unique_ptr<SlideAnimation> _showAnimation;
 
 };

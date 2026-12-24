@@ -12,12 +12,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_selection_glide.h"
 #include "ui/ui_utility.h"
 #include "ui/widgets/soft_controls.h"
+#include "ui/chat/chat_theme_readability.h"
 #include "ui/color_contrast.h"
 #include "ui/ui_brand.h"
 #include "ui/style/style_core_color.h"
 
 #include "rpl/lifetime.h"
 #include "rpl/never.h"
+#include "rpl/producer.h"
 
 #include <QtGui/QImage>
 #include <QtGui/QPainter>
@@ -485,6 +487,70 @@ void TestWidgetMaterialBindings() {
 	Ui::Material::SetActive(false);
 }
 
+void TestReplaceFill() {
+	const auto first = QColor(1, 2, 3, 128);
+	const auto second = QColor(9, 2, 3, 128);
+	Ui::Material::SetActive(true);
+	Ui::Material::SetFills({ { Surface::Conversation, first } }, {});
+	class Painted final : public QWidget {
+	public:
+		int count = 0;
+
+	protected:
+		void paintEvent(QPaintEvent *e) override {
+			++count;
+		}
+
+	};
+	auto widget = Painted();
+	widget.setAttribute(Qt::WA_DontShowOnScreen);
+	widget.resize(8, 8);
+	widget.show();
+	QApplication::processEvents();
+	Ui::Material::RepaintOnFillsChanged(&widget);
+	auto changes = 0;
+	auto lifetime = rpl::lifetime();
+	Ui::Material::FillsChanged() | rpl::on_next([&] {
+		++changes;
+	}, lifetime);
+	const auto painted = widget.count;
+	const auto revision = Ui::Material::Revision();
+	Ui::Material::ReplaceFill(Surface::Conversation, second);
+	Check(Ui::Material::Fill(Surface::Conversation) == second,
+		"replaced fill is used");
+	Check(!changes && (Ui::Material::Revision() == revision),
+		"replaced fill ends no animations");
+	QApplication::processEvents();
+	Check(widget.count > painted, "replaced fill repaints the widget");
+	Ui::Material::SetActive(false);
+}
+
+void TestWindowGlowDrift() {
+	const auto frame = [](std::optional<float64> drift) {
+		auto result = QImage(400, 300, QImage::Format_ARGB32_Premultiplied);
+		result.fill(Qt::transparent);
+		auto p = QPainter(&result);
+		if (drift) {
+			Ui::Brand::PaintWindowGlow(p, result.rect(), true, 1., *drift);
+		} else {
+			Ui::Brand::PaintWindowGlow(p, result.rect(), true, 1.);
+		}
+		return result;
+	};
+	const auto still = frame(std::nullopt);
+	Check(frame(0.) == still && frame(1.) == still,
+		"glow pass starts and ends at the still frame");
+	Check(frame(0.5) != still, "glow moves");
+	for (auto i = 0; i != 20; ++i) {
+		const auto now = frame(i / 20.);
+		auto top = 0;
+		for (auto x = 0; x != now.width(); ++x) {
+			top = std::max(top, qAlpha(now.pixel(x, 0)));
+		}
+		Check(top <= 2, "glow fades out before the title bar");
+	}
+}
+
 class CaptureWidget final : public QWidget {
 public:
 	explicit CaptureWidget(const style::color &solid) : _solid(solid) {
@@ -830,6 +896,73 @@ void TestSelectedTintTextReads() {
 	}
 }
 
+void TestAmbientFill() {
+	struct Case {
+		const char *name;
+		QColor surface;
+		std::vector<QColor> texts;
+		bool dark;
+	};
+	const auto cases = std::array{
+		Case{ "day", QColor(0xff, 0xff, 0xff),
+			{ QColor(0x99, 0x99, 0x99), QColor(0x16, 0x8a, 0xcd) }, false },
+		Case{ "night", QColor(0x17, 0x21, 0x2b),
+			{ QColor(0x70, 0x84, 0x99), QColor(0x6a, 0xb3, 0xf3) }, true },
+		Case{ "green night", QColor(0x28, 0x2e, 0x33),
+			{ QColor(0x84, 0x8b, 0x93), QColor(0x4b, 0xe1, 0xc3) }, true },
+		Case{ "cream", QColor(0xf4, 0xec, 0xdf),
+			{ QColor(0x9a, 0x8f, 0x80), QColor(0xb0, 0x5a, 0x20) }, false },
+	};
+	const auto colors = std::vector<QColor>{
+		QColor(0xff, 0x84, 0x5e), QColor(0xfe, 0xbb, 0x5b),
+		QColor(0xb6, 0x94, 0xf9), QColor(0x9a, 0xd1, 0x64),
+		QColor(0x5b, 0xcb, 0xe3), QColor(0x5c, 0xaf, 0xfa),
+		QColor(0xff, 0x8a, 0xac), QColor(0x40, 0xa7, 0xe3),
+		QColor(0xff, 0x00, 0x00), QColor(0x00, 0x00, 0xff),
+	};
+	for (const auto &c : cases) {
+		auto fill = c.surface;
+		fill.setAlphaF(Floor(Surface::Conversation, c.dark));
+		const auto range = AcrylicRange(c.dark);
+		auto grounds = std::vector<QColor>();
+		auto strongest = 0;
+		for (const auto &color : colors) {
+			const auto tinted = AmbientFill(fill, color, c.dark);
+			Check(tinted.alpha() == fill.alpha(), "tint keeps the alpha");
+			Check(Ui::CountContrast(tinted, fill) <= 1.13,
+				"tint keeps the brightness near the panel's");
+			const auto shift = [&](int now, int was, int to) {
+				return (to >= was) ? (now - was) : (was - now);
+			};
+			const auto distance = std::abs(tinted.red() - fill.red())
+				+ std::abs(tinted.green() - fill.green())
+				+ std::abs(tinted.blue() - fill.blue());
+			Check(distance >= 8, "tint is visible");
+			strongest = std::max(strongest, distance);
+			const auto spread = [](const QColor &value) {
+				return std::max({ value.red(), value.green(), value.blue() })
+					- std::min({ value.red(), value.green(), value.blue() });
+			};
+			Check(shift(spread(tinted), 0, spread(color)) > 0, c.name);
+			for (const auto &under : { range.darkest, range.brightest }) {
+				grounds.push_back(Composite(tinted, under));
+			}
+		}
+		for (const auto &text : c.texts) {
+			const auto readable = Ui::EnsureTextContrast(text, grounds, 4.5);
+			for (const auto &ground : grounds) {
+				Check(Ui::CountContrast(readable, ground) >= 4.5,
+					"text reads on every tint");
+			}
+		}
+		std::cout << "Ambient, " << c.name << ": strongest shift "
+			<< strongest << std::endl;
+	}
+	const auto fill = QColor(0x17, 0x21, 0x2b, 153);
+	Check(AmbientFill(fill, fill, true).rgba() == fill.rgba(),
+		"the panel's own color changes nothing");
+}
+
 } // namespace
 
 namespace crl {
@@ -873,6 +1006,8 @@ int main(int argc, char *argv[]) {
 	TestPaintFillReplaces();
 	TestShapeAndSurfaceFill();
 	TestWidgetMaterialBindings();
+	TestReplaceFill();
+	TestWindowGlowDrift();
 	TestGrabScopeNests();
 	TestScopedSurfacePainting();
 	TestContentGrabs();
@@ -885,6 +1020,7 @@ int main(int argc, char *argv[]) {
 	TestRowHoverTextReads();
 	TestSelectedTintTextReads();
 	TestSelectionGlideRect();
+	TestAmbientFill();
 	std::cout << "Checks: " << TotalChecks
 		<< ", failures: " << FailedChecks << std::endl;
 	return FailedChecks ? 1 : 0;

@@ -10,8 +10,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/assertion.h"
 #include "ui/qt_object_factory.h"
 #include "ui/ui_utility.h"
-#include "rpl/variable.h"
 #include "rpl/event_stream.h"
+#include "rpl/merge.h"
+#include "rpl/variable.h"
 
 #include <QtCore/QPointer>
 #include <QtGui/QPainter>
@@ -28,6 +29,7 @@ auto SoftPanelsState = rpl::variable<bool>(false);
 auto Fills = base::flat_map<Surface, QColor>();
 auto Borders = base::flat_map<Surface, QColor>();
 auto FillChanges = rpl::event_stream<>();
+auto FillReplacements = rpl::event_stream<>();
 auto GrabDepth = 0;
 auto CurrentRevision = uint64(0);
 
@@ -100,6 +102,14 @@ void SetFills(
 		++CurrentRevision;
 	}
 	FillChanges.fire({});
+}
+
+void ReplaceFill(Surface surface, const QColor &fill) {
+	auto &now = Fills[surface];
+	if (now != fill) {
+		now = fill;
+		FillReplacements.fire({});
+	}
 }
 
 QColor Fill(Surface surface) {
@@ -267,7 +277,10 @@ void RepaintOnFillsChanged(not_null<QWidget*> widget) {
 	}
 	binding->repaintBound = true;
 	const auto weak = QPointer<QWidget>(widget.get());
-	FillsChanged() | rpl::on_next([=] {
+	rpl::merge(
+		FillsChanged(),
+		FillReplacements.events()
+	) | rpl::on_next([=] {
 		if (weak) {
 			weak->update();
 		}

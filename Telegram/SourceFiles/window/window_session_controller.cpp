@@ -139,6 +139,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_session_controller_link_info.h"
 
 #include "styles/style_chat_helpers.h"
+#include "styles/style_color_indices.h"
 #include "styles/style_dialogs.h"
 #include "styles/style_layers.h" // st::boxLabel
 #include "styles/style_window.h"
@@ -2161,6 +2162,7 @@ void SessionController::init() {
 	}, lifetime());
 	setupShortcuts();
 	setupScreenshotProtection();
+	setupAmbientColor();
 }
 
 void SessionController::setupScreenshotProtection() {
@@ -2174,6 +2176,30 @@ void SessionController::setupScreenshotProtection() {
 				| rpl::map(!rpl::mappers::_1))
 			: (rpl::single(false) | rpl::type_erased);
 	}) | rpl::flatten_latest(), lifetime());
+}
+
+void SessionController::setupAmbientColor() {
+	auto color = activeChatValue() | rpl::map([=](Dialogs::Key key) {
+		using Flag = Data::PeerUpdate::Flag;
+		const auto peer = key.peer();
+		return peer
+			? (session().changes().peerFlagsValue(peer, Flag::Color)
+				| rpl::map([](const Data::PeerUpdate &update) {
+					return std::make_optional(update.peer->isSelf()
+						? uint8(st::colorIndexBlue)
+						: update.peer->colorIndex());
+				}) | rpl::type_erased)
+			: (rpl::single(std::optional<uint8>()) | rpl::type_erased);
+	}) | rpl::flatten_latest();
+
+	rpl::combine(
+		std::move(color),
+		widget()->windowActiveValue()
+	) | rpl::filter([=](std::optional<uint8>, bool active) {
+		return active || (Core::App().activeWindow() == &window());
+	}) | rpl::on_next([=](std::optional<uint8> color, bool) {
+		Material::SetAmbientChatColor(color);
+	}, lifetime());
 }
 
 void SessionController::setupShortcuts() {
