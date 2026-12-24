@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "dialogs/dialogs_archive_slide.h"
 
 #include "dialogs/ui/dialogs_layout.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 
 #include "styles/style_basic.h"
@@ -22,6 +23,7 @@ void EraseTitle(ArchiveBand &band) {
 	const auto ratio = band.image.devicePixelRatio();
 	const auto bg = band.image.pixelColor(band.image.width() - 1, 0);
 	auto p = QPainter(&band.image);
+	p.setCompositionMode(QPainter::CompositionMode_Source);
 	const auto left = band.titleBaseline.x() - 1;
 	p.fillRect(
 		left,
@@ -43,10 +45,10 @@ ArchiveBand GrabArchiveBand(
 		const QString &title) {
 	const auto narrow = (widget->width() < st::columnMinimalWidthLeft / 2);
 	return {
-		.image = Ui::GrabWidgetToImage(
+		.image = Ui::Material::GrabOpaque(
 			widget,
 			QRect(0, 0, widget->width(), height),
-			st::dialogsBg->c),
+			st::dialogsBg).toImage(),
 		.title = narrow ? QString() : title,
 		.titleBaseline = (collapsed
 			? QPoint(
@@ -72,9 +74,12 @@ void ArchiveSlide::start(
 	_was = std::move(was);
 	_now = std::move(now);
 	if (!_now.image.isNull()) {
-		if (_was.title.isEmpty() || _was.title != _now.title) {
+		const auto narrow = _was.title.isEmpty() && _now.title.isEmpty();
+		if (narrow
+			? !Ui::Material::Active()
+			: (_was.title != _now.title)) {
 			_now = ArchiveBand();
-		} else {
+		} else if (!narrow) {
 			EraseTitle(_was);
 			EraseTitle(_now);
 		}
@@ -144,7 +149,11 @@ void ArchiveSlide::paintMorph(QPainter &p, int now) const {
 
 	p.save();
 	p.setClipRect(0, 0, width, now);
-	p.fillRect(0, 0, width, now, st::dialogsBg);
+	Ui::Material::PaintSurface(
+		p,
+		QRect(0, 0, width, now),
+		Ui::Material::Surface::Navigation,
+		st::dialogsBg);
 	p.setOpacity(progress);
 	p.drawImage(0, nowTop, _now.image);
 	p.setOpacity(1. - progress);

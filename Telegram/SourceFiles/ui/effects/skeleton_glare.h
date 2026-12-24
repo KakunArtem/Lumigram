@@ -31,6 +31,7 @@ public:
 	void stop();
 	void paint(QPainter &p, QSize size) const;
 	void paintRounded(QPainter &p, QRectF rect, int radius) const;
+	[[nodiscard]] QBrush brush(const QColor &color) const;
 
 private:
 	GlareEffect _effect;

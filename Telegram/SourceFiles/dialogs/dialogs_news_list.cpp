@@ -54,6 +54,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/labels.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/painter.h"
+#include "ui/ui_material.h"
 #include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
 
@@ -2309,12 +2310,20 @@ void NewsList::paintEvent(QPaintEvent *e) {
 	const auto bottom = rowsBottom();
 	if (till > bottom) {
 		const auto from = std::max(clip.y(), bottom);
-		p.fillRect(clip.x(), from, clip.width(), till - from, st::dialogsBg);
+		Ui::Material::PaintSurface(
+			p,
+			QRect(clip.x(), from, clip.width(), till - from),
+			Ui::Material::Surface::Conversation,
+			st::dialogsBg);
 	}
 	const auto reserved = std::min(_topSkip, bottom);
 	if (clip.y() < reserved) {
 		const auto area = QRect(0, 0, width(), reserved);
-		p.fillRect(clip.intersected(area), st::dialogsBg);
+		Ui::Material::PaintSurface(
+			p,
+			clip.intersected(area),
+			Ui::Material::Surface::Conversation,
+			st::dialogsBg);
 	}
 	const auto contentBottom = height() - _saveBottomPadding;
 	auto context = Ui::NewsRowPaintContext{

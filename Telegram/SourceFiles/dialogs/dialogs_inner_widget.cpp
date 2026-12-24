@@ -340,6 +340,11 @@ InnerWidget::InnerWidget(
 
 	_communityViewable.setRepaint([=] { update(); });
 
+	Ui::Material::ActiveValue(
+	) | rpl::skip(1) | rpl::on_next([=] {
+		_topicJumpCache = nullptr;
+	}, lifetime());
+
 	style::PaletteChanged(
 	) | rpl::on_next([=] {
 		_topicJumpCache = nullptr;
@@ -1228,6 +1233,7 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
 		const auto monoforum = history && history->amMonoforumAdmin();
 		if ((forum || monoforum) && !_topicJumpCache) {
 			_topicJumpCache = std::make_unique<Ui::TopicJumpCache>();
+			context.topicJumpCache = _topicJumpCache.get();
 		}
 		const auto expanding = (forum || monoforum)
 			&& (history->peer->id == childListShown.peerId);
@@ -3660,10 +3666,10 @@ void InnerWidget::prepareRemovedRowSlide(not_null<Row*> row) {
 		row->entry(),
 		_shownList,
 		row->top(),
-		Ui::GrabWidgetToImage(
+		Ui::Material::GrabOpaque(
 			this,
 			QRect(0, top, width(), row->height()),
-			st::dialogsBg->c));
+			st::dialogsBg).toImage());
 	Ui::PostponeCall(this, [=] { _removedRowSlide.clearPending(); });
 }
 

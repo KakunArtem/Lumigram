@@ -21,6 +21,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/dynamic_thumbnails.h"
 #include "ui/empty_userpic.h"
 #include "ui/painter.h"
+#include "ui/ui_material.h"
 #include "window/window_session_controller.h"
 
 #include "styles/style_basic.h"
@@ -40,7 +41,8 @@ NewsAd::NewsAd(
 	tr::lng_search_sponsored_button(),
 	st::defaultTableSmallButton))
 , _text(0) {
-	setAttribute(Qt::WA_OpaquePaintEvent);
+	Ui::Material::SetOpaquePaint(this, true);
+	Ui::Material::RepaintOnFillsChanged(this);
 	setAccessibleName(_ad.from.title);
 	setAcceptBoth();
 
@@ -179,7 +181,7 @@ void NewsAd::paintEvent(QPaintEvent *e) {
 
 	const auto clip = e->rect();
 	const auto over = isOver();
-	p.fillRect(clip, over ? st::dialogsBgOver : st::dialogsBg);
+	Ui::PaintNewsBackground(p, clip, over);
 	paintRipple(p, 0, 0);
 
 	const auto &padding = st::newsRowPadding;

@@ -11,9 +11,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/random.h"
 #include "styles/palette.h"
 #include "ui/effects/skeleton_glare.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/painter.h"
 #include "ui/rect.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 
 #include "styles/style_basic.h"
@@ -48,7 +50,7 @@ public:
 	TextRow(const style::TextStyle &st);
 
 	[[nodiscard]] int height() const;
-	void paint(QPainter &p, int width);
+	void paint(QPainter &p, int width, const Glare *glare);
 
 private:
 	const style::TextStyle &_st;
@@ -62,12 +64,13 @@ int TextRow::height() const {
 	return _st.lineHeight ? _st.lineHeight : _st.font->height;
 }
 
-void TextRow::paint(QPainter &p, int width) {
+void TextRow::paint(QPainter &p, int width, const Glare *glare) {
 	auto hq = PainterHighQualityEnabler(p);
 
 	p.setPen(Qt::NoPen);
 
-	p.setBrush(st::windowBgOver);
+	const auto color = ControlFill(st::windowBgOver);
+	p.setBrush(glare ? glare->brush(color) : QBrush(color));
 	const auto h = _st.font->ascent;
 	p.drawRoundedRect(
 		0,
@@ -130,7 +133,7 @@ public:
 	explicit PeerRow(const style::DialogRow &st);
 
 	[[nodiscard]] int height() const;
-	void paint(QPainter &p, int width);
+	void paint(QPainter &p, int width, const Glare *glare);
 
 private:
 	rpl::lifetime _lifetime;
@@ -147,7 +150,7 @@ PeerRow::PeerRow(const style::DialogRow &st)
 int PeerRow::height() const {
 	return _st.height;
 }
-void PeerRow::paint(QPainter &p, int width) {
+void PeerRow::paint(QPainter &p, int width, const Glare *glare) {
 	auto hq = PainterHighQualityEnabler(p);
 
 	const auto &style = _st.nameStyle;
@@ -155,7 +158,8 @@ void PeerRow::paint(QPainter &p, int width) {
 		- (style.lineHeight - style.font->height);
 
 	p.setPen(Qt::NoPen);
-	p.setBrush(_st.button.textBgOver);
+	const auto color = ControlFill(_st.button.textBgOver);
+	p.setBrush(glare ? glare->brush(color) : QBrush(color));
 
 	PaintPeerPhoto(p, _st);
 
@@ -210,16 +214,19 @@ object_ptr<Ui::RpWidget> CreateRowsWidget(
 	raw->resize(raw->width(), element->height() * lines);
 
 	const auto draw = [=](QPainter &p, QRect clip) {
+		const auto seeThrough = Material::Active();
 		const auto paint = [&](int i) {
 			const auto w = (i == lines - 1)
 				? state->lastLineWidth
 				: raw->width();
-			element->paint(p, w);
+			element->paint(p, w, seeThrough ? glare : nullptr);
 		};
 		PaintRows(p, clip, element->height(), lines, paint);
 		p.resetTransform();
 
-		glare->paint(p, raw->size());
+		if (!seeThrough) {
+			glare->paint(p, raw->size());
+		}
 	};
 
 	widget->paintRequest(
@@ -283,7 +290,7 @@ object_ptr<Ui::RpWidget> CreateStaticPeerRows(
 		auto p = QPainter(raw);
 		auto hq = PainterHighQualityEnabler(p);
 		p.setPen(Qt::NoPen);
-		p.setBrush(st::windowBgOver);
+		p.setBrush(ControlFill(st::windowBgOver));
 		const auto paint = [&](int i) {
 			PaintPeerPhoto(p, st);
 			const auto small = int(1.5 * st.photoSize);

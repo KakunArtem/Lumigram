@@ -90,6 +90,12 @@ void PaintSurface(
 	const QPainterPath &shape,
 	Surface surface,
 	const style::color &solid);
+void PaintFade(
+	QPainter &p,
+	const QRect &rect,
+	Qt::Edge edge,
+	Surface surface,
+	const style::color &solid);
 void SetOpaquePaint(not_null<QWidget*> widget, bool opaqueInSolidMode);
 void RepaintOnFillsChanged(not_null<QWidget*> widget);
 

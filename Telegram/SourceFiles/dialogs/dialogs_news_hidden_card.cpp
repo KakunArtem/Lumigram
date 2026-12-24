@@ -14,7 +14,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/ripple_animation.h"
 #include "ui/text/text_custom_emoji.h"
 #include "ui/widgets/buttons.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/painter.h"
+#include "ui/ui_material.h"
 #include "ui/userpic_view.h"
 
 #include "styles/style_basic.h"
@@ -131,8 +133,10 @@ void NewsHiddenCard::Option::paintEvent(QPaintEvent *e) {
 		const auto radius = st::newsHiddenCardOptionRadius;
 		p.setPen(Qt::NoPen);
 		p.setBrush(isOver()
-			? st::newsHiddenCardOptionBgOver
-			: st::newsHiddenCardOptionBg);
+			? st::newsHiddenCardOptionBgOver->c
+			: Ui::Material::SoftPanels()
+			? Ui::ControlFill(st::newsHiddenCardBg)
+			: st::newsHiddenCardOptionBg->c);
 		p.drawRoundedRect(rect(), radius, radius);
 	}
 	paintRipple(p, 0, 0);
@@ -201,10 +205,13 @@ NewsHiddenCard::NewsHiddenCard(QWidget *parent, not_null<PeerData*> peer)
 , _undo(Ui::CreateChild<Ui::RoundButton>(
 	this,
 	tr::lng_news_hidden_undo(),
-	st::newsHiddenCardUndo))
+	(Ui::Material::SoftPanels()
+		? st::newsHiddenCardSoftUndo
+		: st::newsHiddenCardUndo)))
 , _fromChannel(Ui::CreateChild<Option>(this, peer.get()))
 , _likeThis(Ui::CreateChild<Option>(this, nullptr)) {
-	setAttribute(Qt::WA_OpaquePaintEvent);
+	Ui::Material::SetOpaquePaint(this, true);
+	Ui::Material::RepaintOnFillsChanged(this);
 	setCursor(style::cur_default);
 
 	_undo->setClickedCallback([=] {
@@ -276,14 +283,18 @@ int NewsHiddenCard::resizeGetHeight(int newWidth) {
 
 void NewsHiddenCard::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
-	p.fillRect(e->rect(), st::dialogsBg);
+	Ui::Material::PaintSurface(
+		p,
+		e->rect(),
+		Ui::Material::Surface::Conversation,
+		st::dialogsBg);
 
 	const auto card = CardRect(width());
 	{
 		auto hq = PainterHighQualityEnabler(p);
 		const auto radius = st::newsHiddenCardRadius;
 		p.setPen(Qt::NoPen);
-		p.setBrush(st::newsHiddenCardBg);
+		p.setBrush(Ui::ControlFill(st::newsHiddenCardBg));
 		p.drawRoundedRect(style::rtlrect(card, width()), radius, radius);
 	}
 	if (_state == State::Hidden) {

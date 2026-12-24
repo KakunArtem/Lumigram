@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/labels.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/scroll_area.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/dynamic_image.h"
 #include "ui/painter.h"
 #include "ui/unread_badge_paint.h"
@@ -143,7 +144,9 @@ void TopPeersStrip::setupHeader() {
 	}, _header.lifetime());
 
 	_header.paintRequest() | rpl::on_next([=](QRect clip) {
-		QPainter(&_header).fillRect(clip, st::searchedBarBg);
+		QPainter(&_header).fillRect(
+			clip,
+			Ui::ControlFill(st::searchedBarBg));
 	}, _header.lifetime());
 }
 

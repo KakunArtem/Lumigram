@@ -26,6 +26,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/text/text_utilities.h"
 #include "ui/power_saving.h"
 #include "ui/rect.h"
+#include "ui/ui_material.h"
+#include "ui/widgets/soft_controls.h"
 
 #include "styles/style_dialogs.h"
 
@@ -581,13 +583,17 @@ void MessageView::paintJumpToLast(
 		return;
 	}
 	const auto width2 = countWidth() + st::forumDialogJumpArrowSkip;
+	const auto soft = style::owned_color(
+		::Ui::ControlFill(st::windowBgOver));
 	const auto geometry = FillJumpToLastBg(p, {
 		.st = context.st,
 		.corners = (context.selected
 			? &context.topicJumpCache->over
 			: &context.topicJumpCache->corners),
 		.geometry = rect,
-		.bg = (context.selected
+		.bg = (::Ui::Material::Active()
+			? soft.color()
+			: context.selected
 			? st::dialogsRippleBg
 			: st::dialogsBgOver),
 		.width1 = width1,

@@ -950,7 +950,11 @@ void MountTopBarSuggestion(MountTopBarSuggestionArgs args) {
 			object_ptr<Ui::RpWidget>(innerList)));
 		const auto raw = placeholder->get();
 		raw->paintOn([raw](QPainter &p) {
-			p.fillRect(raw->rect(), st::dialogsBg);
+			Ui::Material::PaintSurface(
+				p,
+				raw->rect(),
+				Ui::Material::Surface::Navigation,
+				st::dialogsBg);
 		});
 	}
 	wrap->setParent(scroll);

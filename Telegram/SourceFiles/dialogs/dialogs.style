@@ -613,6 +613,10 @@ newsHiddenCardUndo: RoundButton(stickersUndoRemove) {
 	textBgOver: windowBg;
 	radius: roundRadiusLarge;
 }
+newsHiddenCardSoftUndo: RoundButton(newsHiddenCardUndo) {
+	textBg: transparent;
+	textBgOver: windowBgOver;
+}
 newsHiddenCardSkip: 6px;
 newsHiddenCardOptionPadding: margins(10px, 5px, 10px, 5px);
 newsHiddenCardOptionRadius: roundRadiusLarge;

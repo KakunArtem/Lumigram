@@ -82,4 +82,17 @@ void Glare::paintRounded(QPainter &p, QRectF rect, int radius) const {
 	PaintGlare(p, _effect, rect, radius);
 }
 
+QBrush Glare::brush(const QColor &color) const {
+	const auto progress = _effect.glare.birthTime
+		? _effect.progress(crl::now())
+		: 1.;
+	if (progress < 0. || progress >= 1.) {
+		return color;
+	}
+	auto light = color;
+	light.setAlphaF(color.alphaF() / 2.);
+	const auto width = _effect.width;
+	return Gradient((3 * progress - 1.) * width, width, color, light);
+}
+
 } // namespace Ui::Skeleton

@@ -14,7 +14,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/unique_qptr.h"
 #include "core/application.h"
 #include "core/core_screenshot_protection.h"
-#include "dialogs/ui/dialogs_pill.h"
 #include "dialogs/dialogs_news_interests.h"
 #include "dialogs/dialogs_news_list.h"
 #include "info/profile/tabs/info_profile_tabs_strip.h"
@@ -34,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/sliding_tabs.h"
 #include "ui/wrap/vertical_layout.h"
 #include "ui/painter.h"
+#include "ui/ui_material.h"
 #include "ui/ui_utility.h"
 #include "window/window_separate_id.h"
 #include "window/window_session_controller.h"
@@ -232,7 +232,8 @@ NewsSection::TopBar::TopBar(
 , _back(this, st::historyTopBarBack)
 , _expand(this, st::topBarSearch)
 , _menuToggle(this, st::topBarMenuToggle) {
-	setAttribute(Qt::WA_OpaquePaintEvent);
+	Ui::Material::SetOpaquePaint(this, true);
+	Ui::Material::RepaintOnFillsChanged(this);
 
 	_back->setVisible(withBack);
 	_back->setClickedCallback([=] {
@@ -363,7 +364,11 @@ void NewsSection::TopBar::resizeEvent(QResizeEvent *e) {
 
 void NewsSection::TopBar::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
-	p.fillRect(e->rect(), st::topBarBg);
+	Ui::Material::PaintSurface(
+		p,
+		e->rect(),
+		Ui::Material::Surface::Conversation,
+		st::topBarBg);
 
 	const auto shift = searchTop() + height();
 	if (shift >= height()) {
@@ -489,17 +494,20 @@ NewsSection::NewsSection(
 	st::infoProfileTabsStrip,
 	Info::Profile::TabsStrip::WidthMode::Equal)
 , _searchTimer([=] { sendSearch(); }) {
-	setAttribute(Qt::WA_OpaquePaintEvent);
+	Ui::Material::SetOpaquePaint(this, true);
+	Ui::Material::RepaintOnFillsChanged(this);
 
 	_stripBand->paintOn([=](QPainter &p) {
 		const auto &margin = st::infoProfileTabsStrip.margin;
 		const auto island = _strip->height() - margin.top() - margin.bottom();
-		PaintTopFade(
+		Ui::Material::PaintFade(
 			p,
-			_stripBand->width(),
-			margin.top() + island / 2,
-			st::dialogsBg->c);
+			QRect(0, 0, _stripBand->width(), margin.top() + island / 2),
+			Qt::TopEdge,
+			Ui::Material::Surface::Conversation,
+			st::dialogsBg);
 	});
+	Ui::Material::RepaintOnFillsChanged(_stripBand.data());
 
 	_topBar->backRequests(
 	) | rpl::on_next([=] {
@@ -673,12 +681,14 @@ void NewsSection::setupList(int index, Api::NewsFeedType type) {
 	const auto fade = Ui::CreateChild<Ui::RpWidget>(scroll);
 	fade->setAttribute(Qt::WA_TransparentForMouseEvents);
 	fade->paintOn([=](QPainter &p) {
-		PaintBottomFade(
+		Ui::Material::PaintFade(
 			p,
-			fade->width(),
-			fade->height(),
-			st::dialogsBg->c);
+			fade->rect(),
+			Qt::BottomEdge,
+			Ui::Material::Surface::Conversation,
+			st::dialogsBg);
 	});
+	Ui::Material::RepaintOnFillsChanged(fade);
 	fade->lower();
 	list->lower();
 	rpl::combine(
@@ -868,7 +878,11 @@ void NewsSection::paintEvent(QPaintEvent *e) {
 		return;
 	}
 	auto p = QPainter(this);
-	p.fillRect(e->rect(), st::dialogsBg);
+	Ui::Material::PaintSurface(
+		p,
+		e->rect(),
+		Ui::Material::Surface::Conversation,
+		st::dialogsBg);
 }
 
 void NewsSection::keyPressEvent(QKeyEvent *e) {

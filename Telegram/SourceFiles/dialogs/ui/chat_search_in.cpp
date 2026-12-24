@@ -15,8 +15,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/menu/menu_item_background.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/shadow.h"
+#include "ui/widgets/soft_controls.h"
 #include "ui/dynamic_image.h"
 #include "ui/painter.h"
+#include "ui/ui_material.h"
 
 #include "styles/style_dialogs.h"
 #include "styles/style_window.h"
@@ -345,8 +347,12 @@ void ChatSearchIn::showMenu() {
 void ChatSearchIn::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
 	const auto top = QRect(0, 0, width(), st::searchedBarHeight);
-	p.fillRect(top, st::searchedBarBg);
-	p.fillRect(rect().translated(0, st::searchedBarHeight), st::dialogsBg);
+	p.fillRect(top, Ui::ControlFill(st::searchedBarBg));
+	Ui::Material::PaintSurface(
+		p,
+		rect().translated(0, st::searchedBarHeight),
+		Ui::Material::Surface::Navigation,
+		st::dialogsBg);
 
 	p.setFont(st::searchedBarFont);
 	p.setPen(st::searchedBarFg);

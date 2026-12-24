@@ -250,6 +250,44 @@ void PaintSurface(
 	}
 }
 
+void PaintFade(
+		QPainter &p,
+		const QRect &rect,
+		Qt::Edge edge,
+		Surface surface,
+		const style::color &solid) {
+	Expects(edge == Qt::TopEdge || edge == Qt::BottomEdge);
+
+	if (rect.isEmpty()) {
+		return;
+	}
+	const auto top = (edge == Qt::TopEdge);
+	const auto fill = [&](const QColor &color) {
+		auto transparent = color;
+		transparent.setAlpha(0);
+		auto gradient = QLinearGradient(
+			0,
+			rect.y(),
+			0,
+			rect.y() + rect.height());
+		gradient.setColorAt(top ? 0 : 1, color);
+		gradient.setColorAt(top ? 1 : 0, transparent);
+		p.fillRect(rect, gradient);
+	};
+	if (!Active()) {
+		fill(solid->c);
+		return;
+	}
+	const auto mode = p.compositionMode();
+	p.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+	fill(QColor(0, 0, 0));
+	if (!Grabbing()) {
+		p.setCompositionMode(QPainter::CompositionMode_Plus);
+		fill(Fill(surface));
+	}
+	p.setCompositionMode(mode);
+}
+
 void SetOpaquePaint(not_null<QWidget*> widget, bool opaqueInSolidMode) {
 	const auto binding = Binding(widget);
 	binding->opaqueInSolidMode = opaqueInSolidMode;

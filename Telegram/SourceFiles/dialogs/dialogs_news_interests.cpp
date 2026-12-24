@@ -25,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/widgets/labels.h"
 #include "ui/painter.h"
 #include "ui/power_saving.h"
+#include "ui/ui_material.h"
 #include "window/window_session_controller.h"
 
 #include "styles/style_basic.h"
@@ -580,7 +581,8 @@ int NewsFoldersSelector::resizeGetHeight(int newWidth) {
 
 NewsSettingsBlock::NewsSettingsBlock(QWidget *parent)
 : RpWidget(parent) {
-	setAttribute(Qt::WA_OpaquePaintEvent);
+	Ui::Material::SetOpaquePaint(this, true);
+	Ui::Material::RepaintOnFillsChanged(this);
 	setCursor(style::cur_default);
 }
 
@@ -651,7 +653,11 @@ int NewsSettingsBlock::resizeGetHeight(int newWidth) {
 
 void NewsSettingsBlock::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
-	p.fillRect(e->rect(), st::dialogsBg);
+	Ui::Material::PaintSurface(
+		p,
+		e->rect(),
+		Ui::Material::Surface::Conversation,
+		st::dialogsBg);
 
 	const auto &padding = st::newsRowPadding;
 	if (!_label) {

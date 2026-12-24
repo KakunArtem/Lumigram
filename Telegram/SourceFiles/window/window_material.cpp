@@ -142,6 +142,7 @@ struct AdjustmentRule {
 		{ &st::dialogsTextFgOver, { Surface::Navigation }, 5.4 },
 		{ &st::dialogsDateFgOver, { Surface::Navigation }, 5.4 },
 		{ &st::dialogsTextFgServiceOver, { Surface::Navigation }, 5.4 },
+		{ &st::searchedBarFg, { Surface::Navigation }, 5.4 },
 		{ &st::dialogsUnreadBgMuted, {}, 4.5, &st::dialogsUnreadFg },
 		{ &st::dialogsUnreadBgMutedOver, {}, 4.5, &st::dialogsUnreadFgOver },
 	};

@@ -199,6 +199,7 @@ void PaintNewsShortPreview(
 	const NewsRowMetrics &metrics,
 	int outerWidth,
 	QRect clip);
+void PaintNewsBackground(QPainter &p, const QRect &rect, bool over);
 void PaintNewsSeparator(QPainter &p, int left, int height, int outerWidth);
 
 class NewsRow final {

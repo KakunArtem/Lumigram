@@ -39,6 +39,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/text/text_utilities.h"
 #include "ui/painter.h"
 #include "ui/power_saving.h"
+#include "ui/ui_material.h"
+#include "ui/widgets/soft_controls.h"
 
 #include "styles/style_chat.h"
 #include "styles/style_chat_style.h"
@@ -1226,6 +1228,17 @@ bool PaintNewsExpandedPreview(
 			nullptr);
 }
 
+void PaintNewsBackground(QPainter &p, const QRect &rect, bool over) {
+	::Ui::Material::PaintSurface(
+		p,
+		rect,
+		::Ui::Material::Surface::Conversation,
+		over ? st::dialogsBgOver : st::dialogsBg);
+	if (over && ::Ui::Material::Active()) {
+		p.fillRect(rect, ::Ui::ControlFill(st::windowBgOver));
+	}
+}
+
 void PaintNewsSeparator(QPainter &p, int left, int height, int outerWidth) {
 	p.fillRect(
 		style::rtlrect(
@@ -1443,9 +1456,10 @@ TimeId NewsRow::timeChanges(TimeId now) const {
 }
 
 void NewsRow::paint(QPainter &p, const NewsRowPaintContext &context) {
-	p.fillRect(
+	PaintNewsBackground(
+		p,
 		QRect(0, 0, context.width, _height),
-		context.selected ? st::dialogsBgOver : st::dialogsBg);
+		context.selected);
 	if (_ripple) {
 		_ripple->paint(p, 0, 0, context.width);
 		if (_ripple->empty()) {
