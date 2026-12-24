@@ -229,6 +229,11 @@ struct ShownMediaState {
 	friend inline bool operator==(ShownMediaState, ShownMediaState) = default;
 };
 
+extern const char kOptionOpenFromPlace[];
+[[nodiscard]] bool OpenFromPlace();
+void SetOpenPlace(FullMsgId id, Fn<QRect()> place);
+[[nodiscard]] Fn<QRect()> TakeOpenPlace(FullMsgId id);
+
 [[nodiscard]] TimeId ExtractVideoTimestamp(not_null<HistoryItem*> item);
 
 [[nodiscard]] TextWithEntities StripQuoteEntities(TextWithEntities text);

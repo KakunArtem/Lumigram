@@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mainwidget.h"
 #include "mainwindow.h"
 #include "media/player/media_player_instance.h"
+#include "media/view/media_view_open_common.h"
 #include "mtproto/session_private.h"
 #include "settings/settings_common.h"
 #include "ui/boxes/confirm_box.h"
@@ -500,6 +501,7 @@ PreviewRow SetupExperimental(
 			{
 				Media::Player::kOptionDisableAutoplayNext,
 				Window::kOptionExternalMediaViewer,
+				Media::View::kOptionOpenFromPlace,
 				FFmpeg::kOptionFFmpegMultiThread,
 			}
 		},

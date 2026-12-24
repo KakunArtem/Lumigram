@@ -80,6 +80,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mainwidget.h"
 #include "mainwindow.h"
 #include "media/player/media_player_instance.h"
+#include "media/view/media_view_open_common.h"
 #include "payments/payments_reaction_process.h"
 #include "tgw/tgw_scroll.h"
 #include "tgw/tgw_selection.h"
@@ -2842,6 +2843,33 @@ void ListWidget::hideElementOverlay() {
 void ListWidget::elementOpenPhoto(
 		not_null<PhotoData*> photo,
 		FullMsgId context) {
+	if (::Media::View::OpenFromPlace()) {
+		const auto weak = QPointer<ListWidget>(this);
+		::Media::View::SetOpenPlace(context, [=] {
+			const auto list = weak.data();
+			const auto view = list ? list->viewForItem(context) : nullptr;
+			const auto media = view ? view->media() : nullptr;
+			const auto data = view ? view->data()->media() : nullptr;
+			if (!media
+				|| !data
+				|| data->photo() != photo
+				|| view->data()->groupId()) {
+				return QRect();
+			}
+			const auto local = QRect(
+				view->mediaTopLeft(),
+				QSize(media->width(), media->height())
+			).translated(0, list->itemTop(view));
+			const auto visible = QRect(
+				0,
+				list->_visibleTop,
+				list->width(),
+				list->_visibleBottom - list->_visibleTop);
+			return local.intersects(visible)
+				? QRect(list->mapToGlobal(local.topLeft()), local.size())
+				: QRect();
+		});
+	}
 	_delegate->listOpenPhoto(photo, context);
 }
 

@@ -532,6 +532,11 @@ private:
 	[[nodiscard]] int finalContentRotation() const;
 	[[nodiscard]] QRect finalContentRect() const;
 	[[nodiscard]] ContentGeometry contentGeometry() const;
+	[[nodiscard]] float64 placeShown() const;
+	[[nodiscard]] QColor placeFaded(QColor color) const;
+	bool updatePlaceRect();
+	bool startPlaceAnimation(bool closing);
+	void closeByUser();
 	[[nodiscard]] ContentGeometry storiesContentGeometry(
 		const Stories::ContentLayout &layout,
 		float64 scale = 1.) const;
@@ -779,6 +784,11 @@ private:
 
 	ContentGeometry _oldGeometry;
 	Ui::Animations::Simple _geometryAnimation;
+	Fn<QRect()> _place;
+	FullMsgId _placeId;
+	QRectF _placeRect;
+	Ui::Animations::Simple _placeShown;
+	bool _placePending = false;
 	rpl::lifetime _screenGeometryLifetime;
 	std::unique_ptr<QObject> _applicationEventFilter;
 

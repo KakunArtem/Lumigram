@@ -182,6 +182,7 @@ namespace {
 }
 
 constexpr auto kPreloadCount = 3;
+constexpr auto kPlaceDuration = crl::time(200);
 constexpr auto kMaxZoomLevel = 7; // x8
 constexpr auto kZoomToScreenLevel = 1024;
 constexpr auto kPinchZoomStep = 0.25;
@@ -787,7 +788,7 @@ OverlayWidget::OverlayWidget()
 			&& !Core::Sandbox::Instance().isSavingSession()
 			&& !Core::Quitting()) {
 			e->ignore();
-			close();
+			closeByUser();
 			return base::EventFilterResult::Cancel;
 		} else if (type == QEvent::ThemeChange && Platform::IsLinux()) {
 			_window->setWindowIcon(Window::CreateIcon(_session));
@@ -2866,7 +2867,24 @@ OverlayWidget::ContentGeometry OverlayWidget::contentGeometry() const {
 			toRectRotated.height(),
 			toRectRotated.width())
 		: toRectRotated;
-	if (!_geometryAnimation.animating()) {
+	if ((_placePending || _placeShown.animating()) && !toRect.isEmpty()) {
+		const auto shown = placeShown();
+		const auto scale = std::max(
+			_placeRect.width() / toRect.width(),
+			_placeRect.height() / toRect.height());
+		const auto size = toRect.size() * scale;
+		const auto from = QRectF(
+			_placeRect.center().x() - size.width() / 2.,
+			_placeRect.center().y() - size.height() / 2.,
+			size.width(),
+			size.height());
+		const auto rect = QRectF(
+			from.x() + (toRect.x() - from.x()) * shown,
+			from.y() + (toRect.y() - from.y()) * shown,
+			from.width() + (toRect.width() - from.width()) * shown,
+			from.height() + (toRect.height() - from.height()) * shown);
+		return { rect, toRotation, controlsOpacity };
+	} else if (!_geometryAnimation.animating()) {
 		return { toRect, toRotation, controlsOpacity };
 	}
 	const auto fromRect = _oldGeometry.rect;
@@ -3337,6 +3355,60 @@ void OverlayWidget::close() {
 	}
 	hide();
 	_helper->clearState();
+}
+
+void OverlayWidget::closeByUser() {
+	if (isHidden()) {
+		return;
+	} else if (!_place
+		|| _placeShown.animating()
+		|| !_photo
+		|| !_message
+		|| (_message->fullId() != _placeId)
+		|| !OpenFromPlace()
+		|| !startPlaceAnimation(true)) {
+		close();
+	}
+}
+
+bool OverlayWidget::updatePlaceRect() {
+	const auto global = _place ? _place() : QRect();
+	if (global.isEmpty()) {
+		return false;
+	}
+	_placeRect = QRectF(QRect(
+		_widget->mapFromGlobal(global.topLeft()),
+		global.size()));
+	return true;
+}
+
+bool OverlayWidget::startPlaceAnimation(bool closing) {
+	if (!updatePlaceRect()) {
+		return false;
+	}
+	_placeShown.start([=] {
+		if (closing && !_placeShown.animating()) {
+			close();
+		} else {
+			update();
+		}
+	}, closing ? 1. : 0., closing ? 0. : 1., kPlaceDuration, anim::easeOutCubic);
+	return true;
+}
+
+float64 OverlayWidget::placeShown() const {
+	return _placePending ? 0. : _placeShown.value(1.);
+}
+
+QColor OverlayWidget::placeFaded(QColor color) const {
+	const auto shown = placeShown();
+	return (shown < 1.)
+		? QColor(
+			anim::interpolate(0, color.red(), shown),
+			anim::interpolate(0, color.green(), shown),
+			anim::interpolate(0, color.blue(), shown),
+			anim::interpolate(0, color.alpha(), shown))
+		: color;
 }
 
 void OverlayWidget::minimize() {
@@ -4770,6 +4842,8 @@ not_null<QWidget*> OverlayWidget::widget() const {
 }
 
 void OverlayWidget::hide() {
+	_placeShown.stop();
+	_placePending = false;
 	clearBeforeHide();
 	applyHideWindowWorkaround();
 	_window->hide();
@@ -4812,6 +4886,11 @@ void OverlayWidget::show(OpenRequest request) {
 	const auto contextPeer = request.peer();
 	const auto contextTopicRootId = request.topicRootId();
 	const auto contextMonoforumPeerId = request.monoforumPeerId();
+	auto place = TakeOpenPlace(
+		contextItem ? contextItem->fullId() : FullMsgId());
+	_placeShown.stop();
+	_placePending = false;
+	_place = nullptr;
 	_drawButtonEnabled = request.showDrawButton();
 	if (!request.continueStreaming() && !request.startTime() && !_reShow) {
 		if (_message && (_message == contextItem)) {
@@ -4877,6 +4956,11 @@ void OverlayWidget::show(OpenRequest request) {
 		}
 		assignMediaPointer(photo);
 
+		if (place && _opengl && contextItem && !story && isHidden()) {
+			_place = std::move(place);
+			_placeId = contextItem->fullId();
+			_placePending = true;
+		}
 		displayPhoto(photo);
 		preloadData(0);
 		activateControls();
@@ -6861,6 +6945,16 @@ Ui::GL::ChosenRenderer OverlayWidget::chooseRenderer(
 }
 
 void OverlayWidget::paint(not_null<Renderer*> renderer) {
+	if (_placePending && !updatePlaceRect()) {
+		_placePending = false;
+	} else if (_placePending) {
+		// The clock starts once the window is up, not while it is shown.
+		InvokeQueued(_widget.get(), [=] {
+			if (base::take(_placePending) && !startPlaceAnimation(false)) {
+				update();
+			}
+		});
+	}
 	renderer->paintBackground();
 	if (contentShown()) {
 		if (videoShown()) {
@@ -7892,7 +7986,7 @@ void OverlayWidget::handleKeyPress(not_null<QKeyEvent*> e) {
 		if (_document && _document->loading() && !_streamed) {
 			handleDocumentClick();
 		} else {
-			close();
+			closeByUser();
 		}
 	} else if (key == Qt::Key_Copy || (key == Qt::Key_C && ctrl)) {
 		if (!copyRecognitionSelection()) {
@@ -9126,7 +9220,7 @@ void OverlayWidget::handleMouseRelease(
 				|| !documentBubbleShown()
 				|| !_docRect.contains(position)) {
 				if (!_stories || _stories->closeByClickAt(position)) {
-					close();
+					closeByUser();
 				}
 			}
 		}

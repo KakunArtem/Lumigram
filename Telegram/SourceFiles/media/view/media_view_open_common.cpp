@@ -7,11 +7,43 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "media/view/media_view_open_common.h"
 
+#include "base/options.h"
 #include "data/data_media_types.h"
 #include "data/data_web_page.h"
 #include "history/history_item.h"
+#include "ui/effects/soft_motion.h"
 
 namespace Media::View {
+namespace {
+
+base::options::toggle OptionOpenFromPlace({
+	.id = kOptionOpenFromPlace,
+	.name = "Open photos from their place",
+	.description = "A photo in a chat grows into the media viewer"
+		" and returns to its place. Needs advanced animations.",
+});
+
+struct {
+	FullMsgId id;
+	Fn<QRect()> place;
+} NextOpenPlace;
+
+} // namespace
+
+const char kOptionOpenFromPlace[] = "viewer-open-from-place";
+
+bool OpenFromPlace() {
+	return OptionOpenFromPlace.value() && Ui::AdvancedMotion();
+}
+
+void SetOpenPlace(FullMsgId id, Fn<QRect()> place) {
+	NextOpenPlace = { id, std::move(place) };
+}
+
+Fn<QRect()> TakeOpenPlace(FullMsgId id) {
+	const auto taken = base::take(NextOpenPlace);
+	return (id && taken.id == id) ? taken.place : nullptr;
+}
 
 OpenRequest::OpenRequest(
 	Window::SessionController *controller,
