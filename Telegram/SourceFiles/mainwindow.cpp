@@ -27,6 +27,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mainwidget.h"
 #include "settings/settings_intro.h"
 #include "storage/storage_account.h"
+#include "test/test_agent.h"
+#include "test/test_session_end.h"
 #include "ui/effects/layer_backdrop.h"
 #include "ui/widgets/tooltip.h"
 #include "ui/emoji_config.h"
@@ -80,6 +82,7 @@ const char kOptionAutoScrollInactiveChat[]
 
 MainWindow::MainWindow(not_null<Window::Controller*> controller)
 : Platform::MainWindow(controller) {
+	Test::PrepareWindow(this);
 	resize(st::windowDefaultWidth, st::windowDefaultHeight);
 
 	setLocale(QLocale(QLocale::English, QLocale::UnitedStates));
@@ -283,6 +286,9 @@ void MainWindow::setupIntro(
 		Intro::EnterPoint point,
 		Main::Account *accountBeforeIntro,
 		QPixmap oldContentCache) {
+	if (Test::BlockIntroAfterSessionEnd(this)) {
+		return;
+	}
 	auto animated = (_main || _passcodeLock || _setupEmailLock);
 
 	destroyLayer();
@@ -318,6 +324,7 @@ void MainWindow::setupIntro(
 
 void MainWindow::setupMain(
 		MsgId singlePeerShowAtMsgId,
+		const MessageHighlightId &highlight,
 		QPixmap oldContentCache) {
 	Expects(account().sessionExists());
 
@@ -341,9 +348,9 @@ void MainWindow::setupMain(
 	_main = std::move(created);
 	updateControlsGeometry();
 	Ui::SendPendingMoveResizeEvents(_main);
-	_main->controller()->showByInitialId(
-		Window::SectionShow::Way::ClearStack,
-		singlePeerShowAtMsgId);
+	auto params = Window::SectionShow(Window::SectionShow::Way::ClearStack);
+	params.highlight = highlight;
+	_main->controller()->showByInitialId(params, singlePeerShowAtMsgId);
 	if (_passcodeLock || _setupEmailLock) {
 		_main->hide();
 	} else {

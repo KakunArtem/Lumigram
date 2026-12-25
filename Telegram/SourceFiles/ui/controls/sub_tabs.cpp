@@ -44,15 +44,15 @@ void SubTabs::setTabs(
 	auto x = st::giftBoxTabsMargin.left();
 	auto y = st::giftBoxTabsMargin.top();
 
+	cancelReorder();
 	_glide.stop();
 	setSelected(-1);
-	_buttons.resize(tabs.size());
-	const auto padding = st::giftBoxTabPadding;
-	auto activeId = (_active >= 0
-		&& ranges::contains(tabs, _buttons[_active].tab.id, &Tab::id))
+	const auto activeId = (_active >= 0)
 		? _buttons[_active].tab.id
 		: QString();
 	_active = -1;
+	_buttons.resize(tabs.size());
+	const auto padding = st::giftBoxTabPadding;
 	context.repaint = [=] { update(); };
 	for (auto i = 0, count = int(tabs.size()); i != count; ++i) {
 		auto &tab = tabs[i];
@@ -529,6 +529,7 @@ void SubTabs::finishReorder() {
 		current.shift = 0;
 	}
 
+	_active = base::reorder_index(_active, index, result);
 	base::reorder(_buttons, index, result);
 
 	auto x = st::giftBoxTabsMargin.left();
@@ -544,6 +545,9 @@ void SubTabs::finishReorder() {
 	}
 
 	for (auto i = 0; i < _buttons.size(); ++i) {
+		_buttons[i].shiftAnimation.setCallback([=, this] {
+			updateShift(i);
+		});
 		moveToShift(i, 0);
 	}
 

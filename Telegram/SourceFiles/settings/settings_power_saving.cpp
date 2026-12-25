@@ -208,6 +208,7 @@ EditFlagsDescriptor<PowerSaving::Flags> PowerSavingLabels() {
 		},
 		{ kChatSpoiler, tr::lng_settings_power_chat_spoiler(tr::now) },
 		{ kChatEffects, tr::lng_settings_power_chat_effects(tr::now) },
+		{ kChatUserpics, tr::lng_settings_power_chat_userpics(tr::now) },
 	};
 	auto calls = std::vector<Label>{
 		{
