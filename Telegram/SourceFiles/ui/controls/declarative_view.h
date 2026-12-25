@@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/controls/declarative_layout.h"
 #include "ui/effects/animations.h"
 #include "ui/rp_widget.h"
+#include "ui/ui_material.h"
 
 namespace style {
 struct IconButton;
@@ -47,7 +48,10 @@ struct Button {
 
 class View final : public RpWidget {
 public:
-	View(QWidget *parent, style::color background);
+	View(
+		QWidget *parent,
+		style::color background,
+		std::optional<Material::Surface> surface = std::nullopt);
 
 	[[nodiscard]] Item painted(Painted args);
 	[[nodiscard]] Item button(Button args);
@@ -70,6 +74,7 @@ private:
 	void layoutContent();
 
 	const style::color _background;
+	const std::optional<Material::Surface> _surface;
 	Item _root;
 	std::vector<Run> _runs;
 
@@ -80,6 +85,7 @@ public:
 	struct Args {
 		not_null<RpWidget*> under;
 		style::color background;
+		std::optional<Material::Surface> surface;
 		rpl::producer<QString> accessibleName;
 	};
 
@@ -92,10 +98,12 @@ protected:
 	void paintEvent(QPaintEvent *e) override;
 
 private:
+	[[nodiscard]] bool material() const;
 	void positionView(float64 progress);
 
 	const not_null<RpWidget*> _under;
 	const style::color _background;
+	const std::optional<Material::Surface> _surface;
 	View _view;
 	QPixmap _cache;
 	bool _shown = false;

@@ -55,9 +55,16 @@ Item Widget(not_null<RpWidget*> widget, QSize minimum) {
 	};
 }
 
-View::View(QWidget *parent, style::color background)
+View::View(
+		QWidget *parent,
+		style::color background,
+		std::optional<Material::Surface> surface)
 : RpWidget(parent)
-, _background(background) {
+, _background(background)
+, _surface(surface) {
+	if (_surface) {
+		Material::RepaintOnFillsChanged(this);
+	}
 }
 
 Item View::button(Button args) {
@@ -148,7 +155,11 @@ void View::layoutContent() {
 
 void View::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
-	p.fillRect(rect(), _background);
+	if (_surface) {
+		Material::PaintSurface(p, rect(), *_surface, _background);
+	} else {
+		p.fillRect(rect(), _background);
+	}
 	for (const auto &run : _runs) {
 		if (run.rect.isEmpty()) {
 			continue;
@@ -169,8 +180,12 @@ Slide::Slide(QWidget *parent, Args args)
 : RpWidget(parent)
 , _under(args.under)
 , _background(args.background)
-, _view(this, args.background) {
+, _surface(args.surface)
+, _view(this, args.background, args.surface) {
 	hide();
+	if (_surface) {
+		Material::RepaintOnFillsChanged(this);
+	}
 	_under->geometryValue() | rpl::on_next([=](QRect rect) {
 		setGeometry(rect);
 		_view.resizeContent(rect.size());
@@ -201,7 +216,10 @@ void Slide::toggle(bool shown, anim::type animated) {
 		return;
 	}
 	if (_cache.isNull()) {
-		_cache = GrabWidget(_under, {}, _background->c);
+		_cache = GrabWidget(
+			_under,
+			{},
+			material() ? Material::Fill(*_surface) : _background->c);
 	}
 	_animation.start(
 		[=](float64 progress) { positionView(progress); },
@@ -215,6 +233,10 @@ void Slide::toggle(bool shown, anim::type animated) {
 	});
 }
 
+bool Slide::material() const {
+	return _surface && Material::Active();
+}
+
 void Slide::positionView(float64 progress) {
 	_view.move(0, anim::interpolate(-height(), 0, progress));
 	update();
@@ -222,8 +244,15 @@ void Slide::positionView(float64 progress) {
 
 void Slide::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
-	p.fillRect(rect(), _background);
+	if (_surface) {
+		Material::PaintSurface(p, rect(), *_surface, _background);
+	} else {
+		p.fillRect(rect(), _background);
+	}
 	if (!_cache.isNull()) {
+		if (material()) {
+			p.setCompositionMode(QPainter::CompositionMode_Source);
+		}
 		p.drawPixmap(0, _view.y() + height(), _cache);
 	}
 }

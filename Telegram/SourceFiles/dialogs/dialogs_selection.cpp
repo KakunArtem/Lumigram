@@ -387,6 +387,7 @@ void Selection::setupBar() {
 	auto args = D::Slide::Args{
 		.under = _header,
 		.background = st::dialogsBg,
+		.surface = Ui::Material::Surface::Navigation,
 		.accessibleName = _barUpdates.events() | rpl::map([](int count) {
 			return tr::lng_dialogs_selected(tr::now, lt_count, count);
 		}),
