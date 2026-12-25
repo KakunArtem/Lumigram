@@ -87,6 +87,54 @@ soft bar, and the message bar at the bottom is a rounded field. Unread
 counters for muted chats are toned down so the chats you care about stand
 out.
 
+### Two panels, a hint of color
+
+The chat list is a panel of its own, with a thin border and round corners,
+next to the open chat. The open chat and the chosen folder wear a light tint
+of your accent color instead of a solid block. The chat header shows the
+chat's picture next to its name, and folders have line icons, with a filled
+one for the folder you're in.
+
+With the frosted glass on, the chat panel also takes a faint tint of the open
+chat's color, and the chat list a tint of your accent color.
+
+### Small bars that float
+
+![A channel with the unread messages mark and a small floating bar at the bottom](docs/assets/lumigram-channel.png)
+
+Join, Unmute and similar actions are a small floating bar instead of a strip
+across the window, also in topics, comments, pinned messages and search in a
+chat. The unread messages mark is an accent bubble on a thin line. Date
+pills, service messages and "Select a chat" are soft tints of the panel. The
+message field, the floating date and the jump buttons sit on a gentle shadow.
+
+### Smooth movement
+
+![The Power Usage box with the Advanced animations switch](docs/assets/lumigram-animations.png)
+
+Things glide into place instead of snapping:
+
+- The highlight glides from one chat or folder to the next.
+- A chat that changes its place in the list slides there.
+- Dialogs grow slightly as they fade in, and close faster.
+- The reply, edit and forward strip above the message field slides open and
+  closed.
+- With the frosted glass on, going to a screen or back is a short move and a
+  fade.
+
+It is on from the start. It steps aside in battery saving mode and when
+animation effects are off in Windows (see
+[Change the look](#change-the-look)).
+
+### Select several chats
+
+![Three chats selected, with pin, archive, mute and read buttons above the chat list](docs/assets/lumigram-select.png)
+
+Hold Shift and click chats, or right-click one and choose **Select chats**.
+Then pin, archive, mute or mark them as read together, with more actions in
+the menu. The bar that replaces the search field sits on the same panel as
+the chat list.
+
 ### Share and forward without the clutter
 
 Sharing or forwarding a message opens a cleaner window: a rounded list of
@@ -113,12 +161,14 @@ the clock all switch together (see [App icon](#app-icon)).
 ### Always current
 
 Lumigram follows every Telegram Desktop release. New Telegram features
-arrive here too, usually within a week.
+arrive here too, usually within a week. The
+[Releases page](https://github.com/KakunArtem/Lumigram/releases) lists what
+is new in each version.
 
 ### Your choice
 
-The frosted glass and the Soft Panels layout can each be turned off in
-**Settings → Advanced** (see [Change the look](#change-the-look)).
+The frosted glass, the Soft Panels layout, the soft color and the smooth
+movement can each be turned off (see [Change the look](#change-the-look)).
 
 ## Install it
 
@@ -148,6 +198,21 @@ Open **Settings → Advanced** and look for these switches:
 | Use window transparency | Frosted glass behind the main window |
 | Use Soft Panels layout | Rounded cards in settings, menus and dialogs |
 | Use transparency in menus | Frosted glass behind right-click and other menus |
+
+Two more switches live elsewhere:
+
+| Switch | Where | What it does |
+| --- | --- | --- |
+| Soft color in panels and lock screen | Settings → Chat Settings | The faint tint of the open chat's color and of your accent color |
+| Advanced animations | Settings → Advanced → Battery and Animations | The smooth movement of highlights, chats, dialogs and screens |
+
+Three experiments wait under **Settings → Advanced → Experimental settings**.
+They are off by default, and each needs **Advanced animations** on:
+
+- **Fade menu items in.**
+- **Open photos from their place.** A single photo grows from the message
+  into the viewer and returns on Escape.
+- **Smooth mouse wheel scrolling.**
 
 Want new message pop-ups to look like Windows' own? Turn on **Use Windows
 notifications** in **Settings → Notifications**.
