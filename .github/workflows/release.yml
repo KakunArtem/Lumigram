@@ -2,7 +2,8 @@ name: Release.
 
 # Builds a Lumigram release on GitHub-hosted runners and drafts a GitHub release.
 # Signing goes through SignPath Foundation (see CODE_SIGNING_POLICY.md) and is
-# off until the project is approved; then run with "sign" checked.
+# off until the project is approved; then run with "sign" checked. With "draft"
+# unchecked it only builds the installer and leaves it with the run.
 #
 # Secrets: TDESKTOP_API_ID, TDESKTOP_API_HASH (Lumigram's API credentials),
 #          SIGNPATH_API_TOKEN (only when signing).
@@ -21,6 +22,11 @@ on:
         required: true
         type: boolean
         default: false
+      draft:
+        description: 'Draft the GitHub release. Uncheck to only build the installer, kept with the run for 7 days.'
+        required: true
+        type: boolean
+        default: true
 
 concurrency:
   group: release
@@ -397,7 +403,7 @@ jobs:
   publish:
     name: Draft the GitHub release
     needs: [build, package, sign-installer]
-    if: always() && needs.package.result == 'success' && (needs.sign-installer.result == 'success' || needs.sign-installer.result == 'skipped')
+    if: always() && inputs.draft && needs.package.result == 'success' && (needs.sign-installer.result == 'success' || needs.sign-installer.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
