@@ -132,3 +132,56 @@ small. Two are left:
 - **The folder list's highlight** on the spring. It shares the code that was
   measured in the chat list.
 - **The look**, which is the user's to judge.
+
+## Fast clicking, 2026-12-26
+
+Built and checked; the feel waits for the user. The user reported that the
+highlight is too slow when chats are clicked quickly, with a screen
+recording of the released build.
+
+Read frame by frame at 30 frames a second, the recording shows a click
+about every 200 ms and the highlight clearly on the clicked chat about
+280 ms after the press, so it trails by one chat. Three things add up:
+
+- about 100 ms between the press and the chat opening, which is the mouse
+  button being held and is unchanged;
+- about 130 ms of movement, because the spring is soft and each busy frame
+  while a chat loads counted for 20 ms at most;
+- the press ripple, which was painted over the highlight and hid it for the
+  200 ms it takes to fade.
+
+What changed:
+
+- A move that starts within 500 ms of the one before is a quick one: the
+  spring is three times stiffer (84 radians a second) and late frames count
+  in full. With Advanced off the glide takes 70 ms in place of 180 ms. A
+  first click, or a click after a pause, moves as before. The folder list
+  and the small tabs share the code and behave the same.
+- The press ripple is not painted where the open chat's highlight is, so the
+  highlight shows as soon as it arrives. A pressed chat that is already open
+  shows no ripple.
+
+![Before and now, 150 ms after the second of two fast clicks](images/selection-fast-clicks/second-click-150ms.png)
+
+How it was checked: the unit test, and a disposable `-testagent` scenario in
+the real app with a hidden window, offline, with made-up chats, launched
+with Advanced on and off. The same scenario was also built with both
+changes switched off, to see that it tells the two apart. Debug build, 100%.
+
+| Row | Now, Advanced | Now, Standard | Before, Advanced | Before, Standard |
+| --- | --- | --- | --- | --- |
+| Unit test | Pass: `test_window_material`, 667 checks | - | - | - |
+| Runs | Pass: 13 checks | Pass: 12 checks | 5 of 13 fail | 5 of 12 fail |
+| First click after a pause, 5 chats away, 200 ms later | 39 px short, as before | 6 px short | 44 px short | 7 px short |
+| Second click, 100 ms later | 75% of the way | 84% | 17% | 42% |
+| Second click, 200 ms later | On the chat | On the chat | 42 px short | 8 px short |
+| Third click, 9 chats away, 200 ms later | On the chat | On the chat | 65 px short | 10 px short |
+| A pressed chat while the highlight is on its way | Shows its ripple | The same | The same | The same |
+| The pressed chat 150 ms after a second fast click | 57 of 60 px are the highlight | 60 of 60 | 0 of 60: the ripple covers it | 0 of 60 |
+| Where it ends | On the chat pressed | The same | The same | The same |
+
+Not verified: a signed-in account with real chats in the optimised build,
+where the recording was made; the folder list and the small tabs in quick
+moves; other scales. The app links here only with the speech file held at
+the old library's calls for the test build, as the libraries are not
+rebuilt for 7.5.4.

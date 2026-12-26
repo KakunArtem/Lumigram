@@ -1168,6 +1168,37 @@ void TestSelectionSpring() {
 		Check(area.y() == 0 && area.bottom() >= lowest + 62 - 1,
 			"a spring glide turned back repaints as far as it went");
 	}
+	{
+		const auto response = Ui::kQuickSpringResponse;
+		auto usual = Ui::SelectionSpring();
+		auto quick = Ui::SelectionSpring();
+		usual.start(row(0), row(124));
+		quick.start(row(0), row(124), response);
+		auto inside = true;
+		auto arrived = -1;
+		for (auto i = 0; i != 13; ++i) {
+			usual.advance(step);
+			const auto moving = quick.advance(step, response);
+			inside = inside && (quick.rect(row(124)).y() <= 124);
+			if (!moving && arrived < 0) {
+				arrived = i;
+			}
+			if (i == 3) {
+				Check(quick.rect(row(124)).y() > 2 * usual.rect(row(124)).y(),
+					"a quick spring glide is well ahead after 32 ms");
+			}
+		}
+		Check(inside, "a quick spring glide never passes the new row");
+		Check(arrived >= 0 && quick.rect(row(124)) == row(124),
+			"a quick spring glide arrives within 104 ms");
+		Check(usual.rect(row(124)) != row(124),
+			"the usual spring glide is still on its way then");
+
+		auto late = Ui::SelectionSpring();
+		late.start(row(0), row(124), response);
+		Check(!late.advance(0.12, response) && late.rect(row(124)) == row(124),
+			"one late frame lands a quick spring glide");
+	}
 }
 
 void TestAdvancedMotion() {

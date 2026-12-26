@@ -131,7 +131,10 @@ Windows 11 as the design target.
   is built too; its feel waits for the user. So is the
   [small new movement](checks/animation-small.md): the highlight on a
   spring, gliding small tabs, press feedback, the jump counter and the
-  sliding reply strip. And the
+  sliding reply strip. On 2026-12-26 the user found the highlight too
+  slow when clicking chats quickly; it now
+  [keeps up](checks/animation-small.md#fast-clicking-2026-12-26), and its
+  feel waits for the user. And the
   [larger transitions](checks/animation-larger.md): dialogs that grow as
   they fade, chats sliding to their new place in the list, and, in a
   translucent window, a screen change by a short move and a fade. The

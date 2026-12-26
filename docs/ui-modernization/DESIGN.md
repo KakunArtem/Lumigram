@@ -163,7 +163,10 @@ Durations are constants in code, not style values, so the
 | Value | Constant | File | Used for |
 | --- | --- | --- | --- |
 | 180 ms, `anim::easeOutCubic` | `kGlideDuration` | `SourceFiles/ui/ui_selection_glide.cpp` | The highlight of the open chat and folder gliding to the next one |
-| 20 ms | `kMaxStep` | the same file | The most one late frame counts for in a glide |
+| 20 ms | `kMaxStep` | the same file | The most one late frame counts for in a glide, except during fast clicking |
+| 500 ms | `kQuickGap` | the same file | Fast clicking: the highlight moved less than this long ago. Its next move is quicker and late frames count in full, so it keeps up |
+| 70 ms, `anim::easeOutCubic` | `kQuickGlideDuration` | the same file | The glide during fast clicking |
+| 84 radians a second, critically damped | `Ui::kQuickSpringResponse` | `SourceFiles/ui/ui_selection_glide.h` | The highlight's spring during fast clicking, with Advanced on: three times the usual one |
 | 150 ms, `anim::easeOutCubic` | `slideWrapDuration` in `lib_ui/ui/basic.style` | `lib_ui/ui/wrap/slide_wrap.cpp` | Bars and sections that slide open or closed; the curve is linear with the layout off |
 | The same spring, 0.5 px, 1000 ms at most | `kSpringPrecision`, `kSpringMaxDuration` | the same file | The highlight with Advanced on: a second click turns it without losing its speed |
 | 0.97, 120 ms, `anim::easeOutCubic` | `kPressScale`, `kPressDuration` | `lib_ui/ui/widgets/buttons.cpp` | A pill button (`FlatButton` with a capsule) while held. Advanced only |

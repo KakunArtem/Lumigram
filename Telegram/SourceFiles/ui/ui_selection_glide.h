@@ -21,12 +21,17 @@ namespace Ui {
 	const QRect &to,
 	float64 progress);
 
+inline constexpr auto kQuickSpringResponse = 3 * kSpringResponse;
+
 struct SelectionSpring {
 	std::array<SpringValue, 4> sides;
 	std::array<float64, 4> reach = {};
 
-	void start(const QRect &from, const QRect &to);
-	bool advance(float64 seconds);
+	void start(
+		const QRect &from,
+		const QRect &to,
+		float64 response = kSpringResponse);
+	bool advance(float64 seconds, float64 response = kSpringResponse);
 	[[nodiscard]] QRect rect(const QRect &to) const;
 	[[nodiscard]] QRect area(const QRect &to) const;
 };
@@ -44,14 +49,18 @@ public:
 
 private:
 	bool step(crl::time now);
+	[[nodiscard]] float64 response() const;
+	[[nodiscard]] crl::time duration() const;
 
 	const Fn<void()> _repaint;
 	Animations::Basic _animation;
 	SelectionSpring _spring;
 	QRect _from;
+	crl::time _started = 0;
 	crl::time _last = 0;
 	crl::time _elapsed = 0;
 	bool _springing = false;
+	bool _quick = false;
 
 };
 

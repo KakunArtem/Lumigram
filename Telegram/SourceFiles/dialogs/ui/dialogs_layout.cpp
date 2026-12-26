@@ -1596,15 +1596,24 @@ void PaintRowRipple(
 	if (!::Ui::Material::SoftPanels()) {
 		row.paintRipple(p, 0, 0, context.width, colorOverride);
 		return;
-	} else if (!row.hasRipple()) {
+	} else if (!row.hasRipple()
+		|| (context.softActive && !context.selectionGlide)) {
 		return;
 	}
 	const auto radius = st::dialogsSoftPanelsRowRadius;
-	auto clip = QPainterPath();
-	clip.addRoundedRect(
-		QRectF(RowPillRect(geometry, context.narrow)),
-		radius,
-		radius);
+	const auto pill = [&](const QRect &rect) {
+		auto result = QPainterPath();
+		result.addRoundedRect(
+			QRectF(RowPillRect(rect, context.narrow)),
+			radius,
+			radius);
+		return result;
+	};
+	auto clip = pill(geometry);
+	if (context.selectionGlide) {
+		// The arriving highlight covers the press ripple.
+		clip = clip.subtracted(pill(*context.selectionGlide));
+	}
 	p.save();
 	p.setRenderHint(QPainter::Antialiasing);
 	p.setClipPath(clip, Qt::IntersectClip);

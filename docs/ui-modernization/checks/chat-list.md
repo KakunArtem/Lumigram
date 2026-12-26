@@ -11,7 +11,9 @@ with margins 6, 1, 2, 1, or 4, 1, 4, 1 in the narrow list. Hover uses the soft h
 while material is active and `dialogsBgOver` without it. The open chat is the
 `SelectedFill()` pill with the row's normal text, badge and icon colors; it was opaque
 until the [light tint](#light-tint-2026-12-23). The press ripple
-is clipped to the pill. The archive row, search results, hashtag rows and peer results
+is clipped to the pill and, since
+[2026-12-26](animation-small.md#fast-clicking-2026-12-26), is not painted where the open
+chat's pill is. The archive row, search results, hashtag rows and peer results
 use the same pill.
 
 The search field is a 34 px, 9 px radius pill in the Bar role with `Border(Surface::Bar)`,
