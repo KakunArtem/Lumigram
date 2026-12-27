@@ -135,7 +135,11 @@ small. Two are left:
 
 ## Fast clicking, 2026-12-26
 
-Built and checked; the feel waits for the user. The user reported that the
+Built and checked. On 2026-12-27, after trying the optimised build, the user
+said the lag is still there and that more speed would not help; from a
+[moving mockup](../polish-references/selection-press/README.md) of other
+ways to answer a click they chose the
+[glide that starts on press](#glide-on-press-2026-12-27). The user reported that the
 highlight is too slow when chats are clicked quickly, with a screen
 recording of the released build.
 
@@ -185,3 +189,62 @@ where the recording was made; the folder list and the small tabs in quick
 moves; other scales. The app links here only with the speech file held at
 the old library's calls for the test build, as the libraries are not
 rebuilt for 7.5.4.
+
+## Glide on press, 2026-12-27
+
+Built and checked; the feel in the optimised build is the user's to judge.
+From the [moving mockup](../polish-references/selection-press/README.md)
+the user chose "B. Glide starts on press".
+
+A chat opens when the mouse button comes up, about 100 ms after it goes
+down. Until now the highlight waited for that and the pressed chat showed a
+grey ripple, so grey came first and blue second however fast the highlight
+moved. Now, in the chat list:
+
+- The highlight starts to glide to a chat the moment the left button goes
+  down on it, and the chat shows no ripple. The glide takes 120 ms; with
+  Advanced on it is a spring of 40 radians a second. Late frames count in
+  full, so it lands while the chat loads.
+- When the button comes up the chat opens and the highlight is there or
+  finishes its way; it does not start again.
+- While the button is held the highlight waits on the pressed chat, which is
+  not open yet. If the press does not open that chat (a drag starts, the
+  pointer leaves the list, the chat preview opens) it glides back. If
+  another chat opens while the button is held, it follows that chat.
+- Left alone, with the ripple as before: a press with Ctrl, Shift, Alt or
+  the Windows key, the other mouse buttons, forums, the archive, a userpic
+  with a story ring, the chat that is already open, search results, and the
+  list while no open chat is shown in it. The folder list and the small
+  tabs are unchanged, and so is a chat opened without the mouse.
+- The grey hover fill of a row is not painted under the highlight, so the
+  highlight has the same shade on the pressed chat as on the open one.
+
+![The highlight about 50 ms and 130 ms after the press, and while held](images/selection-press/press-hold.png)
+
+How it was checked: the unit test, and a disposable `-testagent` scenario in
+the real app with a hidden window, offline, with made-up chats, launched
+with Advanced on and off. Debug build, 100%, day theme. One Standard run
+failed because keys typed on the desktop reached the test window and left a
+draft, which moved a chat to the top of the list; the rerun passed.
+
+| Row | Advanced | Standard |
+| --- | --- | --- |
+| Unit test | Pass: `test_window_material`, 671 checks | - |
+| Runs | Pass: 28 checks | Pass: 27 checks |
+| Button down on a chat 5 away, 54 ms later | 64% of the way | 83% |
+| The same, 132 ms later | 97% | On the chat |
+| Still held, 400 ms later | On the chat; the chat is not open | The same |
+| The pressed chat while the highlight is on its way | Hover fill only, no ripple | The same |
+| Button up | The chat opens; the highlight is on it in the first frame and stays | The same |
+| A press dropped by leaving the list, 42 ms later | 87% of the way back | 94% |
+| The same, 500 ms later | On the open chat; no other chat opened | The same |
+| Three clicks 100 ms apart, 100 ms after each | 93%, 91% and 90% of the way | 99% or more each |
+| Where they end | On the last chat clicked, which is open | The same |
+| Another chat opened while the button is held | The highlight goes to that chat and stays there after the press is dropped | The same |
+
+Not verified: a signed-in account with real chats in the optimised build,
+which is where the lag was seen; a real mouse, where the button is held for
+about 100 ms and the glide has that long before the chat starts to load (the
+test's clicks press and release at once); a press dropped by a real drag;
+forums, the archive and story rings, which were read and not run; night
+theme and the translucent window; other scales.

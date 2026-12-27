@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected chat: four ways to answer a click</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1b2735; font: 14px/1.4 "App Sans", "Segoe UI", system-ui, sans-serif; }
+.page { max-width: 1240px; padding: 20px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+p { margin: 0 0 12px; color: #4a5868; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 16px; }
+.set { display: flex; gap: 6px; align-items: center; }
+.set span { color: #4a5868; }
+button { font: inherit; }
+.controls button { min-height: 32px; padding: 4px 12px; border-radius: 8px; border: 1px solid #c7d0da; background: #f4f6f9; color: #1b2735; cursor: pointer; }
+.controls button[aria-pressed=true] { background: #dcecf8; border-color: #2c7fb5; color: #0b4f7c; font-weight: 600; }
+.lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 980px) { .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .lists { grid-template-columns: minmax(0, 1fr); } }
+.card p { min-height: 78px; margin-bottom: 8px; font-size: 13px; }
+.note { margin: 8px 0 0; min-height: 38px; font-size: 13px; color: #1b2735; }
+
+.win { --bg: linear-gradient(100deg, #e0e8ef, #e9e9e9 60%, #dbe7ee); --edge: rgba(19, 35, 53, .12); --t: #17212b; --s: #4c5661; --on: rgba(64, 167, 227, .16); --grey: rgba(21, 38, 58, .09); --hover: rgba(21, 38, 58, .05); --plain: rgba(21, 38, 58, .12); --link: #00517e;
+  border: 1px solid var(--edge); border-radius: 14px; background: var(--bg); color: var(--t); font-size: 13px; line-height: 1.35; overflow: hidden; user-select: none; }
+.night .win { --bg: linear-gradient(100deg, #1b2a3b, #1e2935 60%, #1a2c40); --edge: rgba(242, 246, 251, .14); --t: #f5f5f5; --s: #a9b8c7; --on: rgba(82, 136, 193, .26); --grey: rgba(238, 243, 249, .10); --hover: rgba(238, 243, 249, .05); --plain: rgba(238, 243, 249, .14); --link: #a9d4fb; }
+.open { height: 38px; padding: 9px 12px; border-bottom: 1px solid var(--edge); color: var(--s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.open b { color: var(--link); font-weight: 600; }
+.rows { position: relative; padding: 4px 0; }
+.pill { position: absolute; left: 6px; right: 4px; top: 5px; height: 60px; border-radius: 10px; background: var(--on); pointer-events: none; }
+.row { position: relative; display: flex; gap: 10px; align-items: center; width: 100%; height: 62px; padding: 0 12px; border: 0; background: none; color: var(--t); text-align: left; cursor: pointer; touch-action: manipulation; }
+.fill { position: absolute; left: 6px; right: 4px; top: 1px; bottom: 1px; border-radius: 10px; overflow: hidden; }
+.row:hover .fill { background: var(--hover); }
+.rip { position: absolute; border-radius: 50%; background: var(--on); }
+.rip.grey { background: var(--grey); }
+.rip.hold { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }
+[data-mode=neutral] .rip { background: var(--plain); }
+.row > i, .row > div { position: relative; }
+.row i { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; color: #fff; font-style: normal; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.row div { flex: 1; min-width: 0; }
+.row b, .row div span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row b { font-weight: 600; margin-bottom: 2px; }
+.row div span { color: var(--s); }
+</style>
+</head>
+<body class="night">
+<div class="page">
+  <h1>Selected chat: four ways to answer a click</h1>
+  <p>Click chats in any list, as fast as you like, or press Play to run the same five fast clicks in all four lists at once. In the app a chat opens when the mouse button comes up, about a tenth of a second after it goes down; the line at the top of each list shows that moment. The chats are made up.</p>
+  <div class="controls">
+    <div class="set"><button data-play>Play five fast clicks</button></div>
+    <div class="set" data-set="slow"><span>Watch at</span><button value="1" aria-pressed="true">Real speed</button><button value="5">5&times; slower</button></div>
+    <div class="set" data-set="theme"><button value="night" aria-pressed="true">Night</button><button value="day">Day</button></div>
+  </div>
+  <div class="lists"></div>
+</div>
+<script>
+(() => {
+  const chats = [
+    ['WC', 'Weekend crew', 'James: Here is the map', '#e8825a,#d65b45'],
+    ['MC', 'Maya Chen', 'See you there on Saturday', '#5fb0f0,#3f8fd8'],
+    ['TC', 'Trail club', 'The lake loop is open again', '#f4b350,#ee8a3c'],
+    ['NC', 'North Coffee', 'New beans are in this week', '#6fbf8a,#4a9c68'],
+    ['OB', 'Oliver Bennett', 'Two seats left in the car', '#a98ad0,#8a6bb8'],
+    ['SR', 'Sofia Rossi', 'I will bring the tent', '#ec7fa9,#d85b8c'],
+    ['BN', 'Book night', 'Next one is on the 14th', '#5cc3c0,#3a9f9c'],
+    ['LP', 'Lena Park', 'Thanks, got it', '#e8825a,#c9573f'],
+  ];
+  const modes = [
+    ['today', 'Today', 'A grey ripple while the button is down. The blue highlight leaves the old chat only when the button comes up, then travels.'],
+    ['press', 'A. Same color, on press', 'The pressed chat fills with the selection color at once, from the click point. The old chat fades when the button comes up. Nothing travels.'],
+    ['glide', 'B. Glide starts on press', 'No grey ripple. The highlight starts moving the moment the button goes down, so it is there when the chat opens.'],
+    ['neutral', 'C. One neutral color', 'As A, but hover, press and selected are one grey, each a little stronger. Nothing blue is left to trail.'],
+  ];
+  const rowHeight = 62;
+  const ease = 'cubic-bezier(.2, 0, 0, 1)';
+  const fillTime = 120;
+  let slow = 1;
+
+  const make = (tag, name) => {
+    const result = document.createElement(tag);
+    result.className = name;
+    return result;
+  };
+  const shift = index => `translateY(${index * rowHeight}px)`;
+
+  function build(mode, title, text) {
+    const card = make('div', 'card');
+    card.innerHTML = `<h2>${title}</h2><p>${text}</p><div class="win" data-mode="${mode}"><div class="open">Open chat: <b></b></div><div class="rows"></div></div><div class="note">&nbsp;</div>`;
+    const rows = card.querySelector('.rows');
+    const list = { mode, rows, items: [], active: 0, pressed: -1, pressAt: 0, lastSelect: -1e9, rip: null, holder: null, pill: null, open: card.querySelector('.open b'), note: card.querySelector('.note') };
+    if (mode === 'today' || mode === 'glide') {
+      list.pill = make('div', 'pill');
+      rows.append(list.pill);
+    }
+    chats.forEach((chat, index) => {
+      const row = make('button', 'row');
+      row.innerHTML = `<span class="fill"></span><i style="background: linear-gradient(${chat[3]})">${chat[0]}</i><div><b>${chat[1]}</b><span>${chat[2]}</span></div>`;
+      row.addEventListener('pointerdown', event => {
+        const box = row.getBoundingClientRect();
+        press(list, index, event.clientX - box.left, event.clientY - box.top);
+      });
+      row.addEventListener('pointerup', () => release(list, index, null));
+      row.addEventListener('pointerleave', () => cancel(list, index));
+      rows.append(row);
+      list.items.push(row);
+    });
+    reset(list);
+    return [card, list];
+  }
+
+  function reset(list) {
+    list.rows.querySelectorAll('.rip').forEach(rip => rip.remove());
+    list.active = 0;
+    list.pressed = -1;
+    list.rip = null;
+    list.lastSelect = -1e9;
+    list.open.textContent = chats[0][1];
+    if (list.pill) {
+      list.pill.getAnimations().forEach(animation => animation.cancel());
+      list.pill.style.transform = shift(0);
+    } else {
+      list.holder = make('span', 'rip hold');
+      list.items[0].querySelector('.fill').append(list.holder);
+    }
+  }
+
+  function glide(list, index, duration) {
+    const from = getComputedStyle(list.pill).transform;
+    list.pill.getAnimations().forEach(animation => animation.cancel());
+    list.pill.style.transform = shift(index);
+    list.pill.animate([{ transform: from }, { transform: shift(index) }], { duration: duration * slow, easing: ease });
+  }
+
+  function fade(element, duration) {
+    if (!element) {
+      return;
+    }
+    element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * slow, fill: 'forwards' }).finished.then(() => element.remove());
+  }
+
+  function press(list, index, x, y) {
+    if (list.pressed >= 0) {
+      cancel(list, list.pressed);
+    }
+    list.pressed = index;
+    list.pressAt = performance.now();
+    if (index === list.active) {
+      return;
+    } else if (list.mode === 'glide') {
+      glide(list, index, fillTime);
+      return;
+    }
+    const fill = list.items[index].querySelector('.fill');
+    const left = x - 6;
+    const top = y - 1;
+    const size = 2 * Math.hypot(Math.max(left, fill.clientWidth - left), Math.max(top, fill.clientHeight - top));
+    const rip = make('span', (list.mode === 'today') ? 'rip grey' : 'rip');
+    rip.style.cssText = `left: ${left - size / 2}px; top: ${top - size / 2}px; width: ${size}px; height: ${size}px;`;
+    fill.append(rip);
+    rip.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: ((list.mode === 'today') ? 300 : fillTime) * slow, easing: 'ease-out' });
+    list.rip = rip;
+  }
+
+  function release(list, index, heldFor) {
+    if (list.pressed !== index) {
+      return;
+    }
+    list.pressed = -1;
+    const now = performance.now();
+    const held = (heldFor !== null) ? heldFor : (now - list.pressAt);
+    if (index === list.active) {
+      return;
+    }
+    list.active = index;
+    list.open.textContent = chats[index][1];
+    if (list.mode === 'today') {
+      const travel = (now - list.lastSelect < 500 * slow) ? 90 : 180;
+      glide(list, index, travel);
+      fade(list.rip, 200);
+      list.note.textContent = `Highlight on the chat ${Math.round(held + travel)} ms after the press: ${Math.round(held)} held, ${travel} travelling.`;
+    } else if (list.mode === 'glide') {
+      list.note.textContent = `Highlight on the chat ${fillTime} ms after the press, before or as the chat opens.`;
+    } else {
+      fade(list.holder, fillTime);
+      list.holder = list.rip;
+      list.note.textContent = `Color on the chat from the first frame, full within ${fillTime} ms of the press.`;
+    }
+    list.rip = null;
+    list.lastSelect = now;
+  }
+
+  function cancel(list, index) {
+    if (list.pressed !== index) {
+      return;
+    }
+    list.pressed = -1;
+    if (index === list.active) {
+      return;
+    } else if (list.mode === 'glide') {
+      glide(list, list.active, fillTime);
+    } else {
+      fade(list.rip, (list.mode === 'today') ? 200 : fillTime);
+      list.rip = null;
+    }
+  }
+
+  const lists = modes.map(([mode, title, text]) => {
+    const [card, list] = build(mode, title, text);
+    document.querySelector('.lists').append(card);
+    return list;
+  });
+
+  let timers = [];
+  document.querySelector('[data-play]').addEventListener('click', () => {
+    timers.forEach(clearTimeout);
+    lists.forEach(reset);
+    timers = [];
+    [3, 6, 2, 5, 1].forEach((index, step) => {
+      const at = (400 + step * 200) * slow;
+      timers.push(setTimeout(() => lists.forEach(list => press(list, index, 70, 31)), at));
+      timers.push(setTimeout(() => lists.forEach(list => release(list, index, 100)), at + 100 * slow));
+    });
+  });
+
+  document.querySelectorAll('[data-set]').forEach(set => {
+    set.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) {
+        return;
+      }
+      set.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', other === button));
+      if (set.dataset.set === 'slow') {
+        slow = Number(button.value);
+      } else {
+        document.body.className = button.value;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

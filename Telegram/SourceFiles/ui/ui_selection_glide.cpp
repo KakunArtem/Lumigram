@@ -12,6 +12,7 @@ namespace {
 
 constexpr auto kGlideDuration = crl::time(180);
 constexpr auto kQuickGlideDuration = crl::time(70);
+constexpr auto kPressGlideDuration = crl::time(120);
 constexpr auto kQuickGap = crl::time(500); // Fast clicks get a glide that keeps up.
 constexpr auto kMaxStep = crl::time(20); // Opening a slow chat must not eat the glide.
 constexpr auto kSpringPrecision = 0.5;
@@ -86,12 +87,13 @@ SelectionGlide::SelectionGlide(Fn<void()> repaint)
 , _animation([=](crl::time now) { return step(now); }) {
 }
 
-void SelectionGlide::start(const QRect &from, const QRect &to) {
+void SelectionGlide::start(const QRect &from, const QRect &to, bool press) {
 	const auto now = crl::now();
 	const auto springing = AdvancedMotion();
 	const auto turning = springing && _springing && animating();
 	const auto gap = kQuickGap * anim::SlowMultiplier();
 	_quick = _started && (now - _started < gap);
+	_press = press;
 	_started = now;
 	stop();
 	if (anim::Disabled()) {
@@ -111,12 +113,20 @@ void SelectionGlide::start(const QRect &from, const QRect &to) {
 }
 
 float64 SelectionGlide::response() const {
-	return _quick ? kQuickSpringResponse : kSpringResponse;
+	return _press
+		? kPressSpringResponse
+		: _quick
+		? kQuickSpringResponse
+		: kSpringResponse;
 }
 
 crl::time SelectionGlide::duration() const {
-	return (_quick ? kQuickGlideDuration : kGlideDuration)
-		* anim::SlowMultiplier();
+	const auto result = _press
+		? kPressGlideDuration
+		: _quick
+		? kQuickGlideDuration
+		: kGlideDuration;
+	return result * anim::SlowMultiplier();
 }
 
 void SelectionGlide::stop() {
@@ -125,7 +135,9 @@ void SelectionGlide::stop() {
 
 bool SelectionGlide::step(crl::time now) {
 	const auto passed = std::max(now - _last, crl::time());
-	const auto counted = _quick ? passed : std::min(passed, kMaxStep);
+	const auto counted = (_quick || _press)
+		? passed
+		: std::min(passed, kMaxStep);
 	_elapsed += counted;
 	_last = now;
 	const auto slow = anim::SlowMultiplier();

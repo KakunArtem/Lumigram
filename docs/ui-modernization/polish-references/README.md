@@ -1,6 +1,7 @@
 # Visual polish references
 
-Date: 2026-12-22. Status: every sheet is built and approved by the user. The
+Date: 2026-12-22. Status: every sheet of the table is built and approved by the
+user; one later mockup is listed [after the plan](#after-the-plan). The
 [polish plan](../polish-plan.md) orders them into workstreams, each with its
 own plan.
 
@@ -21,6 +22,13 @@ drawing it.
 | V6 | Header and heading | [header and heading](v6-header-heading/README.md) | Small for the header picture | Built: 38 px everywhere. [Record](../checks/polish-header-picture.md) |
 | V7 | Icons | [icons](v7-icons/README.md) | Small: 31 folder icons | Built: 1A and 2A. [Record](../checks/polish-rail-icons.md) |
 | V8 | Buttons | [buttons](v8-buttons/README.md) | Small for the corner, medium for sizes | Built: option 2, 10 px. [Record](../checks/polish-buttons.md) |
+
+## After the plan
+
+- 2026-12-27: [selected chat on fast clicks](selection-press/README.md), a
+  moving mockup of four ways to answer a click. The user chose B, the glide
+  that starts on press; it is
+  [built](../checks/animation-small.md#glide-on-press-2026-12-27).
 
 ## User feedback
 

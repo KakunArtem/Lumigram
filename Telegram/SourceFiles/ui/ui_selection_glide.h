@@ -22,6 +22,7 @@ namespace Ui {
 	float64 progress);
 
 inline constexpr auto kQuickSpringResponse = 3 * kSpringResponse;
+inline constexpr auto kPressSpringResponse = 40.;
 
 struct SelectionSpring {
 	std::array<SpringValue, 4> sides;
@@ -40,7 +41,7 @@ class SelectionGlide final {
 public:
 	explicit SelectionGlide(Fn<void()> repaint);
 
-	void start(const QRect &from, const QRect &to);
+	void start(const QRect &from, const QRect &to, bool press = false);
 	void stop();
 
 	[[nodiscard]] bool animating() const;
@@ -61,6 +62,7 @@ private:
 	crl::time _elapsed = 0;
 	bool _springing = false;
 	bool _quick = false;
+	bool _press = false;
 
 };
 

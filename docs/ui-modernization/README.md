@@ -136,8 +136,13 @@ Windows 11 as the design target.
   spring, gliding small tabs, press feedback, the jump counter and the
   sliding reply strip. On 2026-12-26 the user found the highlight too
   slow when clicking chats quickly; it now
-  [keeps up](checks/animation-small.md#fast-clicking-2026-12-26), and its
-  feel waits for the user. And the
+  [moves faster](checks/animation-small.md#fast-clicking-2026-12-26). On
+  2026-12-27, after trying the optimised build, they said the lag is still
+  there and more speed would not help, and asked for a mockup; from the
+  [moving mockup](polish-references/selection-press/README.md) they chose
+  the glide that starts when the mouse button goes down, which is
+  [built](checks/animation-small.md#glide-on-press-2026-12-27) and waits
+  for their look. And the
   [larger transitions](checks/animation-larger.md): dialogs that grow as
   they fade, chats sliding to their new place in the list, and, in a
   translucent window, a screen change by a short move and a fade. The

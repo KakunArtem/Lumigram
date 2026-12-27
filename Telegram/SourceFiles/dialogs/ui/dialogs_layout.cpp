@@ -1561,24 +1561,38 @@ void PaintRowBackground(
 		return;
 	}
 	p.fillRect(geometry, context.currentBg);
-	const auto paint = [&](const QRect &row, const QColor &fill) {
+	const auto radius = st::dialogsSoftPanelsRowRadius;
+	const auto paint = [&](
+			const QRect &row,
+			const QColor &fill,
+			const QRect *under = nullptr) {
 		const auto pill = RowPillRect(row, context.narrow);
 		if (!pill.intersects(geometry)) {
 			return;
 		}
-		const auto radius = st::dialogsSoftPanelsRowRadius;
 		p.save();
 		p.setClipRect(geometry, Qt::IntersectClip);
 		p.setRenderHint(QPainter::Antialiasing);
+		if (under) {
+			auto all = QPainterPath();
+			all.addRect(geometry);
+			auto covered = QPainterPath();
+			covered.addRoundedRect(
+				QRectF(RowPillRect(*under, context.narrow)),
+				radius,
+				radius);
+			p.setClipPath(all.subtracted(covered), Qt::IntersectClip);
+		}
 		p.setPen(Qt::NoPen);
 		p.setBrush(fill);
 		p.drawRoundedRect(pill, radius, radius);
 		p.restore();
 	};
 	if (context.selected && !context.softActive) {
-		paint(geometry, ::Ui::Material::Active()
+		const auto fill = ::Ui::Material::Active()
 			? ::Ui::ControlFill(st::windowBgOver)
-			: st::dialogsBgOver->c);
+			: st::dialogsBgOver->c;
+		paint(geometry, fill, context.selectionGlide);
 	}
 	if (context.selectionGlide) {
 		paint(*context.selectionGlide, ::Ui::Material::SelectedFill());

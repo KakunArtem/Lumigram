@@ -2252,6 +2252,8 @@ QRect InnerWidget::shownRowRect(not_null<Row*> row) const {
 std::optional<QRect> InnerWidget::selectionGlideRect() const {
 	if (_state != WidgetState::Default || !_pinnedRows.empty()) {
 		return std::nullopt;
+	} else if (_pressGlideTo) {
+		return _selectionGlide.rect(*_pressGlideTo).value_or(*_pressGlideTo);
 	}
 	const auto row = shownActiveRow(_controller->activeChatEntryCurrent());
 	return row ? _selectionGlide.rect(shownRowRect(row)) : std::nullopt;
@@ -2262,28 +2264,88 @@ void InnerWidget::startSelectionGlide(
 		const RowDescriptor &next) {
 	const auto was = shownActiveRow(previous);
 	const auto now = shownActiveRow(next);
-	if (was && was == now) {
+	const auto pressed = base::take(_pressGlideTo);
+	const auto to = now ? shownRowRect(now) : QRect();
+	if (pressed ? (now && to == *pressed) : (was && was == now)) {
 		return;
+	} else if (now && (pressed || was)) {
+		const auto old = pressed ? *pressed : shownRowRect(was);
+		const auto from = _selectionGlide.rect(old).value_or(old);
+		if (glideSelection(from, to, false)) {
+			return;
+		}
 	}
+	if (_selectionGlide.animating() || pressed) {
+		_selectionGlide.stop();
+		update();
+	}
+}
+
+bool InnerWidget::glideSelection(
+		const QRect &from,
+		const QRect &to,
+		bool press) {
 	const auto visible = [&](const QRect &rect) {
 		const auto top = dialogsOffset() + rect.y();
 		return (top < _visibleBottom) && (top + rect.height() > _visibleTop);
 	};
-	if (was
-		&& now
-		&& Ui::Material::SoftPanels()
-		&& _state == WidgetState::Default
-		&& _pinnedRows.empty()) {
-		const auto wasRect = shownRowRect(was);
-		const auto from = _selectionGlide.rect(wasRect).value_or(wasRect);
-		const auto to = shownRowRect(now);
-		if (visible(from) && visible(to)) {
-			_movedRowSlide.stop();
-			_selectionGlide.start(from, to);
-			return;
-		}
+	if (!Ui::Material::SoftPanels()
+		|| _state != WidgetState::Default
+		|| !_pinnedRows.empty()
+		|| !visible(from)
+		|| !visible(to)) {
+		return false;
 	}
-	if (_selectionGlide.animating()) {
+	_movedRowSlide.stop();
+	_selectionGlide.start(from, to, press);
+	return true;
+}
+
+bool InnerWidget::startPressGlide(Qt::KeyboardModifiers modifiers) {
+	const auto skip = Qt::ControlModifier
+		| Qt::ShiftModifier
+		| Qt::AltModifier
+		| Qt::MetaModifier;
+	const auto key = _pressed ? _pressed->key() : Key();
+	const auto history = key.history();
+	if (!key
+		|| key.folder()
+		|| _pressButton != Qt::LeftButton
+		|| _selectionPress
+		|| (modifiers & skip)
+		|| anim::Disabled()
+		|| (history
+			&& (history->peer->displayAsForum()
+				|| history->amMonoforumAdmin()
+				|| (isUserpicPressOnWide()
+					&& history->peer->hasActiveStories())))) {
+		return false;
+	}
+	const auto active = shownActiveRow(_controller->activeChatEntryCurrent());
+	if (!active || active == _pressed) {
+		return false;
+	}
+	const auto to = shownRowRect(_pressed);
+	const auto from = selectionGlideRect().value_or(shownRowRect(active));
+	if (!glideSelection(from, to, true)) {
+		return false;
+	}
+	_pressGlideTo = to;
+	return true;
+}
+
+void InnerWidget::settlePressGlide() {
+	const auto pressed = base::take(_pressGlideTo);
+	if (!pressed) {
+		return;
+	}
+	const auto row = shownActiveRow(_controller->activeChatEntryCurrent());
+	const auto to = row ? shownRowRect(row) : QRect();
+	if (to == *pressed) {
+		return;
+	}
+	const auto from = _selectionGlide.rect(*pressed).value_or(*pressed);
+	if (!row || !glideSelection(from, to, false)) {
 		_selectionGlide.stop();
 		update();
 	}
@@ -2300,8 +2362,13 @@ void InnerWidget::repaintMovedRowSlide() {
 
 void InnerWidget::repaintSelectionGlide() {
 	const auto row = shownActiveRow(_controller->activeChatEntryCurrent());
-	if (row) {
-		const auto area = _selectionGlide.area(shownRowRect(row));
+	const auto to = _pressGlideTo
+		? _pressGlideTo
+		: row
+		? std::make_optional(shownRowRect(row))
+		: std::nullopt;
+	if (to) {
+		const auto area = _selectionGlide.area(*to);
 		update(area.translated(0, dialogsOffset()));
 	}
 }
@@ -2545,6 +2612,7 @@ void InnerWidget::mouseMoveEvent(QMouseEvent *e) {
 				_dragging = _pressed;
 			}
 			_qdragging = true;
+			settlePressGlide();
 			InvokeQueued(this, [=] { performDrag(); });
 			return;
 		}
@@ -3024,6 +3092,7 @@ void InnerWidget::clearChatSelection() {
 }
 
 void InnerWidget::mousePressEvent(QMouseEvent *e) {
+	settlePressGlide();
 	if (activeMiddleQuickAction()) {
 		clearPressed();
 	}
@@ -3089,10 +3158,12 @@ void InnerWidget::mousePressEvent(QMouseEvent *e) {
 				updateCallback);
 		} else {
 			row->clearTopicJumpRipple();
-			row->addRipple(
-				origin,
-				QSize(width(), _pressed->height()),
-				updateCallback);
+			if (!startPressGlide(e->modifiers())) {
+				row->addRipple(
+					origin,
+					QSize(width(), _pressed->height()),
+					updateCallback);
+			}
 		}
 		_dragStart = e->pos();
 	} else if (base::in_range(_hashtagPressed, 0, _hashtagResults.size()) && !_hashtagDeletePressed) {
@@ -3316,6 +3387,7 @@ void InnerWidget::checkReorderPinnedStart(QPoint localPosition) {
 	}
 	unfreezeShownList(true);
 	_dragging = _pressed;
+	settlePressGlide();
 	startReorderPinned(localPosition);
 }
 
@@ -3713,6 +3785,7 @@ void InnerWidget::mousePressReleased(
 				.sessionWindow = _controller,
 			}) });
 	}
+	settlePressGlide();
 }
 
 void InnerWidget::setCollapsedPressed(int pressed) {
@@ -4073,7 +4146,8 @@ void InnerWidget::handleChatListEntryRefreshes() {
 				&& !_rowsScrollCache.scrolling()
 				&& (top >= _visibleTop)
 				&& (top + height <= _visibleBottom)) {
-				if (_selectionGlide.animating()) {
+				if (_selectionGlide.animating() || _pressGlideTo) {
+					_pressGlideTo = std::nullopt;
 					_selectionGlide.stop();
 					update();
 				}
@@ -4519,6 +4593,7 @@ void InnerWidget::refreshShownList() {
 			_selection->clear(anim::type::instant);
 		}
 		clearPressed();
+		_pressGlideTo = std::nullopt;
 		_selectionGlide.stop();
 		_movedRowSlide.stop();
 		_shownList->unfreeze();
