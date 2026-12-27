@@ -209,8 +209,11 @@ moved. Now, in the chat list:
   finishes its way; it does not start again.
 - While the button is held the highlight waits on the pressed chat, which is
   not open yet. If the press does not open that chat (a drag starts, the
-  pointer leaves the list, the chat preview opens) it glides back. If
-  another chat opens while the button is held, it follows that chat.
+  chat preview opens) it glides back. If another chat opens while the
+  button is held, it follows that chat. In the first build a press also
+  went back when the pointer had left the pressed chat by the time the
+  button came up; [that changed](#clicks-that-slide-off-2026-12-27) the
+  same day.
 - Left alone, with the ripple as before: a press with Ctrl, Shift, Alt or
   the Windows key, the other mouse buttons, forums, the archive, a userpic
   with a story ring, the chat that is already open, search results, and the
@@ -236,7 +239,7 @@ draft, which moved a chat to the top of the list; the rerun passed.
 | Still held, 400 ms later | On the chat; the chat is not open | The same |
 | The pressed chat while the highlight is on its way | Hover fill only, no ripple | The same |
 | Button up | The chat opens; the highlight is on it in the first frame and stays | The same |
-| A press dropped by leaving the list, 42 ms later | 87% of the way back | 94% |
+| A press dropped by leaving the list, 42 ms later (first build only) | 87% of the way back | 94% |
 | The same, 500 ms later | On the open chat; no other chat opened | The same |
 | Three clicks 100 ms apart, 100 ms after each | 93%, 91% and 90% of the way | 99% or more each |
 | Where they end | On the last chat clicked, which is open | The same |
@@ -248,3 +251,51 @@ about 100 ms and the glide has that long before the chat starts to load (the
 test's clicks press and release at once); a press dropped by a real drag;
 forums, the archive and story rings, which were read and not run; night
 theme and the translucent window; other scales.
+
+## Clicks that slide off, 2026-12-27
+
+Built and checked; not yet tried by the user. After installing the
+published beta23 the user sent a second recording: "if we click fast on 3+
+chats our blue selector is jump on random chat, need to fix it".
+
+The recording (3.3 s, 30 frames a second, kept out of the repository) shows
+four clicks in a row, over about 0.7 s, that open no chat. In each the
+pointer slid 20 to 40 px onto the neighbouring chat while the button was
+down, about 130 to 170 ms; in one it went far enough to start dragging the
+chat. Telegram counts neither as a click: a chat opens only if the pointer
+is still on it when the button comes up and no drag began. The glide on
+press had already taken the highlight to the pressed chat, so each time it
+went there and then back to the open chat.
+
+The user asked for the jumping to be fixed. How it is fixed is the
+implementer's choice and waits for the user's look. For a press that
+started the glide:
+
+- When the button comes up the pressed chat opens, wherever the pointer is
+  by then, unless a drag began.
+- A drag of the chat, to a folder or to reorder pinned chats, cannot begin
+  in the first 250 ms after the press (`kPressGlideClickTime`). After that
+  it begins as before, once the pointer is 30 px away, and the highlight
+  glides back to the open chat.
+
+This changes what a click does, not only how it looks: before, a click that
+slid off its chat did nothing. A press that does not start the glide is
+unchanged, and so are the other lists.
+
+Checked with the same disposable scenario as above, with one more step and
+the dropped press redone as a drag: Debug build, hidden window, made-up
+chats, 100%, day theme.
+
+| Row | Advanced | Standard |
+| --- | --- | --- |
+| Runs | Pass: 32 checks | Pass: 31 checks |
+| Press near the bottom of a chat, slide 20 px onto the next one, release 100 ms later | The pressed chat opens; the highlight stays on it | The same |
+| Press, slide a whole row (62 px) at once, release 100 ms later | The pressed chat opens; the highlight stays on it | The same |
+| Three such clicks in a row, 150 ms apart | Each opens its chat; the highlight ends on the last one | The same |
+| Held 350 ms, then moved 45 px: a drag begins. 40 ms later | 86% of the way back | 93% |
+| The same, 500 ms later | On the open chat; no other chat opened | The same |
+
+Not verified: a real mouse and a signed-in account in the optimised build;
+a drag to a folder (the made-up account has no folders, so the drag begins
+and nothing is carried); reordering pinned chats after the delay, which was
+read and not run; other scales and the night theme.

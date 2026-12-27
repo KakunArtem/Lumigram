@@ -385,6 +385,7 @@ private:
 		const RowDescriptor &next);
 	bool glideSelection(const QRect &from, const QRect &to, bool press);
 	bool startPressGlide(Qt::KeyboardModifiers modifiers);
+	[[nodiscard]] bool pressGlideDelaysDrag() const;
 	void settlePressGlide();
 	void repaintSelectionGlide();
 	void repaintMovedRowSlide();
@@ -701,6 +702,7 @@ private:
 	MovedRowSlide _movedRowSlide{[this] { repaintMovedRowSlide(); }};
 	Ui::SelectionGlide _selectionGlide{[this] { repaintSelectionGlide(); }};
 	std::optional<QRect> _pressGlideTo;
+	crl::time _pressGlideStarted = 0;
 	bool _selectedChatTypeFilter = false;
 	bool _pressedChatTypeFilter = false;
 	bool _selectedMorePosts = false;

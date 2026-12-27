@@ -129,6 +129,7 @@ constexpr auto kHashtagResultsLimit = 5;
 constexpr auto kStartReorderThreshold = 30;
 constexpr auto kStartDragToFilterThresholdX = kStartReorderThreshold;
 constexpr auto kStartDragToFilterThresholdY = 75;
+constexpr auto kPressGlideClickTime = crl::time(250); // A fast click may slide off its chat.
 constexpr auto kQueryPreviewLimit = 32;
 constexpr auto kPreviewPostsLimit = 3;
 
@@ -2331,7 +2332,13 @@ bool InnerWidget::startPressGlide(Qt::KeyboardModifiers modifiers) {
 		return false;
 	}
 	_pressGlideTo = to;
+	_pressGlideStarted = crl::now();
 	return true;
+}
+
+bool InnerWidget::pressGlideDelaysDrag() const {
+	return _pressGlideTo
+		&& (crl::now() - _pressGlideStarted < kPressGlideClickTime);
 }
 
 void InnerWidget::settlePressGlide() {
@@ -2603,7 +2610,10 @@ void InnerWidget::mouseMoveEvent(QMouseEvent *e) {
 				&& (session().data().chatsFilters().has()
 					|| _selection->canDragToField()))
 			: (horizontal || dy >= style::ConvertScale(thresholdY));
-		if (start && !_dragging && _pressed->history()) {
+		if (start
+			&& !_dragging
+			&& _pressed->history()
+			&& !pressGlideDelaysDrag()) {
 			unfreezeShownList(true);
 			if (!_pressed) {
 				return;
@@ -3374,7 +3384,8 @@ void InnerWidget::checkReorderPinnedStart(QPoint localPosition) {
 		|| _selectionPress
 		|| _dragging
 		|| (_state != WidgetState::Default)
-		|| _pressedRightButtonData) {
+		|| _pressedRightButtonData
+		|| pressGlideDelaysDrag()) {
 		return;
 	} else if (std::abs(localPosition.y() - _dragStart.y())
 		< style::ConvertScale(kStartReorderThreshold)) {
@@ -3677,6 +3688,7 @@ void InnerWidget::mousePressReleased(
 	const auto selectionPress = base::take(_selectionPress);
 
 	const auto wasDragging = finishReorderOnRelease();
+	const auto glided = (_pressGlideTo && _pressed) ? _pressed->key() : Key();
 
 	auto collapsedPressed = _collapsedPressed;
 	setCollapsedPressed(-1);
@@ -3776,6 +3788,13 @@ void InnerWidget::mousePressReleased(
 					pressedTopicRootId,
 					pressedSublistPeerId);
 			}
+		} else if (glided) {
+			_chosenRow.fire({
+				.key = glided,
+				.message = Data::UnreadMessagePosition,
+				.userpicClick = isUserpicPressOnWide(),
+				.newWindow = bool(modifiers & Qt::ControlModifier),
+			});
 		}
 	}
 	if (auto activated = ClickHandler::unpressed()) {

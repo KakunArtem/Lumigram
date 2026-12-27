@@ -142,7 +142,10 @@ Windows 11 as the design target.
   [moving mockup](polish-references/selection-press/README.md) they chose
   the glide that starts when the mouse button goes down, which is
   [built](checks/animation-small.md#glide-on-press-2026-12-27) and waits
-  for their look. And the
+  for their look. In the published beta23 they found that fast clicks sent
+  the highlight to a chat and back; clicks that slide off their chat
+  [now open it](checks/animation-small.md#clicks-that-slide-off-2026-12-27).
+  And the
   [larger transitions](checks/animation-larger.md): dialogs that grow as
   they fade, chats sliding to their new place in the list, and, in a
   translucent window, a screen change by a short move and a fade. The
