@@ -373,8 +373,9 @@ void RepaintOnFillsChanged(not_null<QWidget*> widget);
 ```
 
 With the Soft Panels layout and `window_ambient_color` on, the Navigation fill
-is mixed with the accent and the Conversation fill with the open chat's color
-(the accent without a chat). `AmbientFill` in `window_material_fills.cpp`
+is mixed with the accent and the Conversation fill with the accent too, or,
+with `window_ambient_chat_color` on, with the open chat's color (the accent
+without a chat). `AmbientFill` in `window_material_fills.cpp`
 limits the change of brightness. The text entries are computed against every
 color the fill can take, so opening a chat changes no palette entry. A theme
 where a color would cost readability or transparency gets no color.
@@ -608,13 +609,14 @@ behavior unchanged.
 | `popup_material`, "Use transparency in menus" | KV pref, Advanced > Window title bar, only when `Capable()` | On | After restart | C14 added it as the `popup-material-prototype` option; C15 promoted it after the go record. Migrated once like the layout |
 | `window_material_chat_background`, "Show window material behind messages" | KV pref, Chat settings, only when `Capable()` | On (off before C15) | Live | C11 |
 | `window_ambient_color`, "Soft color in panels and lock screen" | KV pref, Chat settings, only with the Soft Panels layout | On | Live | V5 |
+| `window_ambient_chat_color`, "Tint each chat with its own color" | KV pref, Chat settings under the soft color switch, shown only while that one is on | Off | Live | Added 2026-12-27 after the plans, at the user's request; until then the chat's color was part of the soft color |
 | `window_material_transparency`, "Window transparency" | KV pref holding 0 to 100, slider in Chat settings, only when `Capable()` | 50 | Live | Added 2026-11-14 after the plans; see [Material fills](#material-fills-c3) |
 | `app_icon`, "App icon" | KV pref holding the icon's family and colour, such as `spark_lime`; a grid of 20 icons in Chat settings, Windows only | Unset, which is Default (J4) | Live for the window and tray; Start menu, desktop and pinned taskbar shortcuts follow in the background and are rechecked on each start while an icon other than Default is chosen | Added 2026-11-29 after the plans; `Window::AppIcons()` lists the icons |
 | `advanced_animations`, "Advanced animations" | KV pref, a switch in Settings > Advanced > Battery and Animations, only with the Soft Panels layout. Locked while "Interface animations" is unchecked or a battery saving mode forces animations off | On | Live, on Save | [A1](plans/2026-12-24-animation-switch.md). Read only through `Ui::AdvancedMotion()`, which is also false with the layout off, with animations off and with Windows' "Animation effects" off |
 
 The two old options stay registered but unlisted, so a value stored by an
 older build is read once into the new pref. Every pref of this table except
-`window_ambient_color`, seven in all, survives
+`window_ambient_color` and `window_ambient_chat_color`, seven in all, survives
 `Settings::resetOnLastLogout`, which clears every other pref when the last
 account logs out, and on every start of a profile with no account.
 

@@ -40,6 +40,8 @@ constexpr auto kPopupMaterialPref = std::string_view("popup_material");
 constexpr auto kTransparencyPref = std::string_view(
 	"window_material_transparency");
 constexpr auto kAmbientColorPref = std::string_view("window_ambient_color");
+constexpr auto kAmbientChatPref = std::string_view(
+	"window_ambient_chat_color");
 constexpr auto kAmbientChatColors = uint8(7);
 constexpr auto kAmbientExtraCoverage = 0.05;
 
@@ -201,6 +203,12 @@ bool SetPaletteEntry(const style::color &entry, const QColor &color) {
 	return chat
 		? Ui::EmptyUserpic::UserpicColor(*chat).color1->c
 		: st::windowBgActive->c;
+}
+
+[[nodiscard]] QColor AmbientConversationColor() {
+	return AmbientColor(AmbientChatColorEnabled()
+		? AmbientChatColor
+		: std::nullopt);
 }
 
 [[nodiscard]] Tints AmbientTints() {
@@ -373,7 +381,7 @@ struct Calculated {
 	AmbientBase = conversation;
 	conversation = AmbientFill(
 		conversation,
-		AmbientColor(AmbientChatColor),
+		AmbientConversationColor(),
 		dark);
 	return result;
 }
@@ -516,9 +524,21 @@ void SetAmbientColorEnabled(bool enabled) {
 	}
 }
 
+bool AmbientChatColorEnabled() {
+	return Core::App().settings().readPref<bool>(kAmbientChatPref, false);
+}
+
+void SetAmbientChatColorEnabled(bool enabled) {
+	Core::App().settings().writePref<bool>(kAmbientChatPref, enabled);
+	Core::App().saveSettingsDelayed();
+	if (Active()) {
+		RecomputeFills(true);
+	}
+}
+
 void SetAmbientChatColor(std::optional<uint8> colorIndex) {
 	AmbientChatColor = colorIndex;
-	if (AmbientBase) {
+	if (AmbientBase && AmbientChatColorEnabled()) {
 		const auto dark = Ui::IsDarkPalette(*style::main_palette::get());
 		Ui::Material::ReplaceFill(
 			Surface::Conversation,

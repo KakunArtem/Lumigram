@@ -1045,6 +1045,19 @@ void BuildChatBackgroundSection(SectionBuilder &builder) {
 			}
 			: SearchEntry();
 	});
+
+	builder.add(nullptr, [] {
+		return Ui::Material::SoftPanels()
+			? SearchEntry{
+				.id = u"chat/ambient-chat-color"_q,
+				.title = tr::lng_settings_ambient_chat_color(tr::now),
+				.keywords = { u"color"_q, u"tint"_q, u"chat"_q },
+				.checkIcon = Window::Material::AmbientChatColorEnabled()
+					? SearchEntryCheckIcon::Checked
+					: SearchEntryCheckIcon::Unchecked,
+			}
+			: SearchEntry();
+	});
 }
 
 void BuildChatListQuickActionSection(SectionBuilder &builder) {
@@ -1770,13 +1783,34 @@ void SetupChatBackground(
 				Window::Material::AmbientColorEnabled(),
 				st::settingsCheckbox),
 			st::settingsSendTypePadding);
+		const auto chatColor = inner->add(
+			object_ptr<Ui::SlideWrap<Ui::Checkbox>>(
+				inner,
+				object_ptr<Ui::Checkbox>(
+					inner,
+					tr::lng_settings_ambient_chat_color(tr::now),
+					Window::Material::AmbientChatColorEnabled(),
+					st::settingsCheckbox),
+				st::settingsSendTypePadding));
+		chatColor->toggle(
+			Window::Material::AmbientColorEnabled(),
+			anim::type::instant);
 		ambient->checkedChanges(
 		) | rpl::on_next([=](bool checked) {
 			Window::Material::SetAmbientColorEnabled(checked);
+			chatColor->toggle(checked, anim::type::normal);
 		}, ambient->lifetime());
+		chatColor->entity()->checkedChanges(
+		) | rpl::on_next([=](bool checked) {
+			Window::Material::SetAmbientChatColorEnabled(checked);
+		}, chatColor->lifetime());
 		if (highlights) {
 			highlights->push_back({ u"chat/ambient-color"_q, {
 				ambient,
+				{ .radius = st::boxRadius },
+			} });
+			highlights->push_back({ u"chat/ambient-chat-color"_q, {
+				chatColor->entity(),
 				{ .radius = st::boxRadius },
 			} });
 		}

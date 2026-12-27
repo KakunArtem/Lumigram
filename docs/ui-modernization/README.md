@@ -104,7 +104,10 @@ Windows 11 as the design target.
   and start screens, with a setting to turn them off. Built from the
   [V5 plan](plans/2026-12-24-polish-ambient-color.md)
   ([checks](checks/polish-ambient-color.md)) and approved by the
-  user.
+  user. On 2026-12-27 the user said the chat's own color looks off and asked
+  for it to be off by default behind a switch: the conversation now takes
+  the accent like the chat list, and "Tint each chat with its own color"
+  [turns the old look on](checks/polish-ambient-color.md#chat-color-off-by-default-2026-12-27).
 - Second round of buttons and newer screens (2026-12-24): 36 px wide box
   buttons, the floating strip under topics, pinned messages, the admin log and
   search, and News and search panels without solid blocks. Built from

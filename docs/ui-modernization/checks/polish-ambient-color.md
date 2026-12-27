@@ -69,6 +69,35 @@ up.
 | Title bar | Pass. The glow fades out before it, so there is no line. |
 | Loading rows | Pass. The list keeps its background while they fade away. |
 
+## Chat color off by default, 2026-12-27
+
+After using the released build the user said the chat's own color "looks
+off" and asked to turn it off by default and put a switch in the settings.
+
+The conversation panel now takes the accent, like the chat list, whichever
+chat is open. "Tint each chat with its own color", a new checkbox under
+"Soft color in panels and lock screen", brings the chat's color back. It is
+off at first, also for people who had the old look, and it is hidden while
+the soft color is off. The stored name is `window_ambient_chat_color`.
+
+![The conversation with the chat's color and with the accent, night](images/polish-ambient-color/chat-color-default.png)
+
+![The new checkbox in Chat Settings](images/polish-ambient-color/chat-color-switch.png)
+
+Checked with a disposable `-testagent` scenario in the real main window,
+hidden, offline, with made-up chats, transparency on, Debug build at 100%,
+day and night: 88 checks pass in each.
+
+| Row | Result |
+| --- | --- |
+| Default | Pass. The switch is off; chats of all seven colors give the list's accent. |
+| Switch on | Pass. The open chat takes its color at once, each of the seven colors gives its own tint, and text keeps its contrast on each. |
+| Switch off again | Pass. The accent returns at once, for the open chat and the next ones. |
+| Settings | Pass. The checkbox sits under the soft color one, unchecked; checking and unchecking it stores the value and changes the open chat. |
+| Soft color off | Pass. The new checkbox hides, and shows again with the soft color. |
+
+Not checked: other scales, a signed-in account, and the optimised build.
+
 ## Review
 
 An independent review found no crash. Fixed after it:

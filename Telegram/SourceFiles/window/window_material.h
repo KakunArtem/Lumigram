@@ -33,6 +33,8 @@ void SetPopupMaterialEnabled(bool enabled);
 
 [[nodiscard]] bool AmbientColorEnabled();
 void SetAmbientColorEnabled(bool enabled);
+[[nodiscard]] bool AmbientChatColorEnabled();
+void SetAmbientChatColorEnabled(bool enabled);
 void SetAmbientChatColor(std::optional<uint8> colorIndex);
 
 [[nodiscard]] bool Capable();
