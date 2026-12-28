@@ -56,6 +56,23 @@ for the capture, and the scene had just reopened the chat. With the chat left op
 stay through a switch both ways, and after reopening the next capture has them, with the
 layout on and off (4 runs, 0 failures).
 
+### A chosen reaction outside a bubble
+
+On 2026-12-28 the user sent a screenshot of a near-black reaction under a photo and
+asked why. A reaction the user chose, outside a bubble, takes the service text color.
+That color is white on a wallpaper, and dark with the soft day colors. A solid accent
+fill was built first; the user then asked for a see-through background. With the soft
+colors the chip now takes the fill and the text color of the
+[unread bubble](#the-unread-bar). A paid reaction, a wallpaper and the layout off are
+as before.
+
+![A chosen and a plain reaction under a photo, by day and at night](images/messages/chosen-reaction.png)
+
+Captured in a hidden window with a made-up session, at 100%, day and night, 0
+failures. The made-up session has no reaction pictures, so the chips show only the
+people. The user approved the captured look on 2026-12-28; it is not yet seen in a
+running app.
+
 ### The unread bar
 
 Later on 2026-12-24 the user found the "Unread messages" label off center and its bar too
