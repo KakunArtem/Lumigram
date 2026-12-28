@@ -1,7 +1,7 @@
 # Visual polish references
 
 Date: 2026-12-22. Status: every sheet of the table is built and approved by the
-user; one later mockup is listed [after the plan](#after-the-plan). The
+user; two later mockups are listed [after the plan](#after-the-plan). The
 [polish plan](../polish-plan.md) orders them into workstreams, each with its
 own plan.
 
@@ -29,6 +29,10 @@ drawing it.
   moving mockup of four ways to answer a click. The user chose B, the glide
   that starts on press; it is
   [built](../checks/animation-small.md#glide-on-press-2026-12-27).
+- 2026-12-28: [side menu as a floating panel](side-panel/README.md), today's
+  menu next to three proposals. The user chose B, the menu floating 10 px
+  from every edge at full height; it is
+  [built](../checks/navigation-rail.md#floating-main-menu-2026-12-28).
 
 ## User feedback
 

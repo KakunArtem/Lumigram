@@ -582,7 +582,7 @@ behavior unchanged.
 | --- | --- | --- |
 | `RpWindow::setTitleBackgroundPainter(Fn<void(QPainter&, const QRect&)>)` | `MainWindow::initHook()` when `Capable()` | C8 |
 | `SideBarButton::setBackgroundPainter`, `setIconColors`, and the `pillMargins` and `pillRadius` style values of `SideBarButton` and `SettingsButton` | parallel styles and `FiltersMenu`, under `SoftPanels()` | C9 |
-| `Ui::SetMainMenuCornerRadius(int)` | startup, from `SoftPanels()` | C9 |
+| `Ui::SetMainMenuFloat(MainMenuFloat)`: the gaps around the open main menu and its shadow. It replaced `SetMainMenuCornerRadius` on 2026-12-28; see [the floating main menu](checks/navigation-rail.md#floating-main-menu-2026-12-28) | startup and palette changes, from `SoftPanels()` | C9 |
 | `Ui::Menu::PaintItemBackground`, `Ui::Menu::ItemRippleMask` | every menu item, read from `SoftControls()` | C14 |
 | No separate menu flag: `PopupMenu` and `Ui::Menu::PaintItemBackground` read `Ui::SoftControls()` (C17) for the 12 px menu radius and every rounded item highlight, tdesktop's own items included. The plan's `SetSoftMenus` was not added; see [transient surfaces checks](checks/transient-surfaces.md) | startup, from `SoftPanels()` | C14 |
 | `Ui::Platform::SetPopupBackdrop(bool enabled, float64 fillOpacity)` | the popup setting and `ActiveValue()`, with the 80 % popup fill | C14 |

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side menu as a floating panel</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1b2735; font: 14px/1.4 "App Sans", "Segoe UI", system-ui, sans-serif; }
+.page { width: 1340px; padding: 20px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+p { margin: 0 0 12px; color: #4a5868; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 16px; }
+.set { display: flex; gap: 6px; align-items: center; }
+button { font: inherit; }
+.controls button { min-height: 32px; padding: 4px 12px; border-radius: 8px; border: 1px solid #c7d0da; background: #f4f6f9; color: #1b2735; cursor: pointer; }
+.controls button[aria-pressed=true] { background: #dcecf8; border-color: #2c7fb5; color: #0b4f7c; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(2, 640px); gap: 24px 20px; }
+.card p { min-height: 40px; margin-bottom: 8px; font-size: 13px; }
+.corners h2 { margin-top: 24px; }
+.crops { display: grid; grid-template-columns: repeat(4, 320px); gap: 8px 6px; }
+.crops h3 { font-size: 13px; margin: 0; }
+.crop { position: relative; width: 320px; height: 230px; overflow: hidden; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+.crop::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+.crop .win { position: absolute; left: 0; transform: scale(2); }
+.crop.top .win { top: 0; transform-origin: 0 0; }
+.crop.bottom .win { bottom: 0; transform-origin: 0 100%; }
+.only-sheet .corners, .only-corners .grid, .only-corners .controls, .only-corners .intro { display: none; }
+.only-corners .corners h2 { margin-top: 0; }
+
+.win {
+  --wall: radial-gradient(520px 360px at 78% 58%, #c3d9ea, transparent), linear-gradient(100deg, #d3dfe9, #e6e6e6 60%, #cbdce7);
+  --panel: rgba(255, 255, 255, .72); --edge: rgba(19, 35, 53, .12);
+  --menu: #ffffff; --menu-edge: rgba(19, 35, 53, .16);
+  --t: #17212b; --s: #6d7c8c; --icon: #5d6c7b;
+  --group: rgba(23, 33, 43, .045); --group-edge: rgba(23, 33, 43, .08);
+  --field: rgba(23, 33, 43, .06); --pill: rgba(23, 33, 43, .08);
+  --dim: rgba(0, 0, 0, .42); --accent: #40a7e3; --badge: #b3bcc6;
+  --shadow: 0 6px 16px rgba(0, 0, 0, .10), 0 1px 2px rgba(0, 0, 0, .06);
+  position: relative; width: 640px; height: 700px; border-radius: 8px; overflow: hidden; background: var(--wall);
+  color: var(--t); font-size: 13px; line-height: 1.35; user-select: none; outline: 1px solid rgba(0, 0, 0, .22); outline-offset: -1px; }
+.night .win {
+  --wall: radial-gradient(520px 360px at 78% 58%, #1f3b58, transparent), radial-gradient(380px 300px at 20% 88%, #2b2c4d, transparent), #0f1a28;
+  --panel: rgba(23, 33, 43, .78); --edge: rgba(242, 246, 251, .09);
+  --menu: #1b2735; --menu-edge: rgba(242, 246, 251, .14);
+  --t: #f5f5f5; --s: #8fa0b2; --icon: #c3ced9;
+  --group: rgba(245, 245, 245, .045); --group-edge: rgba(245, 245, 245, .08);
+  --field: rgba(245, 245, 245, .06); --pill: rgba(245, 245, 245, .08);
+  --dim: rgba(0, 0, 0, .5); --accent: #5288c1; --badge: #4a5a6b;
+  --shadow: 0 6px 16px rgba(0, 0, 0, .32), 0 1px 2px rgba(0, 0, 0, .30); }
+
+.caption { height: 22px; display: flex; justify-content: flex-end; align-items: center; gap: 26px; padding-right: 16px; color: var(--s); }
+.caption svg { width: 10px; height: 10px; }
+.body { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; }
+.list, .chat { position: absolute; top: 0; bottom: 6px; border-radius: 14px; background: var(--panel); border: 1px solid var(--edge); overflow: hidden; }
+.list { left: 6px; width: 300px; }
+.chat { left: 310px; right: 6px; display: flex; align-items: center; justify-content: center; }
+.chat span { padding: 5px 14px 6px; border-radius: 14px; background: var(--pill); color: var(--s); white-space: nowrap; }
+.search { height: 34px; margin: 9px 10px 5px; border-radius: 17px; background: var(--field); }
+.row { display: flex; gap: 10px; align-items: center; height: 62px; padding: 0 12px; }
+.row i, .me { border-radius: 50%; flex-shrink: 0; color: #fff; font-style: normal; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.row i { width: 42px; height: 42px; font-size: 14px; }
+.row div { flex: 1; min-width: 0; }
+.row b, .row div span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row b { font-weight: 600; margin-bottom: 2px; }
+.row div span, .row time { color: var(--s); }
+.row aside { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; height: 37px; font-size: 12px; }
+.row em { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--badge); color: #fff; font-style: normal; font-weight: 600; font-size: 11px; line-height: 18px; text-align: center; }
+
+.dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--dim); }
+.menu { position: absolute; width: 274px; display: flex; flex-direction: column; background: var(--menu); }
+[data-mode=today] .dim { left: 260px; }
+[data-mode=today] .menu { left: 0; top: 0; bottom: 0; border-radius: 0 14px 14px 0; box-shadow: 3px 0 12px rgba(0, 0, 0, .22); }
+[data-mode=frame] .menu, [data-mode=float] .menu, [data-mode=card] .menu { border-radius: 14px; outline: 1px solid var(--menu-edge); outline-offset: -1px; box-shadow: var(--shadow); }
+[data-mode=frame] .menu { left: 6px; top: 0; bottom: 6px; }
+[data-mode=float] .menu { left: 10px; top: 10px; bottom: 10px; }
+[data-mode=card] .menu { left: 10px; top: 10px; }
+
+.cover { position: relative; height: 134px; flex-shrink: 0; }
+.me { position: absolute; left: 24px; top: 20px; width: 48px; height: 48px; font-size: 17px; background: linear-gradient(#5fb0f0, #3f8fd8); }
+.cover b { position: absolute; left: 26px; top: 82px; font-weight: 600; }
+.cover span { position: absolute; left: 26px; top: 101px; }
+.cover svg { position: absolute; right: 24px; top: 92px; width: 14px; height: 14px; color: var(--t); }
+.group { margin: 4px 8px 4px; padding: 4px 0; border-radius: 10px; background: var(--group); outline: 1px solid var(--group-edge); outline-offset: -1px; flex-shrink: 0; }
+.item { display: flex; align-items: center; height: 40px; padding-left: 8px; font-weight: 600; }
+.item svg { width: 20px; height: 20px; margin-right: 18px; color: var(--icon); flex-shrink: 0; }
+.item u { margin: 0 12px 0 auto; width: 30px; height: 16px; border-radius: 8px; background: var(--accent); position: relative; }
+.item u::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--menu); box-shadow: 0 0 0 2px var(--accent); }
+.foot { flex: 1; min-height: 80px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 25px 16px; }
+[data-mode=card] .foot { flex: none; min-height: 0; padding-top: 14px; }
+.foot b { font-weight: 600; }
+.foot span { color: var(--s); margin-top: 3px; }
+</style>
+</head>
+<body class="night">
+<div class="page">
+  <h1>Side menu as a floating panel</h1>
+  <p class="intro">The menu that opens from the top left button, drawn at real size over a small window. Today it is glued to the window's edges. A, B and C make it a panel of its own, like the chat list and the chat: round on all four corners, with the same thin border. The name and the chats are made up.</p>
+  <div class="controls">
+    <div class="set"><button data-play>Open and close</button></div>
+    <div class="set" data-set="theme"><button value="night" aria-pressed="true">Night</button><button value="day">Day</button></div>
+  </div>
+  <div class="grid"></div>
+  <div class="corners">
+    <h2>Corners, twice the size</h2>
+    <p>The top left and bottom left of each window above.</p>
+    <div class="crops"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const chats = [
+    ['WC', 'Weekend crew', 'James: Here is the map', '#e8825a,#d65b45', '10:32', 0],
+    ['MC', 'Maya Chen', 'See you there on Saturday', '#5fb0f0,#3f8fd8', 'Thu', 0],
+    ['TC', 'Trail club', 'The lake loop is open again', '#f4b350,#ee8a3c', '16:27', 20],
+    ['NC', 'North Coffee', 'New beans are in this week', '#6fbf8a,#4a9c68', '19:28', 8],
+    ['OB', 'Oliver Bennett', 'Two seats left in the car', '#a98ad0,#8a6bb8', '19:25', 1],
+    ['SR', 'Sofia Rossi', 'I will bring the tent', '#ec7fa9,#d85b8c', '19:20', 3],
+    ['BN', 'Book night', 'Next one is on the 14th', '#5cc3c0,#3a9f9c', '19:16', 0],
+    ['LP', 'Lena Park', 'Thanks, got it', '#e8825a,#c9573f', '19:10', 0],
+    ['GT', 'Garden team', 'Seeds arrive on Monday', '#6fbf8a,#3f8f5c', '19:05', 1],
+    ['DK', 'Daniel Kim', 'Sent you the photos', '#5fb0f0,#3a7fc8', '19:02', 5],
+  ];
+  const modes = [
+    ['today', 'Today', 'Glued to the left, top and bottom of the window. Only the right corners are round, and there is no border.'],
+    ['frame', 'A. In the same frame as the panels', 'The chat list\'s own frame: 6 px from the left and bottom, 14 px corners, thin border, soft shadow. It sits exactly on the chat list\'s outline.'],
+    ['float', 'B. Floating', '10 px away from every edge, the title bar too, so it reads as a small window lying over the app.'],
+    ['card', 'C. Floating, as tall as its rows', 'As B, but it ends under the last row. The app name and version move up under the rows.'],
+  ];
+  const line = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const icons = {
+    profile: line('<circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="8" r="2.6"/><path d="M5 15.4c1.2-2 2.9-3 5-3s3.8 1 5 3"/>'),
+    group: line('<circle cx="7.5" cy="7" r="2.6"/><path d="M2.5 16c.4-3 2.2-4.6 5-4.600s4.6 1.6 5 4.6"/><path d="M13 4.600a2.6 2.6 0 0 1 0 4.900M14.8 11.700c1.6.6 2.5 2 2.7 4.3"/>'),
+    channel: line('<path d="M3 8v4h2.500l6.5 3.500v-11L5.5 8z"/><path d="M5.5 12l1 4.500h2l-.8-4"/><path d="M14.5 7.500a3.5 3.5 0 0 1 0 5"/>'),
+    contacts: line('<circle cx="10" cy="6.5" r="3"/><path d="M4 17c.4-3.7 2.4-5.5 6-5.500s5.6 1.8 6 5.500z"/>'),
+    calls: line('<path d="M4 3.500h3l1.3 3.6-1.8 1.300a9 9 0 0 0 5.1 5.100l1.3-1.8 3.6 1.300v3c0 .6-.5 1-1 1C9 17 3 11 3 4.500c0-.5.4-1 1-1z"/>'),
+    saved: line('<path d="M5.5 3h9v14.500l-4.5-3.5-4.5 3.500z"/>'),
+    settings: line('<circle cx="10" cy="10" r="2.6"/><path d="M10 2.500l1.3 2.2 2.5-.5.7 2.5 2.3 1-1 2.3 1 2.3-2.3 1-.7 2.5-2.5-.5-1.3 2.2-1.3-2.2-2.5.5-.7-2.5-2.3-1 1-2.3-1-2.3 2.3-1 .7-2.5 2.5.5z"/>'),
+    night: line('<path d="M16.5 11.800A7 7 0 0 1 8.2 3.500a7 7 0 1 0 8.3 8.300z"/>'),
+  };
+  const item = (icon, text, extra = '') => `<div class="item">${icons[icon]}${text}${extra}</div>`;
+  const menu = `<div class="menu">
+    <div class="cover"><i class="me">AM</i><b>Alex Morgan</b><span>Set Emoji Status</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5l4.5 4.500L11.5 5"/></svg></div>
+    <div class="group">${item('profile', 'My Profile')}</div>
+    <div class="group">${item('group', 'New Group')}${item('channel', 'New Channel')}${item('contacts', 'Contacts')}${item('calls', 'Calls')}${item('saved', 'Saved Messages')}</div>
+    <div class="group">${item('settings', 'Settings')}${item('night', 'Night Mode', '<u></u>')}</div>
+    <div class="foot"><b>Lumigram</b><span>Version 7.5.4 x64 &ndash; About</span></div>
+  </div>`;
+  const rows = chats.map(chat => `<div class="row"><i style="background: linear-gradient(${chat[3]})">${chat[0]}</i><div><b>${chat[1]}</b><span>${chat[2]}</span></div><aside><time>${chat[4]}</time>${chat[5] ? `<em>${chat[5]}</em>` : ''}</aside></div>`).join('');
+  const caption = '<svg viewBox="0 0 10 10" stroke="currentColor" fill="none"><path d="M0 5.500h10"/></svg><svg viewBox="0 0 10 10" stroke="currentColor" fill="none"><rect x=".5" y=".5" width="9" height="9" rx="1.5"/></svg><svg viewBox="0 0 10 10" stroke="currentColor" fill="none"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg>';
+  const win = mode => `<div class="win" data-mode="${mode}"><div class="caption">${caption}</div><div class="body"><div class="list"><div class="search"></div>${rows}</div><div class="chat"><span>Select a chat to start messaging</span></div><div class="dim"></div>${menu}</div></div>`;
+  const grid = document.querySelector('.grid');
+  for (const [mode, title, text] of modes) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h2>${title}</h2><p>${text}</p>${win(mode)}`;
+    grid.append(card);
+  }
+  const crops = document.querySelector('.crops');
+  crops.innerHTML = modes.map(mode => `<h3>${mode[1].split(' ', 1)[0].replace('.', '') === 'Today' ? 'Today' : mode[1].slice(0, 1)}</h3>`).join('')
+    + ['top', 'bottom'].map(side => modes.map(mode => `<div class="crop ${side}">${win(mode[0])}</div>`).join('')).join('');
+  if (location.hash === '#sheet' || location.hash === '#corners') {
+    document.body.classList.add('only-' + location.hash.slice(1));
+  }
+
+  const ease = 'cubic-bezier(0, .55, .45, 1)';
+  document.querySelector('[data-play]').addEventListener('click', () => {
+    for (const shown of document.querySelectorAll('.win')) {
+      const panel = shown.querySelector('.menu');
+      const dim = shown.querySelector('.dim');
+      const away = `translateX(-${panel.offsetLeft + panel.offsetWidth + 24}px)`;
+      const steps = [{ transform: 'none', offset: 0 }, { transform: away, offset: .18 }, { transform: away, offset: .5 }, { transform: 'none', offset: .68 }, { transform: 'none', offset: 1 }];
+      panel.getAnimations().forEach(animation => animation.cancel());
+      dim.getAnimations().forEach(animation => animation.cancel());
+      panel.animate(steps, { duration: 1500, easing: ease });
+      dim.animate(steps.map(step => ({ opacity: step.transform === away ? 0 : 1, offset: step.offset })), { duration: 1500, easing: ease });
+    }
+  });
+  for (const button of document.querySelectorAll('[data-set=theme] button')) {
+    button.addEventListener('click', () => {
+      document.body.classList.toggle('night', button.value === 'night');
+      for (const other of button.parentElement.querySelectorAll('button')) {
+        other.setAttribute('aria-pressed', other === button);
+      }
+    });
+  }
+  if (location.search === '?day') {
+    document.querySelector('[data-set=theme] [value=day]').click();
+  }
+})();
+</script>
+</body>
+</html>

@@ -33,7 +33,7 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 | `12px` | `themeEditorSoftRowRadius` | `SourceFiles/window/window.style` | Rows of the theme editor |
 | `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation, conversation and third-column panels |
 | `14px` | `bubbleRadiusSoftPanels` | `SourceFiles/ui/chat/chat.style` | Message bubbles |
-| `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu drawer |
+| `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu, all four corners |
 | `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer, and the small bar with one button below a chat |
 | `18px` | `themeEditorSoftSearchRadius` | `SourceFiles/window/window.style` | Search field of the theme editor |
 | `18px` | `shareSoftSearchRadius` | `SourceFiles/boxes/share_box.style` | Search field of the share and forward boxes |
@@ -73,6 +73,7 @@ are the same with Soft Panels off and are not part of this scale.
 | --- | --- | --- | --- |
 | `4px` | `softPanelsGap` | `SourceFiles/window/window_soft_panels.style` | Gap between panels |
 | `margins(6px, 0px, 6px, 6px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge |
+| `margins(10px, 10px, 10px, 10px)` | `mainMenuFloatMargins` | `SourceFiles/window/window_main_menu.style` | Between the open main menu and the edges of the window body, the title bar included |
 | `56px` | `softPanelsTopBarHeight` | `SourceFiles/window/window_soft_panels.style` | Headers and the search row |
 | `64px` | `windowFiltersSoftPanelsWidth` | `SourceFiles/window/window.style` | Rail |
 
@@ -111,7 +112,7 @@ A surface takes one level. Built by the
 | --- | --- | --- | --- |
 | E0 Panel | Navigation, conversation and third-column panels | Border | None |
 | E1 Resting | Bars inside a panel | Border | None |
-| E2 Floating | Message field, floating date, jump buttons | Border where there is one | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
+| E2 Floating | Message field, floating date, jump buttons, the open main menu | Border where there is one | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
 | E3 Popup | Emoji panel, autocomplete, folder icon panel, notification card; menus | Border | As upstream, or drawn by Windows |
 | E4 Layer | Boxes over the dimmed window | Unchanged | Unchanged |
 
@@ -197,7 +198,7 @@ A toast in the middle of the window rises and sinks by this much:
 ## Checking this list
 
 It compares the values, not the last column. From the repository root, it prints each row that no longer matches its style
-file, then `44 rows checked`:
+file, then `45 rows checked`:
 
 ```powershell
 $n = 0; Get-Content docs\ui-modernization\DESIGN.md | ForEach-Object { if ($_ -match '^\| `([^`]+)` \| `(\w+)` \| `([^`]+\.style)` \|') { $n++; $line = $Matches[2] + ': ' + $Matches[1] + ';'; if (!(Select-String -Path "Telegram\$($Matches[3])" -SimpleMatch $line -Quiet)) { "MISMATCH $line" } } }; "$n rows checked"

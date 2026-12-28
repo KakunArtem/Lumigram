@@ -15,8 +15,10 @@ hover tint, and the ripple keeps the pill's shape. Without Soft Panels the rail 
 its dark upstream look, and `sideBarTextFg` and `sideBarTextFgActive` are raised to
 4.5:1 while material is active.
 
-The main menu is a Popup role surface with 14 px right corners. Its rows hover as
-rounded 8 px pills, and the layer dim shows in the corners outside the drawer.
+The main menu is a Popup role surface. Since 2026-12-28 it
+[floats](#floating-main-menu-2026-12-28) 10 px from every edge with all four corners
+at 14 px; before that it was glued to the window's edges with 14 px right corners. Its
+rows hover as rounded 8 px pills.
 
 Folder clicks, reordering, context menus, unread counters, muted badges, the Edit entry
 and the premium lock use the same code as before.
@@ -73,6 +75,48 @@ Regressions, on this change: [foundations](foundations.md#automated-evidence) 59
 [bars](conversation-chrome.md#automated-evidence) 532 and
 [title bar](title-bar.md#automated-evidence) 1024. Every capture compared is
 byte-identical to the run before this change. `test_window_material` passes 143 checks.
+
+## Floating main menu (2026-12-28)
+
+The user asked for the open menu to look "like a separate window, like parts in main
+window" and chose B, "Floating", from the
+[mockup](../polish-references/side-panel/README.md): 10 px from every edge, the title
+bar included, at full height.
+
+Built, under Soft Panels only:
+
+- The menu sits at `mainMenuFloatMargins` inside the window body and is that much
+  shorter. All four corners are 14 px, with the 1 px Popup border and the
+  [E2 shadow](../DESIGN.md#elevation).
+- The layer dim covers the whole body, the gaps and the area under the menu included.
+  A click in a gap closes the menu, as a click anywhere outside it does.
+- It slides in and out from the left as one piece, with its shadow.
+- The rows end 1 px above the bottom edge, so scrolled rows do not paint over the
+  border.
+- In `lib_ui`, `Ui::SetMainMenuFloat` replaces `SetMainMenuCornerRadius`: it carries
+  the gaps, the shadow's reach and a painter for it. Unset, the layer stack places,
+  dims and slides the menu as upstream does.
+
+Checked on 2026-12-28 with a [made-up session](made-up-session.md) in a hidden window:
+18 runs (Soft Panels with transparency, Soft Panels without it, and Soft Panels off;
+day and night; 100%, 150% and 200%), 22 checks each, all passing. They cover the
+menu's place and size at 1000 by 700 and 760 by 520, four clear corners, filled edges,
+a frame 50 ms into hiding and into showing, that the menu is gone after hiding, and a
+click in the left gap. With Soft Panels off the menu is at 0, 0 at full height with
+square corners. A right-to-left run places and slides it on the right.
+
+![Open, at night](images/side-menu/open-night.png)
+
+![Open, by day](images/side-menu/open-day.png)
+
+![50 ms into sliding in](images/side-menu/sliding-night.png)
+
+Not verified: the look over real Acrylic on the desktop, a signed-in account, and the
+user's own look.
+
+Found, not changed: in a right-to-left language the open menu keeps its place when the
+window is resized, so it no longer sits at the right edge. Soft Panels off does the
+same; it was there before this change.
 
 ## User check
 
