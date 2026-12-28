@@ -60,6 +60,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/new_badges.h"
 #include "ui/painter.h"
 #include "ui/ui_material.h"
+#include "ui/ui_material_bars.h"
 #include "ui/ui_utility.h"
 #include "ui/unread_badge_paint.h"
 #include "ui/vertical_list.h"
@@ -93,6 +94,10 @@ constexpr auto kPlayStatusLimit = 2;
 	return Ui::Material::SoftPanels()
 		? style::margins(0, st::mainMenuCardSkip, 0, st::mainMenuCardSkip)
 		: style::margins(0, st::mainMenuSkip, 0, 0);
+}
+
+[[nodiscard]] int BorderSkip() {
+	return Ui::Material::SoftPanels() ? st::lineWidth : 0;
 }
 
 void MarkCardGap(not_null<QWidget*> widget) {
@@ -330,15 +335,15 @@ void MainMenu::ResetScaleButton::paintEvent(QPaintEvent *e) {
 }
 
 void PaintMainMenuBackground(QPainter &p, const QRect &rect) {
+	using Ui::Material::Surface;
+	const auto radius = st::mainMenuSoftPanelsRadius;
 	auto hq = PainterHighQualityEnabler(p);
 	Ui::Material::PaintSurface(
 		p,
-		SoftPanels::PanelShape(
-			QRectF(rect),
-			st::mainMenuSoftPanelsRadius,
-			SoftPanels::Corners::Right),
-		Ui::Material::Surface::Popup,
+		SoftPanels::PanelShape(QRectF(rect), radius, SoftPanels::Corners::All),
+		Surface::Popup,
 		st::mainMenuBg);
+	Ui::Material::PaintSurfaceOutline(p, rect, radius, Surface::Popup);
 }
 
 MainMenu::MainMenu(
@@ -688,7 +693,11 @@ void MainMenu::setupSetEmojiStatus() {
 }
 
 void MainMenu::parentResized() {
-	resize(st::mainMenuWidth, parentWidget()->height());
+	const auto &margins = st::mainMenuFloatMargins;
+	const auto skip = Ui::Material::SoftPanels()
+		? (margins.top() + margins.bottom())
+		: 0;
+	resize(st::mainMenuWidth, parentWidget()->height() - skip);
 }
 
 void MainMenu::showFinished() {
@@ -932,7 +941,7 @@ void MainMenu::updateControlsGeometry() {
 		st::mainMenuCoverHeight - st::mainMenuCoverNameTop);
 	// Allow cover shadow over the scrolled content.
 	const auto top = st::mainMenuCoverHeight - st::lineWidth;
-	_scroll->setGeometry(0, top, width(), height() - top);
+	_scroll->setGeometry(0, top, width(), height() - top - BorderSkip());
 	updateInnerControlsGeometry();
 }
 
@@ -943,7 +952,10 @@ void MainMenu::updateInnerControlsGeometry() {
 		+ margins.top()
 		+ _menu->height()
 		+ margins.bottom();
-	const auto available = height() - st::mainMenuCoverHeight - contentHeight;
+	const auto available = height()
+		- st::mainMenuCoverHeight
+		- contentHeight
+		- BorderSkip();
 	const auto footerHeight = std::max(
 		available,
 		st::mainMenuFooterHeightMin);

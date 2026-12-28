@@ -225,9 +225,18 @@ void Initialize() {
 
 void RefreshSoftControls() {
 	Ui::SetSoftControls(Ui::Material::SoftPanels());
-	Ui::SetMainMenuCornerRadius(Ui::Material::SoftPanels()
-		? st::mainMenuSoftPanelsRadius
-		: 0);
+	Ui::SetMainMenuFloat(Ui::Material::SoftPanels()
+		? Ui::MainMenuFloat{
+			.margins = st::mainMenuFloatMargins,
+			.shadowExtend = Ui::Material::FloatingShadowExtend(),
+			.paintShadow = [](QPainter &p, QRect body) {
+				Ui::Material::PaintFloatingShadow(
+					p,
+					body,
+					st::mainMenuSoftPanelsRadius);
+			},
+		}
+		: Ui::MainMenuFloat());
 	Ui::SetSeparatePanelRadius(Ui::Material::SoftPanels()
 		? Ui::PopupPanelRadius()
 		: 0);

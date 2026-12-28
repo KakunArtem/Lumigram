@@ -9,6 +9,7 @@ using "window/window.style";
 
 mainMenuWidth: 274px;
 mainMenuSoftPanelsRadius: 14px;
+mainMenuFloatMargins: margins(10px, 10px, 10px, 10px);
 mainMenuCoverHeight: 134px;
 mainMenuUserpicLeft: 24px;
 mainMenuUserpicTop: 20px;
