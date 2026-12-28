@@ -492,6 +492,10 @@ void InlineList::paint(
 		const auto inner = geometry.marginsRemoved(padding);
 		const auto chosen = mine
 			&& (!animating || !button.animation->flying() || skipImage);
+		const auto softChosen = chosen
+			&& !inbubble
+			&& !button.paid
+			&& st->softService();
 		if (bubbleProgress > 0.) {
 			auto hq = PainterHighQualityEnabler(p);
 			p.setPen(Qt::NoPen);
@@ -512,11 +516,13 @@ void InlineList::paint(
 				if (!bubbleReady) {
 					opacity = bubbleProgress;
 				}
-				color = (!chosen
-					? st->msgServiceBg()
-					: button.paid
-					? st->creditsBg2()
-					: st->msgServiceFg())->c;
+				color = softChosen
+					? st->historyUnreadBarBg()->c
+					: (!chosen
+						? st->msgServiceBg()
+						: button.paid
+						? st->creditsBg2()
+						: st->msgServiceFg())->c;
 			}
 
 			const auto fill = geometry.marginsAdded({
@@ -539,7 +545,9 @@ void InlineList::paint(
 			button.image = _owner->resolveReactionImageFor(button.id);
 		}
 
-		const auto textFg = !inbubble
+		const auto textFg = softChosen
+			? QPen(st->historyUnreadBarFg()->c)
+			: !inbubble
 			? (chosen
 				? QPen(AdaptChosenServiceFg(st->msgServiceBg()->c))
 				: st->msgServiceFg())
