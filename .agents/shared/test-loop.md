@@ -355,11 +355,11 @@ not-yet-rewritten `test_gram_account.txt`, which the flow never deletes (the fun
 above): stop and report instead. Never delete or alter `test_...` or `real_...` under any
 circumstances.
 
-**Serialize app runs.** Never have two `Lumigram.exe` instances alive against this account at once —
+**Serialize app runs.** Never have two `Ruho.exe` instances alive against this account at once —
 concurrent reuse of one auth key can trigger a server-side session reset. Before SETUP, launching, or
 rebuilding, kill any straggler **of THIS checkout's binary only** — the one whose full executable
-path is `EXE` (`out/Debug/Lumigram.exe` in this checkout). Match on the full path; do NOT blanket-kill
-every `Lumigram.exe` on the machine. The user may be running a system-installed client or another
+path is `EXE` (`out/Debug/Ruho.exe` in this checkout). Match on the full path; do NOT blanket-kill
+every `Ruho.exe` on the machine. The user may be running a system-installed client or another
 checkout's build against unrelated accounts — those use different auth keys, never conflict with this
 account, and MUST be left alive. Run the workspace helper from the source root. Replace `EXE`
 with the full executable path, quoted if it contains spaces.
@@ -369,7 +369,7 @@ with the full executable path, quoted if it contains spaces.
 On Windows the helper verifies the matched process identity before stopping it. This command
 leaves the executable on disk.
 
-`taskkill /IM Lumigram.exe /F` is forbidden here and anywhere else in this loop — it is image-name-wide
+`taskkill /IM Ruho.exe /F` is forbidden here and anywhere else in this loop — it is image-name-wide
 and takes down the user's unrelated clients. Every "kill stragglers" / "taskkill" step below means
 this path-scoped kill. The workspace helper's `test-run` and `test-cleanup` commands implement it
 on every platform. Before that kill and SETUP, `test-run` also waits out, or refuses to launch
@@ -1217,7 +1217,7 @@ the directness ladder above; the same timeout signature alone never blocks the t
 
 ### Leave no test binary behind
 
-The on-disk `EXE` (`out/Debug/Lumigram.exe`) always contains the compiled overlay after a test run.
+The on-disk `EXE` (`out/Debug/Ruho.exe`) always contains the compiled overlay after a test run.
 Restoring source does not rewrite the binary. When the loop reaches a TERMINAL verdict (APPROVED,
 BLOCKED, UNRECOVERABLE, or attempt cap), after the final path-scoped kill and exact-path source
 restore, **delete the built `EXE`** so no overlay-laden test binary is left for

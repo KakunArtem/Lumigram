@@ -137,7 +137,7 @@ python3 .agents/skills/process-inbox/scripts/workspace.py build-wait
 cmake --build out --config Debug --target Telegram
 ```
 
-The result is `out/Debug/Lumigram.exe` (`Telegram.app` on macOS). In a native
+The result is `out/Debug/Ruho.exe` (`Telegram.app` on macOS). In a native
 Windows shell that does not support `cd`, give both lines quoted absolute
 paths: `"SOURCE_ROOT\.agents\skills\process-inbox\scripts\workspace.py"` and
 `"SOURCE_ROOT\out"`. A WSL/Linux checkout replaces the `cmake` line with the
