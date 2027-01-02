@@ -12,9 +12,25 @@
 
 ![The main menu open in the day theme](images/next/menu-day.png)
 
+- **Raised panels.** The chat list and the chat now stand out from the window
+  the way the message field does: the same soft shadow, rounder corners and
+  more space around them.
+
+![The chat list and the chat as raised panels, at night](images/next/panels-night.png)
+
+![The same window in the day theme](images/next/panels-day.png)
+
+- **More room under the window buttons.** The panels now start a little below
+  the title bar, with the same gap as at the other edges of the window, so
+  minimize, maximize and close no longer sit right on top of the chat's own
+  buttons.
+
+![The gap between the window buttons and the chat's buttons](images/next/title-gap-night.png)
+
 ## Good to know
 
-- The floating menu belongs to the Soft Panels layout, which is on by
-  default. With the layout off, the menu stays at the window's edge.
+- The floating menu and the raised panels belong to the Soft Panels layout,
+  which is on by default. With the layout off, the menu stays at the window's
+  edge and the panels stay flat.
 - The pictures show a made-up account over a drawn backdrop. On your PC the
   panels show your own desktop.
