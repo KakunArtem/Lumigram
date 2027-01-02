@@ -31,9 +31,9 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 | `12px` | `softPanelsPopupRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Popups, settings and menu cards, sign-in and lock cards, notifications, separate panels |
 | `12px` | `popupMenuSoftRadius` | `lib_ui/ui/widgets/widgets.style` | Menus |
 | `12px` | `themeEditorSoftRowRadius` | `SourceFiles/window/window.style` | Rows of the theme editor |
-| `14px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation, conversation and third-column panels |
 | `14px` | `bubbleRadiusSoftPanels` | `SourceFiles/ui/chat/chat.style` | Message bubbles |
 | `14px` | `mainMenuSoftPanelsRadius` | `SourceFiles/window/window_main_menu.style` | Main menu, all four corners |
+| `18px` | `softPanelsRadius` | `SourceFiles/window/window_soft_panels.style` | Navigation, conversation and third-column panels, the same as the composer |
 | `18px` | `softPanelsComposeRadius` | `SourceFiles/chat_helpers/chat_helpers.style` | Composer, and the small bar with one button below a chat |
 | `18px` | `themeEditorSoftSearchRadius` | `SourceFiles/window/window.style` | Search field of the theme editor |
 | `18px` | `shareSoftSearchRadius` | `SourceFiles/boxes/share_box.style` | Search field of the share and forward boxes |
@@ -56,7 +56,7 @@ The steps are 8, 10, 12, 14 and 18 px, and a full pill. The user chose on
 **Nested corners.** A shape 4 px inside another takes the outer radius less 4:
 a 12 px menu holds 8 px items, and so does an autocomplete list. Elsewhere
 use the step for that kind of element, as chat rows do: 10 px, 2 px from the
-sides of the 14 px navigation panel.
+sides of the 18 px navigation panel.
 
 Telegram's own 9 px corners, such as toasts, tooltips and the media viewer,
 are the same with Soft Panels off and are not part of this scale.
@@ -71,8 +71,8 @@ are the same with Soft Panels off and are not part of this scale.
 
 | Value | Style name | File | Used for |
 | --- | --- | --- | --- |
-| `4px` | `softPanelsGap` | `SourceFiles/window/window_soft_panels.style` | Gap between panels |
-| `margins(6px, 0px, 6px, 6px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge |
+| `10px` | `softPanelsGap` | `SourceFiles/window/window_soft_panels.style` | Gap between panels |
+| `margins(10px, 10px, 10px, 10px)` | `softPanelsFrame` | `SourceFiles/window/window_soft_panels.style` | Between the panels and the window edge; at the top, between the panels and the title bar |
 | `margins(10px, 10px, 10px, 10px)` | `mainMenuFloatMargins` | `SourceFiles/window/window_main_menu.style` | Between the open main menu and the edges of the window body, the title bar included |
 | `56px` | `softPanelsTopBarHeight` | `SourceFiles/window/window_soft_panels.style` | Headers and the search row |
 | `64px` | `windowFiltersSoftPanelsWidth` | `SourceFiles/window/window.style` | Rail |
@@ -110,7 +110,7 @@ A surface takes one level. Built by the
 
 | Level | Surfaces | Edge | Shadow |
 | --- | --- | --- | --- |
-| E0 Panel | Navigation, conversation and third-column panels | Border | None |
+| E0 Panel | Navigation, conversation and third-column panels | Border | The same as E2, in the gaps only, never on another panel |
 | E1 Resting | Bars inside a panel | Border | None |
 | E2 Floating | Message field, floating date, jump buttons, the open main menu | Border where there is one | `softPanelsShadowContact` and `softPanelsShadowWide`, with their `Night` pairs |
 | E3 Popup | Emoji panel, autocomplete, folder icon panel, notification card; menus | Border | As upstream, or drawn by Windows |

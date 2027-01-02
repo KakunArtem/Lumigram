@@ -443,6 +443,11 @@ The conversation and third panels round all corners. `PanelFrame` is a mouse-tra
 that paints the area outside the rounded shape with the Window role and the
 thin border on the shape, so panel children need no clipping.
 
+The panels' shadow lies under them. `MainWidget` keeps the panel rectangles,
+the rail included, and the window body paints `PaintPanelShadows` after its
+Window fill. `PanelFrame` repeats the shadow in its rounded corners, which it
+fills itself, and the whole-workspace transition repeats it after its matte.
+
 Section transitions use `Window::SoftPanels::GrabContent(widget, rect)` to
 omit stationary panel frames from their snapshots, including captures that
 flush pending geometry. The snapshot covers the conversation viewport and
@@ -451,8 +456,8 @@ whole-workspace transitions, strokes move with the captured workspace; a
 Window-role matte restores gaps and outside corners after compositing.
 
 Sizes live in `window/window_soft_panels.style`: `softPanelsFrame` (margins:
-6, 0, 6, 6), `softPanelsGap` (4), `softPanelsRadius`
-(14) and `softPanelsBorderWidth` (1). They
+10 on every side), `softPanelsGap` (10), `softPanelsRadius`
+(18) and `softPanelsBorderWidth` (1). They
 are style values, so they follow the interface scale.
 
 ### Element styling (C9–C15)

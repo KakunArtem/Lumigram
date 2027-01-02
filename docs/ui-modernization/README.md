@@ -78,6 +78,12 @@ Windows 11 as the design target.
   Built from the
   [depth and edges plan](plans/2026-12-23-polish-depth-edges.md); the
   user approved it after two fixes ([checks](checks/polish-depth-edges.md)).
+- Raised panels (2027-01-01): the user asked for the chat panel to look raised
+  like the message field. From a
+  [mockup](polish-references/raised-chat/README.md) they chose to raise both
+  panels and leave the background as it is; it is
+  [built](checks/shell-layout.md#raised-panels-2027-01-01), and they approved
+  the look on 2027-01-02.
 - Header picture (2026-12-23): the chat's picture left of its name in the
   conversation header, 38 px everywhere. Built from the
   [header picture plan](plans/2026-12-23-polish-header-picture.md) and approved

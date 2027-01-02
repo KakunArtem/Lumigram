@@ -93,6 +93,45 @@ coordinates again. The flag defaults to false and has no production setter
 caller in this checkout; selecting an RTL language is not a proven trigger.
 Required new-code formatting was corrected after review.
 
+## Gap under the title bar (2026-12-31)
+
+The user found the window buttons too near the chat's header buttons and asked
+for a little space between them. `softPanelsFrame` now has 6 px at the top as
+well, the same as the other edges, and the folder rail follows it. The 6 px was
+our choice; it became 10 px on every side with the
+[raised panels](#raised-panels-2027-01-01).
+
+Checked in hidden windows with a made-up session, day and night, at 100% and
+150%: the rail, the chats list and the chat start at the same height. The open
+main menu keeps its own 10 px margins. With Soft Panels off the panels still
+touch the title bar. Not seen on the real desktop.
+
+## Raised panels (2027-01-01)
+
+The user asked for the chat panel to look raised like the message field and
+chose, from a [mockup](../polish-references/raised-chat/README.md), to raise
+both panels and leave the background as it is. The panels have the field's
+shadow and 18 px corners, with 10 px between them and around them. The
+background fill is unchanged.
+
+The shadow is painted under the panels, so it shows only in the gaps and never
+on the other panel.
+
+Checked in hidden windows with a made-up session, day and night:
+
+| Row | Result |
+| --- | --- |
+| Three, two and one column, with and without the folder column, and mid-slide | By eye at 150% with transparency on, and partly at 100% with it off: every panel has its shadow, and no corner has a notch |
+| Dragged column edge | Pass in 4 runs: all gaps repaint, so no old shadow stays |
+| Open main menu | By eye at 150%: lies exactly over the chat list; keeps its 14 px corners |
+| Layout off | By eye at 100%, by day: the panels stay flat and touch the title bar |
+
+At night the shadow is faint, since the gap is almost as dark as the shadow.
+The user saw that in the mockup.
+
+The user approved the look on 2027-01-02 ("Looks good"). They did not name
+single states.
+
 ## Visible-desktop acceptance still pending
 
 The native matrix proves widget geometry and raster painting. It does not

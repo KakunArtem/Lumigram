@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raised chat panel</title>
+<style>
+@font-face { font-family: "App Sans"; font-weight: 400; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "App Sans"; font-weight: 600; src: url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1b2735; font: 14px/1.4 "App Sans", "Segoe UI", system-ui, sans-serif; }
+.page { width: 1580px; padding: 20px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+p { margin: 0 0 12px; color: #4a5868; }
+.controls { display: flex; gap: 6px; margin-bottom: 16px; }
+.controls button { font: inherit; min-height: 32px; padding: 4px 12px; border-radius: 8px; border: 1px solid #c7d0da; background: #f4f6f9; color: #1b2735; cursor: pointer; }
+.controls button[aria-pressed=true] { background: #dcecf8; border-color: #2c7fb5; color: #0b4f7c; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(2, 760px); gap: 24px 20px; }
+.card p { margin-bottom: 8px; font-size: 13px; }
+.crops { display: grid; grid-template-columns: repeat(4, 380px); gap: 8px 6px; }
+.crops h3 { font-size: 14px; margin: 0; }
+.crop { position: relative; width: 380px; height: 330px; overflow: hidden; }
+.crop .win { position: absolute; border-radius: 0; transform: scale(2); }
+.crop.top .win { left: -490px; top: 0; transform-origin: 0 0; }
+.crop.bottom .win { left: -490px; bottom: 0; transform-origin: 0 100%; }
+.only-sheet .corners, .only-corners .grid, .only-corners .controls, .only-corners .intro { display: none; }
+.win {
+  --gap: #e9ecef; --deep: #d9dfe4; --panel: #f7f9fa; --edge: #dce0e3; --field: #ffffff; --field-edge: #e0e4e7;
+  --in: #ffffff; --out: #d9f0fb; --out-time: #4d8fae; --sel: #dcebf5; --pill: #e6ebef;
+  --t: #17212b; --s: #66757f; --icon: #5d6c7b; --tick: #2f8fc4; --badge: #a9b4bd;
+  --shadow: 0 6px 16px rgba(0, 0, 0, .10), 0 1px 2px rgba(0, 0, 0, .06);
+  position: relative; width: 760px; height: 560px; border-radius: 8px; overflow: hidden; background: var(--gap);
+  color: var(--t); font-size: 13px; line-height: 18px; user-select: none; }
+.night .win {
+  --gap: #282c31; --deep: #1b1f23; --panel: #293038; --edge: #3e444b; --field: #21282f; --field-edge: #363d44;
+  --in: #182533; --out: #2b5278; --out-time: #8fb4d6; --sel: #303f4e; --pill: #303840;
+  --t: #f5f5f5; --s: #94a1ae; --icon: #b4bcc4; --tick: #6ab4ec; --badge: #46596b;
+  --shadow: 0 6px 16px rgba(0, 0, 0, .32), 0 1px 2px rgba(0, 0, 0, .30); }
+.caption { height: 22px; display: flex; justify-content: flex-end; align-items: center; gap: 26px; padding-right: 16px; color: var(--icon); }
+.caption svg { width: 10px; height: 10px; }
+.body { --frame: 6px; --between: 4px; --round: 14px; position: absolute; left: 0; right: 0; top: 22px; bottom: 0; }
+.panel { position: absolute; top: var(--frame); bottom: var(--frame); border-radius: 14px; background: var(--panel); border: 1px solid var(--edge); }
+.list { left: var(--frame); width: 270px; overflow: hidden; }
+.chat { left: calc(var(--frame) + 270px + var(--between)); right: var(--frame); display: flex; flex-direction: column; border-radius: var(--round); }
+.win[data-mode=deep], .win[data-mode=both] { background: var(--deep); }
+.win:not([data-mode=today]) .body { --frame: 10px; --between: 10px; --round: 18px; }
+[data-mode=both] .list { border-radius: 18px; }
+.win:not([data-mode=today]) .chat, [data-mode=both] .list { box-shadow: var(--shadow); }
+.search { height: 34px; margin: 10px; border-radius: 10px; background: var(--field); border: 1px solid var(--field-edge); color: var(--s); padding: 7px 14px; }
+.row { display: flex; gap: 10px; align-items: center; height: 62px; margin: 0 4px; padding: 0 8px; border-radius: 10px; }
+.row.sel { background: var(--sel); }
+i { border-radius: 50%; flex-shrink: 0; color: #fff; font-style: normal; font-weight: 600; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; }
+.row div { flex: 1; min-width: 0; }
+.row b, .row div span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+b { font-weight: 600; }
+.row div span, .row time, .head span { color: var(--s); }
+.row aside { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; height: 39px; font-size: 12px; }
+.row em { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--badge); color: #fff; font-style: normal; font-weight: 600; font-size: 11px; text-align: center; }
+.head { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 12px; }
+.head i { width: 38px; height: 38px; }
+.head div { flex: 1; }
+.head b, .head span { display: block; }
+.head svg { width: 20px; height: 20px; color: var(--icon); margin-left: 8px; }
+.feed { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; padding: 0 16px 14px; }
+.day { align-self: center; padding: 3px 12px 4px; border-radius: 13px; background: var(--pill); font-weight: 600; margin-bottom: 6px; }
+.msg { max-width: 330px; padding: 7px 11px 8px; border-radius: 14px; background: var(--in); }
+.msg.out { align-self: flex-end; background: var(--out); }
+.msg time { float: right; margin: 5px 0 -5px 12px; font-size: 12px; color: var(--s); }
+.msg.out time { color: var(--out-time); }
+.field { height: 46px; margin: 0 16px 14px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 18px; background: var(--field); border: 1px solid var(--field-edge); color: var(--s); box-shadow: var(--shadow); flex-shrink: 0; }
+.field span { flex: 1; }
+.field svg { width: 20px; height: 20px; color: var(--icon); }
+</style>
+</head>
+<body class="night">
+<div class="page">
+  <h1>Raised chat panel</h1>
+  <p class="intro">The message field already looks raised because it has a soft two-layer shadow. A, B and C raise the chat the same way. Drawn at real size; the names and messages are made up.</p>
+  <div class="controls"><button value="night" aria-pressed="true">Night</button><button value="day" aria-pressed="false">Day</button></div>
+  <div class="grid"></div>
+  <div class="corners">
+    <h2>The edge between the chat list and the chat, twice the size</h2>
+    <p>Top and bottom of each window.</p>
+    <div class="crops"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const modes = [
+    ['today', 'Today', 'Both panels are flat: a thin border and no shadow. Only the message field is raised.'],
+    ['shadow', 'A. The field\'s shadow', 'The chat gets the field\'s shadow and 18 px corners, with 10 px of space on every side. Clear by day, faint at night.'],
+    ['deep', 'B. Shadow and a darker background', 'As A, and the window behind the panels is a step darker, so the chat stands out at night too. The chat list stays flat.'],
+    ['both', 'C. Both panels raised', 'As B, and the chat list gets the same shadow and corners: two matching raised panels.'],
+  ];
+  const chats = [
+    ['WC', 'Weekend crew', 'James: Here is the map', '#e8825a,#d65b45', '17:32', 0],
+    ['MC', 'Maya Chen', 'Perfect, see you there', '#5fb0f0,#3f8fd8', '17:16', 0],
+    ['TC', 'Trail club', 'The lake loop is open again', '#f4b350,#ee8a3c', '16:27', 20],
+    ['NC', 'North Coffee', 'New beans are in this week', '#6fbf8a,#4a9c68', '15:28', 8],
+    ['OB', 'Oliver Bennett', 'Two seats left in the car', '#a98ad0,#8a6bb8', '14:25', 1],
+    ['SR', 'Sofia Rossi', 'I will bring the tent', '#ec7fa9,#d85b8c', '13:20', 3],
+    ['BN', 'Book night', 'Next one is on the 14th', '#5cc3c0,#3a9f9c', '12:16', 0],
+    ['LP', 'Lena Park', 'Thanks, got it', '#e8825a,#c9573f', '11:10', 0],
+  ];
+  const line = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const sign = d => `<svg viewBox="0 0 10 10" stroke="currentColor" fill="none">${d}</svg>`;
+  const caption = sign('<path d="M0 5.5h10"/>') + sign('<rect x=".5" y=".5" width="9" height="9" rx="1.5"/>') + sign('<path d="M.5.5l9 9M9.5.5l-9 9"/>');
+  const avatar = chat => `<i style="background: linear-gradient(${chat[3]})">${chat[0]}</i>`;
+  const rows = chats.map((chat, index) => `<div class="row${index === 1 ? ' sel' : ''}">${avatar(chat)}<div><b>${chat[1]}</b><span>${chat[2]}</span></div><aside><time>${chat[4]}</time>${chat[5] ? `<em>${chat[5]}</em>` : ''}</aside></div>`).join('');
+  const msg = (text, time, out) => `<div class="msg${out ? ' out' : ''}">${text}<time>${time}</time></div>`;
+  const chat = `<div class="head">${avatar(chats[1])}<div><b>Maya Chen</b><span>last seen recently</span></div>${line('<circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/>')}${line('<rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12 4v12"/>')}${line('<path d="M10 4.5v.01M10 10v.01M10 15.500v.01" stroke-width="2.6"/>')}</div>
+    <div class="feed"><span class="day">January 1</span>${msg('Morning! Are we still on for Saturday?', '16:47')}${msg('Yes! Train at 8:40 from platform 3, back by seven.', '16:50', 1)}${msg('I can bring sandwiches if you get the tea.', '16:50', 1)}${msg('Deal. I will bring the big thermos and the paper map.', '16:53')}${msg('And a jacket, it gets windy by the lake.', '17:03', 1)}${msg('Perfect, see you there', '17:16')}</div>
+    <div class="field">${line('<path d="M15.500 9.500l-5.400 5.400a3.400 3.400 0 0 1-4.800-4.800l6-6a2.300 2.300 0 0 1 3.200 3.200l-5.800 5.800a1.100 1.100 0 0 1-1.600-1.600l5-5"/>')}<span>Write a message...</span>${line('<circle cx="10" cy="10" r="7"/><path d="M7 12c1.600 2 4.400 2 6 0M7.700 8v.01M12.300 8v.01"/>')}${line('<rect x="7.500" y="3" width="5" height="9" rx="2.500"/><path d="M5 10a5 5 0 0 0 10 0M10 15v2.500"/>')}</div>`;
+  const win = mode => `<div class="win" data-mode="${mode}"><div class="caption">${caption}</div><div class="body"><div class="panel list"><div class="search">Search</div>${rows}</div><div class="panel chat">${chat}</div></div></div>`;
+  document.querySelector('.grid').innerHTML = modes.map(([mode, title, text]) => `<div class="card"><h2>${title}</h2><p>${text}</p>${win(mode)}</div>`).join('');
+  document.querySelector('.crops').innerHTML = modes.map(mode => `<h3>${mode[1].split('.')[0]}</h3>`).join('')
+    + ['top', 'bottom'].map(side => modes.map(mode => `<div class="crop ${side}">${win(mode[0])}</div>`).join('')).join('');
+  if (location.hash === '#sheet' || location.hash === '#corners') {
+    document.body.classList.add('only-' + location.hash.slice(1));
+  }
+  const buttons = document.querySelectorAll('.controls button');
+  const pick = theme => {
+    document.body.classList.toggle('night', theme === 'night');
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.value === theme));
+  };
+  buttons.forEach(button => button.addEventListener('click', () => pick(button.value)));
+  if (location.search === '?day') {
+    pick('day');
+  }
+})();
+</script>
+</body>
+</html>
