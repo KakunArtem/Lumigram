@@ -51,13 +51,13 @@ jobs:
 
   windows:
     name: Windows
-    # Upstream's paid depot runners and the arm64 runner don't exist on the Lumigram fork.
+    # Upstream's paid depot runners and the arm64 runner don't exist on the Ruho fork.
     runs-on: ${{ github.repository == 'telegramdesktop/tdesktop' && (matrix.arch == 'arm64' && 'windows-11-arm' || ((github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/nightly') && 'depot-windows-latest-16' || 'windows-latest')) || 'windows-latest' }}
 
     strategy:
       fail-fast: false
       matrix:
-        # Lumigram ships x64 only, so the fork builds just that.
+        # Ruho ships x64 only, so the fork builds just that.
         # Upstream also builds x86, arm64 and Ninja variants.
         arch: ${{ fromJSON(github.repository == 'telegramdesktop/tdesktop' && '["x64_x86", "x64", "arm64"]' || '["x64"]') }}
         generator: ${{ fromJSON(github.repository == 'telegramdesktop/tdesktop' && '["", "Ninja Multi-Config"]' || '[""]') }}
@@ -269,7 +269,7 @@ jobs:
         run: |
           set OUT=%TBUILD%\%REPO_NAME%\out\Debug
           mkdir artifact
-          move %OUT%\Lumigram.exe artifact/
+          move %OUT%\Ruho.exe artifact/
           move %OUT%\Updater.exe artifact/
       - uses: actions/upload-artifact@v7
         name: Upload artifact.

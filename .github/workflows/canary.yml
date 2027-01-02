@@ -635,14 +635,14 @@ jobs:
           # the account exists. The signing itself is:
           echo "$SM_CLIENT_CERT_FILE_B64" | base64 -d > /tmp/keylocker.p12
           export SM_CLIENT_CERT_FILE=/tmp/keylocker.p12
-          smctl sign --keypair-alias "$SM_KEYPAIR_ALIAS" --input Lumigram.exe
+          smctl sign --keypair-alias "$SM_KEYPAIR_ALIAS" --input Ruho.exe
           smctl sign --keypair-alias "$SM_KEYPAIR_ALIAS" --input Updater.exe
           smctl sign --keypair-alias "$SM_KEYPAIR_ALIAS" --input modules/x64/TelegramWidgetHelper.exe
           # Every binary is verified here, on the exact bytes that get
           # packed: Updater.exe travels only inside the update envelope,
-          # the publish job can re-check just the portable's Lumigram.exe.
+          # the publish job can re-check just the portable's Ruho.exe.
           # Per command: smctl needs Git Bash to convert SM_CLIENT_CERT_FILE.
-          MSYS_NO_PATHCONV=1 signtool verify /pa /all Lumigram.exe
+          MSYS_NO_PATHCONV=1 signtool verify /pa /all Ruho.exe
           MSYS_NO_PATHCONV=1 signtool verify /pa /all Updater.exe
           MSYS_NO_PATHCONV=1 signtool verify /pa /all modules/x64/TelegramWidgetHelper.exe
           echo "signed=true" >> $GITHUB_OUTPUT
@@ -664,7 +664,7 @@ jobs:
           # the release copy is a pinned known-good build for Windows 7,
           # while CI would grab whatever the runner's SDK ships. Canary
           # machines use the system compiler dll.
-          ./Packer.exe -path Lumigram.exe -path Updater.exe \
+          ./Packer.exe -path Ruho.exe -path Updater.exe \
             -path modules/x64/TelegramWidgetHelper.exe \
             -target win64 \
             -version $BASE \
@@ -698,7 +698,7 @@ jobs:
           rm -rf portable
           mkdir -p portable/$CANARY_FOLDER/TelegramForcePortable portable/$CANARY_FOLDER/modules/x64
           touch portable/$CANARY_FOLDER/TelegramForcePortable/.keep
-          cp Lumigram.exe portable/$CANARY_FOLDER/
+          cp Ruho.exe portable/$CANARY_FOLDER/
           cp modules/x64/TelegramWidgetHelper.exe portable/$CANARY_FOLDER/modules/x64/
           (cd portable && 7z a -mx9 ../$PORTABLE $CANARY_FOLDER/)
 
@@ -1495,12 +1495,12 @@ jobs:
           # Publishing unsigned binaries is never allowed: this is a hard
           # gate, not a warning. Every binary inside the update envelope
           # was verified with signtool right after signing in the build
-          # job; here the portable's Lumigram.exe is re-checked as the
+          # job; here the portable's Ruho.exe is re-checked as the
           # publish-side witness.
           sudo apt-get update && sudo apt-get install -y osslsigncode
           unzip -q artifacts/portable/td-portable-win-x64-*.zip -d /tmp/winapp
-          if ! osslsigncode verify /tmp/winapp/${{ needs.version.outputs.folder }}/Lumigram.exe; then
-            echo "::error::The portable Lumigram.exe is not Authenticode-signed."
+          if ! osslsigncode verify /tmp/winapp/${{ needs.version.outputs.folder }}/Ruho.exe; then
+            echo "::error::The portable Ruho.exe is not Authenticode-signed."
             exit 1
           fi
 

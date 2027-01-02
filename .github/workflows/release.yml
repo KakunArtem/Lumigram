@@ -1,11 +1,11 @@
 name: Release.
 
-# Builds a Lumigram release on GitHub-hosted runners and drafts a GitHub release.
+# Builds a Ruho release on GitHub-hosted runners and drafts a GitHub release.
 # Signing goes through SignPath Foundation (see CODE_SIGNING_POLICY.md) and is
 # off until the project is approved; then run with "sign" checked. With "draft"
 # unchecked it only builds the installer and leaves it with the run.
 #
-# Secrets: TDESKTOP_API_ID, TDESKTOP_API_HASH (Lumigram's API credentials),
+# Secrets: TDESKTOP_API_ID, TDESKTOP_API_HASH (Ruho's API credentials),
 #          SIGNPATH_API_TOKEN (only when signing).
 # Variables (only when signing): SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG,
 #          SIGNPATH_SIGNING_POLICY_SLUG.
@@ -14,11 +14,11 @@ on:
   workflow_dispatch:
     inputs:
       label:
-        description: 'Release label, for example beta12. The tag is lumigram-v<version>-<label>.'
+        description: 'Release label, for example beta12. The tag is ruho-v<version>-<label>.'
         required: true
         type: string
       sign:
-        description: 'Sign Lumigram.exe and the installer through SignPath.'
+        description: 'Sign Ruho.exe and the installer through SignPath.'
         required: true
         type: boolean
         default: false
@@ -39,7 +39,7 @@ jobs:
 
   build:
     name: Build
-    if: github.repository == 'KakunArtem/Lumigram'
+    if: github.repository == 'KakunArtem/Lumigram' || github.repository == 'KakunArtem/Ruho'
     runs-on: windows-latest
     timeout-minutes: 340
 
@@ -226,9 +226,9 @@ jobs:
           maximum-size: 40GB
           disk-root: "D:"
 
-      # Like the local release build: Lumigram's own API credentials, and no
+      # Like the local release build: Ruho's own API credentials, and no
       # automatic updates or crash reports, which would reach Telegram's servers.
-      - name: Lumigram build.
+      - name: Ruho build.
         env:
           API_ID: ${{ secrets.TDESKTOP_API_ID }}
           API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
@@ -251,7 +251,7 @@ jobs:
         run: |
           $out = "$env:TBUILD\$env:REPO_NAME\out\Release"
           New-Item -ItemType Directory -Force app\modules\x64\d3d | Out-Null
-          Copy-Item "$out\Lumigram.exe" app\
+          Copy-Item "$out\Ruho.exe" app\
           if (Test-Path "$out\Updater.exe") { Copy-Item "$out\Updater.exe" app\ }
           Copy-Item "$out\modules\x64\d3d\d3dcompiler_47.dll" app\modules\x64\d3d\
           Copy-Item "$out\modules\x64\TelegramWidgetHelper.exe" app\modules\x64\
@@ -281,7 +281,7 @@ jobs:
           path: app
 
       - name: Pick the file to sign.
-        run: mkdir to-sign && cp app/Lumigram.exe to-sign/
+        run: mkdir to-sign && cp app/Ruho.exe to-sign/
 
       - name: Upload the file to sign.
         id: upload-exe
@@ -308,7 +308,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: app-signed
-          path: signed/Lumigram.exe
+          path: signed/Ruho.exe
           retention-days: 7
 
   package:
@@ -328,7 +328,7 @@ jobs:
           name: app-unsigned
           path: out/Release
 
-      - name: Use the signed Lumigram.exe.
+      - name: Use the signed Ruho.exe.
         if: inputs.sign
         uses: actions/download-artifact@v8
         with:
@@ -423,10 +423,10 @@ jobs:
           NAME: ${{ needs.package.outputs.name }}
         run: |
           set -euo pipefail
-          tag="lumigram-v${VERSION}-${LABEL}"
+          tag="ruho-v${VERSION}-${LABEL}"
           hash="$(sha256sum "installer/${NAME}" | awk '{ print $1 }')"
           {
-            echo "Lumigram ${VERSION} (${LABEL}), based on Telegram Desktop ${VERSION}. Windows 11, 64-bit."
+            echo "Ruho ${VERSION} (${LABEL}), based on Telegram Desktop ${VERSION}. Windows 11, 64-bit."
             echo
             echo "Download \`${NAME}\` below and run it. See [Install it](https://github.com/${GITHUB_REPOSITORY}#install-it)."
             echo
@@ -443,7 +443,7 @@ jobs:
           gh release create "$tag" "installer/${NAME}" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Lumigram ${VERSION} (${LABEL})" \
+            --title "Ruho ${VERSION} (${LABEL})" \
             --notes-file notes.md \
             --prerelease \
             --draft
