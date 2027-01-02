@@ -34,6 +34,7 @@ NewsAd::NewsAd(
 	not_null<Window::SessionController*> controller,
 	Data::SponsoredMessage ad)
 : RippleButton(parent, st::dialogsRipple)
+, _session(&controller->session())
 , _controller(controller)
 , _ad(std::move(ad))
 , _pill(Ui::CreateChild<Ui::RoundButton>(
@@ -47,7 +48,7 @@ NewsAd::NewsAd(
 	setAcceptBoth();
 
 	const auto &from = _ad.from;
-	const auto owner = &_controller->session().data();
+	const auto owner = &_session->data();
 	if (from.photoId) {
 		_userpic = Ui::MakePhotoThumbnail(
 			owner->photo(from.photoId),
@@ -95,6 +96,13 @@ NewsAd::NewsAd(
 
 NewsAd::~NewsAd() = default;
 
+void NewsAd::setController(Window::SessionController *controller) {
+	_controller = controller;
+	_menu = nullptr;
+	clearState();
+	_pill->clearState();
+}
+
 void NewsAd::setExpanded(bool expanded) {
 	if (_expanded == expanded) {
 		return;
@@ -128,7 +136,7 @@ void NewsAd::markViewed() {
 		return;
 	}
 	_viewed = true;
-	_controller->session().sponsoredMessages().view(_ad.randomId);
+	_session->sponsoredMessages().view(_ad.randomId);
 }
 
 void NewsAd::unloadHeavyPart() {
@@ -282,11 +290,10 @@ void NewsAd::prepareText() {
 			[=] { update(); });
 		return;
 	}
-	const auto session = &_controller->session();
 	Ui::SetNewsExpandedText(
 		_text,
-		Ui::NewsExpandedText(&session->data(), _ad.textWithEntities),
-		session,
+		Ui::NewsExpandedText(&_session->data(), _ad.textWithEntities),
+		_session,
 		[=] { update(); });
 }
 
@@ -318,7 +325,7 @@ void NewsAd::validateLoading(bool loading) {
 	if (!loading) {
 		_loading.destroy();
 	} else if (!_loading) {
-		_controller->session().downloaderTaskFinished(
+		_session->downloaderTaskFinished(
 		) | rpl::on_next([=] {
 			update();
 		}, _loading);
@@ -327,7 +334,7 @@ void NewsAd::validateLoading(bool loading) {
 
 void NewsAd::openLink() {
 	const auto link = _ad.link;
-	_controller->session().sponsoredMessages().clicked(
+	_session->sponsoredMessages().clicked(
 		_ad.randomId,
 		false,
 		false);
@@ -336,7 +343,7 @@ void NewsAd::openLink() {
 
 void NewsAd::showMenu() {
 	_menu = base::make_unique_q<Ui::PopupMenu>(this, st::popupMenuWithIcons);
-	auto &sponsored = _controller->session().sponsoredMessages();
+	auto &sponsored = _session->sponsoredMessages();
 	Menu::FillSponsored(
 		Ui::Menu::CreateAddActionCallback(_menu),
 		_controller->uiShow(),

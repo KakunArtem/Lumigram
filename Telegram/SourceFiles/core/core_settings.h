@@ -7,14 +7,15 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #pragma once
 
+#include "base/const_string.h"
+#include "base/flags.h"
 #include "core/core_settings_proxy.h"
-#include "media/media_common.h"
 #include "dialogs/ui/dialogs_quick_action.h"
+#include "emoji.h"
+#include "media/media_common.h"
+#include "ui/chat/attach/attach_send_files_way.h"
 #include "ui/widgets/chat_filters_tabs_mode.h"
 #include "window/themes/window_themes_embedded.h"
-#include "ui/chat/attach/attach_send_files_way.h"
-#include "base/flags.h"
-#include "emoji.h"
 
 enum class RectPart;
 struct LanguageId;
@@ -39,6 +40,7 @@ namespace Core {
 
 inline constexpr auto kScreenReaderModeDisabledKey
 	= "screen-reader-mode-disabled"_cs;
+inline constexpr auto kTranslateButtonChosenKey = "translate_button_chosen"_cs;
 
 struct WindowPosition {
 	int32 moncrc = 0;
@@ -463,6 +465,19 @@ public:
 	void setIpRevealWarning(bool warning) {
 		_ipRevealWarning = warning;
 	}
+	[[nodiscard]] bool secretMapPreviews() const {
+		return _secretMapPreviews.current();
+	}
+	[[nodiscard]] rpl::producer<bool> secretMapPreviewsValue() const {
+		return _secretMapPreviews.value();
+	}
+	void setSecretMapPreviews(bool enabled);
+	[[nodiscard]] bool secretChatsLinkPreviews() const {
+		return _secretChatsLinkPreviews;
+	}
+	void setSecretChatsLinkPreviews(bool enabled) {
+		_secretChatsLinkPreviews = enabled;
+	}
 	[[nodiscard]] bool loopAnimatedStickers() const {
 		return _loopAnimatedStickers;
 	}
@@ -540,6 +555,13 @@ public:
 	}
 	[[nodiscard]] rpl::producer<bool> cornerReplyValue() const {
 		return _cornerReply.value();
+	}
+	void setPlainMode(bool value);
+	[[nodiscard]] bool plainMode() const {
+		return _plainMode.current();
+	}
+	[[nodiscard]] rpl::producer<bool> plainModeValue() const {
+		return _plainMode.value();
 	}
 	void setPullToNextChannel(bool value) {
 		_pullToNextChannel = value;
@@ -1121,6 +1143,8 @@ private:
 	base::flat_map<QString, QString> _soundOverrides;
 	base::flat_set<QString> _noWarningExtensions;
 	bool _ipRevealWarning = true;
+	rpl::variable<bool> _secretMapPreviews = false;
+	bool _secretChatsLinkPreviews = true;
 	bool _loopAnimatedStickers = true;
 	rpl::variable<bool> _largeEmoji = true;
 	rpl::variable<bool> _replaceEmoji = true;
@@ -1129,6 +1153,7 @@ private:
 	bool _suggestStickersByEmoji = true;
 	bool _suggestAnimatedEmoji = true;
 	rpl::variable<bool> _cornerReply = true;
+	rpl::variable<bool> _plainMode = false;
 	rpl::variable<bool> _cornerReaction = true;
 	rpl::variable<bool> _pullToNextChannel = true;
 	rpl::variable<bool> _spellcheckerEnabled = true;

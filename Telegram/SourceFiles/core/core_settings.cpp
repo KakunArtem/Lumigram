@@ -37,6 +37,8 @@ constexpr auto kKeptOnLastLogout = std::array<std::string_view, 7>{
 	"advanced_animations",
 	"app_icon",
 };
+constexpr auto kPlainModePref = "plain_mode"_cs;
+constexpr auto kSecretMapPreviews = "secret-map-previews";
 
 [[nodiscard]] QString SerializeLanguage(QLocale::Language language) {
 	return (language > QLocale::C)
@@ -416,6 +418,7 @@ QByteArray Settings::serialize() const {
 		+ sizeof(qint32) // _mediaGridZoomStep
 		+ sizeof(qint32) // _pullToNextChannel
 		+ sizeof(qint32) // _chatFiltersTabsMode
+		+ sizeof(qint32) // _secretChatsLinkPreviews
 		+ sizeof(qint32)
 		+ sizeof(qint32)
 		+ ranges::accumulate(
@@ -605,6 +608,7 @@ QByteArray Settings::serialize() const {
 		stream << qint32(_mediaGridZoomStep);
 		stream << qint32(_pullToNextChannel.current() ? 1 : 0);
 		stream << qint32(_chatFiltersTabsMode.current());
+		stream << qint32(_secretChatsLinkPreviews ? 1 : 0);
 
 		stream << kLanguageCodesFormat;
 		stream << qint32(skipTranslationLanguageCodes.size());
@@ -722,6 +726,8 @@ void Settings::addFromSerialized(
 	qint32 cornerReaction = _cornerReaction.current() ? 1 : 0;
 	qint32 pullToNextChannel = _pullToNextChannel.current() ? 1 : 0;
 	qint32 chatFiltersTabsMode = qint32(_chatFiltersTabsMode.current());
+	auto secretChatsLinkPreviews
+		= qint32(_secretChatsLinkPreviews ? 1 : 0);
 	qint32 legacySkipTranslationForLanguage = _translateButtonEnabled ? 1 : 0;
 	qint32 skipTranslationLanguagesCount = 0;
 	std::vector<LanguageId> skipTranslationLanguages;
@@ -1163,6 +1169,9 @@ void Settings::addFromSerialized(
 		stream >> chatFiltersTabsMode;
 	}
 	if (!stream.atEnd()) {
+		stream >> secretChatsLinkPreviews;
+	}
+	if (!stream.atEnd()) {
 		auto tail = stream.device()->readAll();
 		auto tailStream = QDataStream(&tail, QIODevice::ReadOnly);
 		tailStream.setVersion(QDataStream::Qt_5_1);
@@ -1409,8 +1418,11 @@ void Settings::addFromSerialized(
 	}
 	_suggestAnimatedEmoji = (suggestAnimatedEmoji == 1);
 	_cornerReply = (cornerReply == 1);
+	_plainMode = readPref<bool>(kPlainModePref);
 	_cornerReaction = (cornerReaction == 1);
 	_pullToNextChannel = (pullToNextChannel == 1);
+	_secretChatsLinkPreviews = (secretChatsLinkPreviews == 1);
+	_secretMapPreviews = readPref<bool>(kSecretMapPreviews);
 	{
 		using Mode = Ui::ChatsFiltersTabsMode;
 		const auto uncheckedChatFiltersTabsMode = static_cast<Mode>(
@@ -1512,6 +1524,11 @@ void Settings::addFromSerialized(
 	_sendSilentByDefault = (sendSilentByDefault == 1);
 }
 
+void Settings::setSecretMapPreviews(bool enabled) {
+	writePref<bool>(kSecretMapPreviews, enabled);
+	_secretMapPreviews = enabled;
+}
+
 void Settings::clearPref(std::string_view key) {
 	const auto i = _prefs.find(QByteArray(key.data(), key.size()));
 	if (i == end(_prefs)) {
@@ -1597,6 +1614,14 @@ void Settings::writePrefImpl<QByteArray>(
 		std::string_view key,
 		QByteArray value) {
 	writePrefGeneric(key, value);
+}
+
+void Settings::setPlainMode(bool value) {
+	if (_plainMode.current() == value) {
+		return;
+	}
+	_plainMode = value;
+	writePref<bool>(kPlainModePref, value);
 }
 
 QString Settings::getSoundPath(const QString &key) const {
@@ -1858,6 +1883,7 @@ void Settings::setLegacyEmojiVariants(QMap<QString, int> data) {
 
 void Settings::resetOnLastLogout() {
 	_adaptiveForWide = true;
+	_plainMode = false;
 	_moderateModeEnabled = false;
 
 	_songVolume = kDefaultVolume;
@@ -1942,6 +1968,7 @@ void Settings::resetOnLastLogout() {
 			kept.emplace_back(key, *value);
 		}
 	}
+	const auto translateChosen = readPref<bool>(kTranslateButtonChosenKey);
 	_prefs.clear();
 	if (srDisabled) {
 		writePref<bool>(kScreenReaderModeDisabledKey, true);
@@ -1949,12 +1976,17 @@ void Settings::resetOnLastLogout() {
 	for (const auto &[key, value] : kept) {
 		writePrefGeneric(key, value);
 	}
+	if (translateChosen) {
+		writePref<bool>(kTranslateButtonChosenKey, true);
+	}
 	_ivZoom = 0;
 	_recordVideoMessages = false;
 	_videoQuality = {};
 	_chatFiltersHorizontal = false;
 	_chatFiltersTabsMode = Ui::ChatsFiltersTabsMode::Default;
 	_pullToNextChannel = true;
+	_secretChatsLinkPreviews = true;
+	_secretMapPreviews = false;
 	_quickDialogAction = Dialogs::Ui::QuickDialogAction::Disabled;
 	_notificationsVolume = 100;
 

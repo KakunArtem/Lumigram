@@ -31,12 +31,6 @@ struct Number {
 	QString reserve = u"0"_q;
 };
 
-struct Text {
-	QString value;
-	style::font font;
-	style::color fg;
-};
-
 struct Button {
 	const style::IconButton &st;
 	QString text;
@@ -56,7 +50,6 @@ public:
 	[[nodiscard]] Item painted(Painted args);
 	[[nodiscard]] Item button(Button args);
 	[[nodiscard]] Item number(Number args);
-	[[nodiscard]] Item text(Text args);
 	void setContent(Item root);
 	void resizeContent(QSize size);
 	void finishAnimating();

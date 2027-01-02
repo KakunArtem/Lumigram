@@ -12,12 +12,16 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/application.h"
 #include "core/core_settings.h"
 #include "lang/lang_keys.h"
-#include "settings/settings_common.h"
+#include "settings/sections/settings_main.h"
+#include "settings/settings_builder.h"
+#include "settings/settings_common_session.h"
 #include "ui/layers/generic_box.h"
 #include "ui/widgets/buttons.h"
 #include "ui/power_saving.h"
 #include "ui/vertical_list.h"
+#include "window/window_controller.h"
 #include "window/window_motion.h"
+#include "window/window_session_controller.h"
 
 #include "styles/style_layers.h"
 #include "styles/style_menu_icons.h"
@@ -28,22 +32,15 @@ namespace {
 
 constexpr auto kForceDisableTooltipDuration = 3 * crl::time(1000);
 
-} // namespace
+const auto kPowerPrefix = u"power/"_q;
 
-void PowerSavingBox(
-		not_null<Ui::GenericBox*> box,
-		PowerSaving::Flags highlightFlags) {
-	box->setStyle(st::layerBox);
-	box->setTitle(tr::lng_settings_power_title());
-	box->setWidth(st::boxWideWidth);
-
-	const auto container = box->verticalLayout();
+Ui::RpWidget *SetupPowerSaving(
+		not_null<Ui::VerticalLayout*> container,
+		std::shared_ptr<Ui::Show> show,
+		Ui::GenericBox *box = nullptr,
+		PowerSaving::Flags highlightFlags = {}) {
 	const auto ignore = Core::App().settings().ignoreBatterySaving();
 	const auto batterySaving = Core::App().batterySaving().enabled();
-
-	// Force top shadow visibility.
-	box->setPinnedToTopContent(
-		object_ptr<Ui::FixedHeightWidget>(box, st::lineWidth));
 
 	const auto subtitle = Ui::AddSubsectionTitle(
 		container,
@@ -61,14 +58,15 @@ void PowerSavingBox(
 		: QString();
 
 	auto [checkboxes, getResult, changes, highlightWidget] = CreateEditPowerSaving(
-		box,
+		container,
 		PowerSaving::kAll & ~PowerSaving::Current(),
 		state->forceDisabledMessage.value(),
-		highlightFlags);
+		highlightFlags,
+		!box);
 
 	const auto controlsRaw = checkboxes.data();
 	const auto highlightWidgetRaw = highlightWidget.data();
-	box->addRow(std::move(checkboxes), style::margins());
+	container->add(std::move(checkboxes));
 
 	const auto advancedShown = Window::Motion::AdvancedSettingAvailable();
 	if (advancedShown) {
@@ -127,7 +125,6 @@ void PowerSavingBox(
 				: rpl::single(QString());
 		}) | rpl::flatten_latest();
 
-		const auto show = box->uiShow();
 		const auto disabler = Ui::CreateChild<Ui::AbstractButton>(
 			container.get());
 		disabler->setClickedCallback([=] {
@@ -152,7 +149,7 @@ void PowerSavingBox(
 		}));
 	}
 
-	box->addButton(tr::lng_settings_save(), [=, collect = getResult] {
+	const auto save = [=, collect = getResult] {
 		const auto ignore = automatic
 			? !automatic->toggled()
 			: Core::App().settings().ignoreBatterySaving();
@@ -166,6 +163,18 @@ void PowerSavingBox(
 				state->advanced.current());
 		}
 		Core::App().saveSettingsDelayed();
+	};
+	if (!box) {
+		std::move(changes) | rpl::on_next(save, container->lifetime());
+		if (automatic) {
+			automatic->toggledChanges(
+			) | rpl::on_next(save, container->lifetime());
+		}
+		return highlightFlags ? highlightWidgetRaw : automatic;
+	}
+
+	box->addButton(tr::lng_settings_save(), [=] {
+		save();
 		box->closeBox();
 	});
 	box->addButton(tr::lng_cancel(), [=] { box->closeBox(); });
@@ -176,6 +185,113 @@ void PowerSavingBox(
 			HighlightWidget(highlightWidgetRaw);
 		}, box->lifetime());
 	}
+	return nullptr;
+}
+
+class PowerSavingSection final : public Section<PowerSavingSection> {
+public:
+	PowerSavingSection(
+		QWidget *parent,
+		not_null<Window::SessionController*> controller);
+
+	[[nodiscard]] rpl::producer<QString> title() override;
+
+};
+
+PowerSavingSection::PowerSavingSection(
+	QWidget *parent,
+	not_null<Window::SessionController*> controller)
+: Section(parent, controller) {
+	const auto content = Ui::CreateChild<Ui::VerticalLayout>(this);
+	Ui::AddSkip(content);
+	const auto id = controller->highlightControlId();
+	const auto flags = id.startsWith(kPowerPrefix)
+		? PowerSaving::Flags::from_raw(id.mid(kPowerPrefix.size()).toUInt())
+		: PowerSaving::Flags();
+	const auto target = SetupPowerSaving(
+		content,
+		controller->window().uiShow(),
+		nullptr,
+		flags);
+	if (target && (flags || id == u"power/auto"_q)) {
+		showFinishes() | rpl::take(1) | rpl::on_next([=] {
+			controller->checkHighlightControl(id, target);
+		}, lifetime());
+	}
+	Ui::ResizeFitChild(this, content);
+}
+
+rpl::producer<QString> PowerSavingSection::title() {
+	return tr::lng_settings_power_menu();
+}
+
+void IndexControls(Builder::SectionBuilder &builder) {
+	auto descriptor = PowerSavingLabels();
+	const auto add = [&](PowerSaving::Flags flags, const QString &text) {
+		builder.addControl({
+			.id = kPowerPrefix + QString::number(flags.value()),
+			.title = rpl::single(text),
+		});
+	};
+	for (auto &group : descriptor.labels) {
+		auto title = QString();
+		auto flags = PowerSaving::Flags();
+		if (group.nestingLabel) {
+			const auto label = rpl::variable<QString>(
+				std::move(*group.nestingLabel));
+			title = label.current();
+		}
+		for (const auto &entry : group.nested) {
+			flags |= entry.flags;
+			const auto text = title.isEmpty()
+				? entry.label
+				: title + u" > "_q + entry.label;
+			add(entry.flags, text);
+		}
+		if (!title.isEmpty()) {
+			add(flags, title);
+		}
+	}
+	if (Core::App().batterySaving().enabled().has_value()) {
+		builder.addControl({
+			.id = u"power/auto"_q,
+			.title = tr::lng_settings_power_auto(),
+		});
+	}
+}
+
+const auto kMeta = Builder::BuildHelper(
+	{
+		.id = PowerSavingSection::Id(),
+		.parentId = MainId(),
+		.title = &tr::lng_settings_power_menu,
+		.icon = &st::menuIconPowerUsage,
+		.indexTitle = false,
+	},
+	IndexControls);
+
+} // namespace
+
+Type PowerSavingId() {
+	return PowerSavingSection::Id();
+}
+
+void PowerSavingBox(
+		not_null<Ui::GenericBox*> box,
+		PowerSaving::Flags highlightFlags) {
+	box->setStyle(st::layerBox);
+	box->setTitle(tr::lng_settings_power_title());
+	box->setWidth(st::boxWideWidth);
+
+	// Force top shadow visibility.
+	box->setPinnedToTopContent(
+		object_ptr<Ui::FixedHeightWidget>(box, st::lineWidth));
+
+	SetupPowerSaving(
+		box->verticalLayout(),
+		box->uiShow(),
+		box,
+		highlightFlags);
 }
 
 EditFlagsDescriptor<PowerSaving::Flags> PowerSavingLabels() {

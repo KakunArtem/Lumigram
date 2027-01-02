@@ -588,7 +588,7 @@ void ListController::requestRecipients() {
 }
 
 void RevokeLink(
-		not_null<Window::SessionController*> controller,
+		std::shared_ptr<Ui::Show> show,
 		not_null<PeerData*> peer,
 		const QString &link,
 		Fn<void()> revoked) {
@@ -597,13 +597,13 @@ void RevokeLink(
 		peer->input(),
 		MTP_string(link)
 	)).done([=] {
-		controller->showToast({
+		show->showToast({
 			.title = tr::lng_star_ref_revoked_title(tr::now),
 			.text = { tr::lng_star_ref_revoked_text(tr::now) },
 		});
 		revoked();
 	}).fail([=](const MTP::Error &error) {
-		controller->showToast(u"Failed: "_q + error.type());
+		show->showToast(u"Failed: "_q + error.type());
 	}).send();
 }
 
@@ -639,13 +639,15 @@ base::unique_qptr<Ui::PopupMenu> ListController::rowContextMenu(
 				.iconLottieSize = st::toastLottieIconSize,
 			});
 		}, &st::menuIconLinks);
+		const auto show = _controller->uiShow();
+		const auto peer = _peer;
 		const auto revoke = [=] {
 			const auto link = state.link;
 			const auto sure = [=](Fn<void()> close) {
-				RevokeLink(_controller, _peer, link, revoked);
+				RevokeLink(show, peer, link, revoked);
 				close();
 			};
-			_controller->show(Ui::MakeConfirmBox({
+			show->show(Ui::MakeConfirmBox({
 				.text = tr::lng_star_ref_revoke_text(
 					lt_bot,
 					rpl::single(tr::bold(bot->name())),

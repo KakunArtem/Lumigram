@@ -20,6 +20,7 @@ struct ChatFilterTitle;
 } // namespace Data
 
 namespace Ui {
+class ChatFiltersTransition;
 class VerticalLayout;
 class VerticalLayoutReorder;
 enum class FilterIcon : uchar;
@@ -95,6 +96,8 @@ private:
 	Ui::ScrollArea _scroll;
 	not_null<Ui::VerticalLayout*> _container;
 	base::unique_qptr<SoftPanels::PanelFrame> _frame;
+	Ui::ChatsFiltersTabsMode _mode;
+	Ui::ChatFiltersTransition *_transition = nullptr;
 	Ui::VerticalLayout *_list = nullptr;
 	std::unique_ptr<Ui::VerticalLayoutReorder> _reorder;
 	base::unique_qptr<Ui::SideBarButton> _setup;
