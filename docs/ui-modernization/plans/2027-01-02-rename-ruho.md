@@ -1,8 +1,9 @@
 # Rename to Ruho: plan
 
 Date: 2027-01-02. Status: Tasks 1, 2, 3, 5 and 6 are done in the checkout the
-same day, after the user's "go ahead with the rename in the code"; Task 4, the
-icons and the steps outside the repository are open. The user chose the
+same day, after the user's "go ahead with the rename in the code", and the
+[icons](../polish-references/app-icon/README.md) are drawn; Task 4 and the
+steps outside the repository are open. The user chose the
 name on 2027-01-02 from the [three finalists](../polish-references/app-name/README.md):
 "Let's do rebranding to Ruho". The line "modern UI for Telegram" goes with the
 name.
@@ -106,11 +107,11 @@ a user to rename the folder to `Ruho`.
 
 | File | Change |
 | --- | --- |
-| `README.md` | 32 mentions: the title, the line "modern UI for Telegram" under it, the installer file name, the picture names. Repository addresses stay until the repository is renamed; they work before and after. The icon table still describes the L until the icons land. |
+| `README.md` | 32 mentions: the title, the line "modern UI for Telegram" under it, the installer file name, the picture names. Repository addresses stay until the repository is renamed; they work before and after. The icon table describes the new R. |
 | `docs/assets/lumigram-*.png` | Five pictures renamed to `ruho-*.png`; retake any that show the old name or icon. |
 | `CODE_SIGNING_POLICY.md` | Seven mentions, file names and the repository address. |
 | `docs/building-win.md`, `docs/release-notes/README.md` | Three mentions. |
-| `docs/release-notes/next.md` | A new entry; its picture waits for the new icon: the app is now Ruho, it installs over Lumigram, pins have to be made again. |
+| `docs/release-notes/next.md` | A new entry, and one with a picture for the new icon: the app is now Ruho, it installs over Lumigram, pins have to be made again. |
 | `AGENTS.md`, `.agents/shared/test-loop.md`, `.agents/skills/perform-task/references/pipeline.md` | `out/Debug/Lumigram.exe`, seven mentions. This commit takes the `[ai]` prefix and is separate. |
 | `docs/ui-modernization/README.md`, `checks/README.md`, `windows-runbook.md`, `tools/Ui-Checks.Common.ps1` | The living documents and the check script, which looks for `Lumigram.exe`. |
 
@@ -159,7 +160,7 @@ name with "lumigram" in it; it changes with the icons.
   and "Ruho contributors". The speech file was held at the installed
   library's calls for the build, as in earlier local builds.
 - Started on an empty profile folder, the window title is "Ruho" and the
-  start screen says so. The icon is still the L.
+  start screen says so, with the new icon after a second build.
 
   ![The start screen of the Debug build](../checks/images/rename-ruho/start.png)
 

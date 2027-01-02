@@ -164,8 +164,9 @@ Windows 11 as the design target.
   user from [three drawn finalists](polish-references/app-name/README.md). The
   line "modern UI for Telegram" goes with the name. The
   [rename plan](plans/2027-01-02-rename-ruho.md) lists every place; the code,
-  strings, installer, workflows and documents are renamed, the icons and the
-  Microsoft Store package are open.
+  strings, installer, workflows and documents are renamed and the
+  [icons](polish-references/app-icon/README.md) are redrawn with an R that is
+  also a cat; the Microsoft Store package is open.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

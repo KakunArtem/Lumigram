@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="Telegram/Resources/art/icon256.png" width="112" alt="Ruho icon">
+  <img src="Telegram/Resources/art/icon256.png" width="128" alt="Ruho icon: the letter R drawn as a glowing line that is also a cat">
 </p>
 
 <h1 align="center">Ruho</h1>
 
+<h3 align="center">modern UI for Telegram</h3>
+
 <p align="center">
-  <b>Modern UI for Telegram.</b><br>
-  A Telegram app for Windows 11, with a softer, lighter look.<br>
+  Telegram for Windows 11 in a new outfit: frosted glass, rounded panels and
+  smooth movement.<br>
   Same chats, same account, same Telegram. It just looks at home on Windows 11.
 </p>
 
@@ -26,6 +28,13 @@
 > [Telegram Desktop](https://github.com/telegramdesktop/tdesktop) but is not made
 > or endorsed by Telegram. It talks to the same Telegram servers, so your chats
 > and contacts work exactly as they do in any other Telegram app.
+
+Ruho is a modern UI for Telegram, not a new messenger. Everything Telegram
+does stays as it is; what changes is how it looks and feels on Windows 11.
+The name is Croatian for "garb": the same Telegram, in new clothes.
+
+Ruho was called Lumigram until January 2027. It is the same app, and it
+installs over Lumigram without signing you out.
 
 ## How it looks
 
@@ -186,8 +195,9 @@ effects need Windows 11, and Windows 10 isn't tested.
    code with Telegram on your phone (**Settings → Devices → Link Desktop
    Device**), or sign in with your phone number.
 
-Coming from Lumigram? Ruho is the same app under its new name. Install it
-over Lumigram and you stay signed in.
+Coming from Lumigram? Install Ruho over it. You stay signed in and keep your
+settings, and the Start menu and desktop shortcuts change to Ruho. If Lumigram
+was pinned to your taskbar, pin Ruho again.
 
 Already using Telegram Desktop? You can keep it. Ruho is a separate app
 with its own settings, so both can run side by side. Each one shows up as its
@@ -239,13 +249,13 @@ when you sign out.
 
 | Style | What it looks like | Colors | |
 | --- | --- | --- | --- |
-| Default | A frosted glass L on a dark tile, lit in cyan and violet | | <img src="Telegram/Resources/art/icon256.png" width="48" alt="Default"> |
-| Paper | A plain L, black on white or white on black | White, Black | <img src="Telegram/Resources/art/app_icons/paper_white_256.png" width="48" alt="Paper, White"> <img src="Telegram/Resources/art/app_icons/paper_black_256.png" width="48" alt="Paper, Black"> |
-| Script | A handwritten ℓ drawn in one stroke | Black, White, Ember | <img src="Telegram/Resources/art/app_icons/script_black_256.png" width="48" alt="Script, Black"> <img src="Telegram/Resources/art/app_icons/script_white_256.png" width="48" alt="Script, White"> <img src="Telegram/Resources/art/app_icons/script_ember_256.png" width="48" alt="Script, Ember"> |
-| Flat | A bold L on a solid color tile | Ember, Violet, Coral, Lime | <img src="Telegram/Resources/art/app_icons/flat_ember_256.png" width="48" alt="Flat, Ember"> <img src="Telegram/Resources/art/app_icons/flat_violet_256.png" width="48" alt="Flat, Violet"> <img src="Telegram/Resources/art/app_icons/flat_coral_256.png" width="48" alt="Flat, Coral"> <img src="Telegram/Resources/art/app_icons/flat_lime_256.png" width="48" alt="Flat, Lime"> |
-| Spark | A white L on a dark tile, with one colored dot | Ember, Lime, Coral, Violet | <img src="Telegram/Resources/art/app_icons/spark_ember_256.png" width="48" alt="Spark, Ember"> <img src="Telegram/Resources/art/app_icons/spark_lime_256.png" width="48" alt="Spark, Lime"> <img src="Telegram/Resources/art/app_icons/spark_coral_256.png" width="48" alt="Spark, Coral"> <img src="Telegram/Resources/art/app_icons/spark_violet_256.png" width="48" alt="Spark, Violet"> |
-| Bloom | A white L over a soft glow of color | Violet, Ember, Lime | <img src="Telegram/Resources/art/app_icons/bloom_violet_256.png" width="48" alt="Bloom, Violet"> <img src="Telegram/Resources/art/app_icons/bloom_ember_256.png" width="48" alt="Bloom, Ember"> <img src="Telegram/Resources/art/app_icons/bloom_lime_256.png" width="48" alt="Bloom, Lime"> |
-| Glass | A glass L on a color tile | Violet, Ember, Graphite | <img src="Telegram/Resources/art/app_icons/glass_violet_256.png" width="48" alt="Glass, Violet"> <img src="Telegram/Resources/art/app_icons/glass_ember_256.png" width="48" alt="Glass, Ember"> <img src="Telegram/Resources/art/app_icons/glass_graphite_256.png" width="48" alt="Glass, Graphite"> |
+| Default | A glowing R that is also a cat, on a dark tile, lit in cyan and violet | | <img src="Telegram/Resources/art/icon256.png" width="48" alt="Default"> |
+| Paper | The plain cat R, black on white or white on black | White, Black | <img src="Telegram/Resources/art/app_icons/paper_white_256.png" width="48" alt="Paper, White"> <img src="Telegram/Resources/art/app_icons/paper_black_256.png" width="48" alt="Paper, Black"> |
+| Script | A handwritten R drawn in one stroke | Black, White, Ember | <img src="Telegram/Resources/art/app_icons/script_black_256.png" width="48" alt="Script, Black"> <img src="Telegram/Resources/art/app_icons/script_white_256.png" width="48" alt="Script, White"> <img src="Telegram/Resources/art/app_icons/script_ember_256.png" width="48" alt="Script, Ember"> |
+| Flat | A bold cat R on a solid color tile | Ember, Violet, Coral, Lime | <img src="Telegram/Resources/art/app_icons/flat_ember_256.png" width="48" alt="Flat, Ember"> <img src="Telegram/Resources/art/app_icons/flat_violet_256.png" width="48" alt="Flat, Violet"> <img src="Telegram/Resources/art/app_icons/flat_coral_256.png" width="48" alt="Flat, Coral"> <img src="Telegram/Resources/art/app_icons/flat_lime_256.png" width="48" alt="Flat, Lime"> |
+| Spark | A white cat R on a dark tile, with one colored dot | Ember, Lime, Coral, Violet | <img src="Telegram/Resources/art/app_icons/spark_ember_256.png" width="48" alt="Spark, Ember"> <img src="Telegram/Resources/art/app_icons/spark_lime_256.png" width="48" alt="Spark, Lime"> <img src="Telegram/Resources/art/app_icons/spark_coral_256.png" width="48" alt="Spark, Coral"> <img src="Telegram/Resources/art/app_icons/spark_violet_256.png" width="48" alt="Spark, Violet"> |
+| Bloom | A white cat R over a soft glow of color | Violet, Ember, Lime | <img src="Telegram/Resources/art/app_icons/bloom_violet_256.png" width="48" alt="Bloom, Violet"> <img src="Telegram/Resources/art/app_icons/bloom_ember_256.png" width="48" alt="Bloom, Ember"> <img src="Telegram/Resources/art/app_icons/bloom_lime_256.png" width="48" alt="Bloom, Lime"> |
+| Glass | A glass cat R on a color tile | Violet, Ember, Graphite | <img src="Telegram/Resources/art/app_icons/glass_violet_256.png" width="48" alt="Glass, Violet"> <img src="Telegram/Resources/art/app_icons/glass_ember_256.png" width="48" alt="Glass, Ember"> <img src="Telegram/Resources/art/app_icons/glass_graphite_256.png" width="48" alt="Glass, Graphite"> |
 
 ## Update or remove it
 

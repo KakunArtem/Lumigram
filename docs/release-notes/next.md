@@ -10,6 +10,14 @@
   desktop change to Ruho. If Lumigram was pinned to your taskbar, pin Ruho
   again: the old pin no longer opens anything.
 
+- **A new icon.** Ruho's icon is the letter R drawn as one glowing line that
+  is also a cat: two ears, two eyes and a tail. Every style under
+  **Settings → Chat Settings → App icon** has the new letter, and so do the
+  icon next to the clock and the faint letter shown when no chat is open. If
+  you picked a style before, it stays picked.
+
+![The new Ruho icon at three sizes, and the 19 other styles](images/next/icon-ruho.png)
+
 - **The menu is a panel of its own.** Open the main menu and it now floats
   over the window like a small window of its own: a gap on every side, round
   corners all the way around, a thin border and a soft shadow. It matches the

@@ -41,6 +41,10 @@ drawing it.
   the message field, in three strengths. The user chose both panels raised
   with the background as it was; it is
   [built](../checks/shell-layout.md#raised-panels-2027-01-01).
+- 2027-01-02: [app icon for Ruho](app-icon/README.md), the letter R for the
+  main icon in three rounds. The user chose G2, a thin glowing line that is
+  also a cat; all 20 app icons, the tray icons and the faint letter are
+  redrawn with it and wait for the user's look in the app.
 
 ## User feedback
 
