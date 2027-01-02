@@ -45,7 +45,7 @@ $icoSizes = 16, 24, 32, 48, 64, 128, 256
 
 # Draws one icon at every size in $tiles and returns the PNG bytes by key.
 function Render-Sizes([string] $svg, [string] $small, $tiles) {
-    $work = Join-Path ([IO.Path]::GetTempPath()) ('lumigram-icons-' + [Guid]::NewGuid())
+    $work = Join-Path ([IO.Path]::GetTempPath()) ('ruho-icons-' + [Guid]::NewGuid())
     New-Item -ItemType Directory $work | Out-Null
     try {
         Copy-Item $svg (Join-Path $work 'big.svg')

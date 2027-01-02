@@ -100,7 +100,7 @@ bool DarkTasbarValueValid/* = false*/;
 	const auto circle = [&](double cx, double cy, double r) {
 		return QRectF((cx - r) * xm, (cy - r) * ym, 2 * r * xm, 2 * r * ym);
 	};
-	// The dot sits in the top right corner, which the L leaves empty. The
+	// The dot sits in the top right corner, which the R stays out of. The
 	// clear ring around it keeps it from merging with the tile outline,
 	// like the gap in tray_monochrome_attention.svg.
 	const auto dot = Window::CurrentAppIcon().trayDot;
