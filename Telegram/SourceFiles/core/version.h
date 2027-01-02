@@ -20,8 +20,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 // used in Updater.cpp and Setup.iss for Windows
 constexpr auto AppId = "{D577977F-7663-42F3-B493-B90838D31061}"_cs;
 constexpr auto AppNameOld = "Telegram Win (Unofficial)"_cs;
-constexpr auto AppName = "Lumigram"_cs;
-constexpr auto AppFile = "Lumigram"_cs;
+constexpr auto AppName = "Ruho"_cs;
+constexpr auto AppFile = "Ruho"_cs;
 constexpr auto AppVersion = 7005004;
 constexpr auto AppVersionStr = "7.5.4";
 constexpr auto AppBetaVersion = false;

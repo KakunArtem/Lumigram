@@ -1,8 +1,9 @@
-#define MyAppShortName "Lumigram"
-#define MyAppName "Lumigram"
-#define MyAppPublisher "Lumigram contributors"
+#define MyAppShortName "Ruho"
+#define MyAppName "Ruho"
+#define MyAppOldName "Lumigram"
+#define MyAppPublisher "Ruho contributors"
 #define MyAppURL "https://github.com/KakunArtem/Lumigram"
-#define MyAppExeName "Lumigram.exe"
+#define MyAppExeName "Ruho.exe"
 #define MyAppId "D577977F-7663-42F3-B493-B90838D31061"
 #define CurrentYear GetDateTimeString('yyyy','','')
 
@@ -20,11 +21,12 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={userappdata}\{#MyAppName}
 DefaultGroupName={#MyAppName}
+UsePreviousGroup=no
 AllowNoIcons=yes
 OutputDir={#ReleasePath}
 SetupIconFile={#SourcePath}..\Resources\art\icon256.ico
 UninstallDisplayName={#MyAppName}
-UninstallDisplayIcon={app}\Lumigram.exe
+UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma
 SolidCompression=yes
 DisableStartupPrompt=yes
@@ -80,7 +82,7 @@ Name: "ua";      MessagesFile: "compiler:Languages\Ukrainian.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#ReleasePath}\Lumigram.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#ReleasePath}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 #if FileExists(ReleasePath + "\Updater.exe")
 Source: "{#ReleasePath}\Updater.exe"; DestDir: "{app}"; Flags: ignoreversion
 #endif
@@ -90,10 +92,19 @@ Source: "{#ReleasePath}\{#ModulesFolder}\d3d\d3dcompiler_47.dll"; DestDir: "{app
 #endif
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
+[InstallDelete]
+Type: files; Name: "{app}\{#MyAppOldName}.exe"
+Type: filesandordirs; Name: "{userprograms}\{#MyAppOldName}"
+Type: files; Name: "{userdesktop}\{#MyAppOldName}.lnk"
+Type: files; Name: "{userstartup}\{#MyAppOldName}.lnk"
+Type: files; Name: "{usersendto}\{#MyAppOldName}.lnk"
+
 [Icons]
 Name: "{group}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppShortName}}"; Filename: "{uninstallexe}"
 Name: "{userdesktop}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{userstartup}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: "-autostart"; WorkingDir: "{app}"; AppUserModelID: "Ruho.Ruho"; Check: HadOldAutostart
+Name: "{usersendto}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--"; WorkingDir: "{app}"; AppUserModelID: "Ruho.Ruho"; Check: HadOldSendTo
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppShortName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
@@ -141,6 +152,39 @@ Type: filesandordirs; Name: "{userappdata}\{#MyAppName}\modules"
 Type: dirifempty; Name: "{userappdata}\{#MyAppName}"
 
 [Code]
+var OldAutostart: Boolean;
+    OldSendTo: Boolean;
+
+function InitializeSetup(): Boolean;
+begin
+  OldAutostart := FileExists(ExpandConstant('{userstartup}\{#MyAppOldName}.lnk'));
+  OldSendTo := FileExists(ExpandConstant('{usersendto}\{#MyAppOldName}.lnk'));
+  Result := True;
+end;
+
+function HadOldAutostart(): Boolean;
+begin
+  Result := OldAutostart;
+end;
+
+function HadOldSendTo(): Boolean;
+begin
+  Result := OldSendTo;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var ResultCode: Integer;
+    OldExe: String;
+begin
+  Result := '';
+  OldExe := ExpandConstant('{app}\{#MyAppOldName}.exe');
+  if FileExists(OldExe) then
+  begin
+    Exec(OldExe, '-quit', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    Sleep(2000);
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var ResultCode: Integer;
 begin

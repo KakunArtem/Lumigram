@@ -3231,7 +3231,7 @@ else()
     endif()
     set(bundle_entitlements "Telegram.entitlements")
     if (WIN32)
-        set(output_name "Lumigram")
+        set(output_name "Ruho")
     else()
         set(output_name "Telegram")
     endif()
@@ -3292,7 +3292,7 @@ if (APPLE
     OR is_multi_config
     OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
     OR NOT ("${output_name}" STREQUAL "Telegram"
-        OR "${output_name}" STREQUAL "Lumigram"))
+        OR "${output_name}" STREQUAL "Ruho"))
     set(output_folder ${CMAKE_BINARY_DIR})
 else()
     set(output_folder ${CMAKE_BINARY_DIR}/bin)

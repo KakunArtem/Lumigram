@@ -90,7 +90,7 @@ void OpenVersion(not_null<Ui::GenericBox*> box) {
 		box->getDelegate()->show(
 			Ui::MakeInformBox(
 				"The link to the current private alpha "
-				"version of Lumigram was copied "
+				"version of Ruho was copied "
 				"to the clipboard."));
 	} else {
 		File::OpenUrl(Core::App().changelogLink());

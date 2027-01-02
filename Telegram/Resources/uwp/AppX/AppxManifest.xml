@@ -31,7 +31,7 @@
     <rescap:Capability Name="runFullTrust"/>
   </Capabilities>
   <Applications>
-    <Application Id="Lumigram.Lumigram.Store" Executable="Lumigram.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="Lumigram.Lumigram.Store" Executable="Ruho.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
        BackgroundColor="transparent"
        DisplayName="Lumigram"
