@@ -1,10 +1,11 @@
 <p align="center">
-  <img src="Telegram/Resources/art/icon256.png" width="112" alt="Lumigram icon">
+  <img src="Telegram/Resources/art/icon256.png" width="112" alt="Ruho icon">
 </p>
 
-<h1 align="center">Lumigram</h1>
+<h1 align="center">Ruho</h1>
 
 <p align="center">
+  <b>Modern UI for Telegram.</b><br>
   A Telegram app for Windows 11, with a softer, lighter look.<br>
   Same chats, same account, same Telegram. It just looks at home on Windows 11.
 </p>
@@ -21,21 +22,21 @@
 </p>
 
 > [!NOTE]
-> Lumigram is an **unofficial** app. It is built on the open source code of
+> Ruho is an **unofficial** app. It is built on the open source code of
 > [Telegram Desktop](https://github.com/telegramdesktop/tdesktop) but is not made
 > or endorsed by Telegram. It talks to the same Telegram servers, so your chats
 > and contacts work exactly as they do in any other Telegram app.
 
 ## How it looks
 
-Lumigram works with every Telegram theme, light or dark, including the
+Ruho works with every Telegram theme, light or dark, including the
 custom themes from Telegram's theme catalog. It can also follow Windows: set
-**Settings → Chat Settings → Auto-night mode** to **System**, and Lumigram
+**Settings → Chat Settings → Auto-night mode** to **System**, and Ruho
 switches between light and dark whenever Windows does.
 
 ### Light
 
-![Lumigram in a light theme](docs/assets/lumigram-light.png)
+![Ruho in a light theme](docs/assets/ruho-light.png)
 
 Bright and airy. The frosted glass lets your desktop show through as a soft
 blue-gray haze. The chat list and the open chat each sit on their own
@@ -44,7 +45,7 @@ Shown here with a blue custom theme from Telegram's theme catalog.
 
 ### Dark
 
-![Lumigram in a dark theme](docs/assets/lumigram-dark.png)
+![Ruho in a dark theme](docs/assets/ruho-dark.png)
 
 Deep blue-gray glass that's easy on the eyes at night. Messages are blue
 bubbles with light text, while links, read ticks and unread counters keep
@@ -58,13 +59,13 @@ window, so yours will look a little different.</sub>
 ## Features
 
 Everything you know from Telegram Desktop is here: chats, groups, channels,
-calls, stickers, folders and all your cloud history. On top of that, Lumigram
+calls, stickers, folders and all your cloud history. On top of that, Ruho
 gives it a Windows 11 look.
 
 ### Frosted glass windows
 
 The main window uses Windows 11's frosted glass, called Acrylic. Your
-wallpaper and the windows behind Lumigram show through softly, blurred and
+wallpaper and the windows behind Ruho show through softly, blurred and
 tinted, so the app blends into your desktop instead of sitting on it like a
 solid block. The chat area gets a lighter frosted layer too, so messages stay
 easy to read.
@@ -100,7 +101,7 @@ chat's color, and the chat list a tint of your accent color.
 
 ### Small bars that float
 
-![A channel with the unread messages mark and a small floating bar at the bottom](docs/assets/lumigram-channel.png)
+![A channel with the unread messages mark and a small floating bar at the bottom](docs/assets/ruho-channel.png)
 
 Join, Unmute and similar actions are a small floating bar instead of a strip
 across the window, also in topics, comments, pinned messages and search in a
@@ -110,7 +111,7 @@ message field, the floating date and the jump buttons sit on a gentle shadow.
 
 ### Smooth movement
 
-![The Power Usage box with the Advanced animations switch](docs/assets/lumigram-animations.png)
+![The Power Usage box with the Advanced animations switch](docs/assets/ruho-animations.png)
 
 Things glide into place instead of snapping:
 
@@ -128,7 +129,7 @@ animation effects are off in Windows (see
 
 ### Select several chats
 
-![Three chats selected, with pin, archive, mute and read buttons above the chat list](docs/assets/lumigram-select.png)
+![Three chats selected, with pin, archive, mute and read buttons above the chat list](docs/assets/ruho-select.png)
 
 Hold Shift and click chats, or right-click one and choose **Select chats**.
 Then pin, archive, mute or mark them as read together, with more actions in
@@ -144,7 +145,7 @@ button built into it. In paid chats the button also shows the price in Stars.
 ### Rounded notifications
 
 New message pop-ups in the corner of the screen are rounded cards that match
-the rest of the app. You can pick which corner they appear in, and Lumigram
+the rest of the app. You can pick which corner they appear in, and Ruho
 shows you a preview.
 
 ### Quieter scroll bars
@@ -160,7 +161,7 @@ the clock all switch together (see [App icon](#app-icon)).
 
 ### Always current
 
-Lumigram follows every Telegram Desktop release. New Telegram features
+Ruho follows every Telegram Desktop release. New Telegram features
 arrive here too, usually within a week. The
 [Releases page](https://github.com/KakunArtem/Lumigram/releases) lists what
 is new in each version.
@@ -176,16 +177,19 @@ You need **Windows 11, 64-bit**. Windows 10 may work, but the see-through
 effects need Windows 11, and Windows 10 isn't tested.
 
 1. Open the [Releases page](https://github.com/KakunArtem/Lumigram/releases)
-   and download the newest `Lumigram-Setup-x64-….exe`.
+   and download the newest `Ruho-Setup-x64-….exe`.
 2. Run it. Windows may show **"Windows protected your PC"** because the
    installer isn't signed yet. Click **More info**, then **Run anyway**.
-3. Follow the setup steps. Lumigram installs for your Windows user only, so it
+3. Follow the setup steps. Ruho installs for your Windows user only, so it
    doesn't ask for administrator rights.
-4. Open Lumigram and sign in with your Telegram account. You can scan the QR
+4. Open Ruho and sign in with your Telegram account. You can scan the QR
    code with Telegram on your phone (**Settings → Devices → Link Desktop
    Device**), or sign in with your phone number.
 
-Already using Telegram Desktop? You can keep it. Lumigram is a separate app
+Coming from Lumigram? Ruho is the same app under its new name. Install it
+over Lumigram and you stay signed in.
+
+Already using Telegram Desktop? You can keep it. Ruho is a separate app
 with its own settings, so both can run side by side. Each one shows up as its
 own device in **Settings → Devices** on your phone.
 
@@ -223,9 +227,9 @@ Open **Settings → Chat Settings** and find **App icon**, just below the
 theme tiles. You can also type "icon" in the settings search. Click an
 icon to use it:
 
-- Lumigram's window and the icon next to the clock change right away.
-- Lumigram's shortcuts in the Start menu, on the desktop and pinned to
-  the taskbar follow a moment later. Lumigram checks them again each
+- Ruho's window and the icon next to the clock change right away.
+- Ruho's shortcuts in the Start menu, on the desktop and pinned to
+  the taskbar follow a moment later. Ruho checks them again each
   time it starts, so they keep your icon after an update.
 - Script and Spark come with their own matching icon next to the clock.
   The other styles use the standard one.
@@ -245,18 +249,18 @@ when you sign out.
 
 ## Update or remove it
 
-- **Updating:** Lumigram doesn't update itself yet. When a new version appears
+- **Updating:** Ruho doesn't update itself yet. When a new version appears
   on the [Releases page](https://github.com/KakunArtem/Lumigram/releases),
   download it and install it over the old one. You stay signed in and keep
   your settings.
 - **Removing:** go to **Windows Settings → Apps → Installed apps**, find
-  **Lumigram** and choose **Uninstall**. Your chats stay safe in your Telegram
+  **Ruho** and choose **Uninstall**. Your chats stay safe in your Telegram
   account.
 
 ## Questions
 
 **Is my data safe?**
-Lumigram uses the same Telegram servers and the same encryption as the
+Ruho uses the same Telegram servers and the same encryption as the
 official apps. Messages go straight between your PC and Telegram. All of the
 code is public in this repository, so anyone can check what it does.
 
@@ -271,7 +275,7 @@ the issue whether that changed anything.
 
 ## For developers
 
-Lumigram is Telegram Desktop (C++ and Qt 6) plus a set of Windows 11 changes.
+Ruho is Telegram Desktop (C++ and Qt 6) plus a set of Windows 11 changes.
 The UI changes live partly in this repository and partly in our fork of
 [lib_ui](https://github.com/KakunArtem/lib_ui) (branch `soft-panels`), which
 is included as the `Telegram/lib_ui` submodule.
@@ -319,18 +323,18 @@ through SignPath Foundation: free code signing provided by
 [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org). The application is pending, so
 releases are unsigned for now. Who builds, reviews and approves releases, and
-what Lumigram sends over the network, is in the
+what Ruho sends over the network, is in the
 [code signing policy](CODE_SIGNING_POLICY.md).
 
 ## License and credits
 
-Lumigram is free software under the
+Ruho is free software under the
 [GNU General Public License v3](LICENSE) with the OpenSSL exception, the same
 license as Telegram Desktop (see [LEGAL](LEGAL)).
 
 The app itself is the work of the
 [Telegram Desktop](https://github.com/telegramdesktop/tdesktop) authors and
-the libraries below. Telegram is a trademark of Telegram FZ-LLC; Lumigram is
+the libraries below. Telegram is a trademark of Telegram FZ-LLC; Ruho is
 not affiliated with it.
 
 <details>

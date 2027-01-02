@@ -72,7 +72,7 @@ For `winarm` (ARM64):
 
 * Open ***BuildPath*\\tdesktop\\out\\Telegram.slnx** in Visual Studio 2026
 * Select Telegram project and press Build > Build Telegram (Debug and Release configurations)
-* The result Lumigram.exe will be located in **D:\TBuild\tdesktop\out\Debug** (and **Release**)
+* The result Ruho.exe will be located in **D:\TBuild\tdesktop\out\Debug** (and **Release**)
 
 ### Qt Visual Studio Tools
 

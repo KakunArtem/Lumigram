@@ -1,6 +1,6 @@
 # Release notes
 
-What is new in each Lumigram release, written for the people who use it.
+What is new in each Ruho release, written for the people who use it.
 
 - [next.md](next.md) holds the notes for the next release. Add to it in the
   same change that brings something a user will notice.

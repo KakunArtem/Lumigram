@@ -4,6 +4,12 @@
 
 ## New since beta24
 
+- **Lumigram is now Ruho.** The app has a new name: Ruho, a modern UI for
+  Telegram. Install this version over Lumigram as usual. You stay signed in
+  and keep your settings, and the shortcuts in the Start menu and on the
+  desktop change to Ruho. If Lumigram was pinned to your taskbar, pin Ruho
+  again: the old pin no longer opens anything.
+
 - **The menu is a panel of its own.** Open the main menu and it now floats
   over the window like a small window of its own: a gap on every side, round
   corners all the way around, a thin border and a soft shadow. It matches the

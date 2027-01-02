@@ -133,3 +133,8 @@ written just before its workstream starts.
 | 6 | P1 Prototype: menu items | [2026-12-24-animation-menu-fade.md](2026-12-24-animation-menu-fade.md) |
 | 7 | P2 Prototype: photo into the viewer | [2026-12-24-animation-viewer-open.md](2026-12-24-animation-viewer-open.md) |
 | 8 | P3 Prototype: wheel scrolling | [2026-12-24-animation-wheel-scroll.md](2026-12-24-animation-wheel-scroll.md) |
+
+## Rename
+
+- [Rename to Ruho](2027-01-02-rename-ruho.md), 2027-01-02: every place the
+  app's name lives, the move from an installed Lumigram, and what stays.

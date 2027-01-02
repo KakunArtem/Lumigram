@@ -1,7 +1,7 @@
 # Visual polish references
 
 Date: 2026-12-22. Status: every sheet of the table is built and approved by the
-user; three later mockups are listed [after the plan](#after-the-plan). The
+user; four later mockups are listed [after the plan](#after-the-plan). The
 [polish plan](../polish-plan.md) orders them into workstreams, each with its
 own plan.
 
@@ -33,6 +33,10 @@ drawing it.
   menu next to three proposals. The user chose B, the menu floating 10 px
   from every edge at full height; it is
   [built](../checks/navigation-rail.md#floating-main-menu-2026-12-28).
+- 2026-12-30: [app name finalists](app-name/README.md), the names Ruho, Lõim
+  and Murmuri drawn in the app's screens and in Windows. The user chose Ruho
+  on 2027-01-02; the [rename plan](../plans/2027-01-02-rename-ruho.md) lists
+  the work.
 - 2027-01-01: [raised chat panel](raised-chat/README.md), the chat raised like
   the message field, in three strengths. The user chose both panels raised
   with the background as it was; it is

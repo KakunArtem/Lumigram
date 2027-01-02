@@ -160,6 +160,12 @@ Windows 11 as the design target.
   [a photo growing into the viewer](decisions/viewer-open.md) and
   [smooth wheel scrolling](decisions/wheel-scrolling.md). Whether any of
   them stays is the user's decision after trying it.
+- Name (2027-01-02): the app is renamed from Lumigram to Ruho, chosen by the
+  user from [three drawn finalists](polish-references/app-name/README.md). The
+  line "modern UI for Telegram" goes with the name. The
+  [rename plan](plans/2027-01-02-rename-ruho.md) lists every place; the code,
+  strings, installer, workflows and documents are renamed, the icons and the
+  Microsoft Store package are open.
 
 The approved reference remains the earlier baseline; the readable mockup
 refines it. Detailed element states, the final native material and

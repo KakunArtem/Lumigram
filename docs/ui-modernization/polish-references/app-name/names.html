@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>App name finalists</title><style>
+@font-face{font-family:"App Sans";font-weight:400;src:url(../../../../Telegram/lib_ui/fonts/OpenSans-Regular.ttf)}
+@font-face{font-family:"App Sans";font-weight:600;src:url(../../../../Telegram/lib_ui/fonts/OpenSans-SemiBold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1b2735;font:14px/1.4 "Segoe UI",sans-serif}
+section{width:1240px;padding:18px 20px 22px;display:none}section.on{display:block}
+h1{font-size:19px;margin:0 0 2px}h1 small{font-weight:400;font-size:14px;color:#4a5868;margin-left:8px}
+h2{font-size:14px;margin:18px 0 8px;color:#1b2735}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+figure{margin:0}figcaption{margin-top:6px;color:#4a5868}figcaption b{color:#1b2735}
+.v{--win:#ebeef3;--card:#fefefe;--conv:#e9eef4;--edge:rgba(19,35,53,.10);--title:#222;--sub:#686e75;--text:#111;--accent:#0c6da6;--g1:.34;--g2:.30;--halo:.62;--tint:rgba(12,109,166,.14);--pill:rgba(255,255,255,.82);--pillfg:#3a4b5f;--bar:#e6eaf0;--menu:#f9fafb;--hover:rgba(19,35,53,.06);--ph:#c3ccd6}
+.n{--win:#1f2731;--card:#17212b;--conv:#1b2836;--edge:rgba(242,246,251,.10);--title:#f2f3f5;--sub:#93a5b5;--text:#f0f3f6;--accent:#7cc0f0;--g1:.24;--g2:.26;--halo:.62;--tint:rgba(124,192,240,.20);--pill:rgba(35,49,65,.85);--pillfg:#c2cfdd;--bar:#1b222b;--menu:#232d38;--hover:rgba(242,246,251,.07);--ph:#46535f}
+.glowbg{background:radial-gradient(ellipse 60% 45% at 0 52%,rgba(62,230,214,var(--g1)),rgba(62,230,214,0)),radial-gradient(ellipse 65% 72% at 100% 80%,rgba(169,106,240,var(--g2)),rgba(169,106,240,0)),var(--win)}
+.ic{position:relative;display:inline-block;vertical-align:middle;flex:none}.ic svg{position:relative;display:block;width:100%;height:100%}
+.halo:before{content:"";position:absolute;inset:-24%;background:radial-gradient(ellipse 42% 42% at 42% 42%,rgba(62,230,214,var(--halo)),rgba(62,230,214,0)),radial-gradient(ellipse 42% 42% at 58% 58%,rgba(169,106,240,var(--halo)),rgba(169,106,240,0))}
+/* lockup */
+.lock{height:190px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:inset 0 0 0 1px var(--edge);font-family:"App Sans"}
+.lock .ic{width:104px;height:104px}.lock b{display:block;font-size:54px;line-height:60px;font-weight:600;letter-spacing:-.5px;color:var(--title)}
+.lock div span{display:block;font-size:17px;line-height:24px;color:var(--sub);margin-top:2px}
+/* start screen */
+.frame{width:389px;height:292px;overflow:hidden;border-radius:5px;box-shadow:0 0 0 1px #b9c2cc}
+.w{width:800px;height:600px;zoom:.48625;position:relative;font-family:"App Sans"}
+.caps{position:absolute;right:8px;top:1px;color:var(--sub);font:15px "Segoe UI Symbol";word-spacing:14px}
+.card{position:absolute;left:186px;top:151px;width:428px;height:322px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);text-align:center}
+.card .ic{position:absolute;left:166px;top:22px;width:96px;height:96px}
+.card h3{position:absolute;left:0;right:0;top:135px;margin:0;font-size:22px;line-height:30px;font-weight:600;color:var(--title)}
+.card p{position:absolute;left:0;right:0;top:174px;margin:0;font-size:15px;line-height:24px;color:var(--sub)}
+.cta{position:absolute;left:134px;top:266px;width:160px;height:36px;border-radius:10px;font-size:14px;font-weight:600;line-height:36px;background:linear-gradient(90deg,#3ee6d6,#86d2ee 30%,#a9bdf2 58%,#ae96f2 82%,#a96af0);color:#0f1c26}
+/* about */
+.dim{border-radius:6px;background:#83868c;display:grid;place-items:center;height:292px}.n.dim{background:#10161d}
+.about{width:390px;zoom:.62;border-radius:8px;background:var(--card);color:var(--text);padding:20px 24px 14px;font:13px/22px "App Sans";box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.about h3{margin:0;font-size:20px;line-height:28px;font-weight:600;color:var(--title)}.about p{margin:0 0 12px}.about a{color:var(--accent)}
+.close{margin:4px 0 0 auto;width:66px;height:34px;border-radius:10px;text-align:center;line-height:34px;font-weight:600;color:var(--accent);background:var(--tint)}
+.hd{text-align:center;margin-bottom:14px}.hd .ic{width:72px;height:72px;margin:4px auto 12px;display:block}.vp{display:inline-block;margin-top:6px;padding:0 12px;height:24px;line-height:24px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:12px}
+/* empty pane */
+.pane{height:292px;border-radius:6px;background:var(--win);padding:14px 8px 8px}.conv{height:100%;border-radius:14px;background:var(--conv);box-shadow:inset 0 0 0 1px var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px "App Sans";color:var(--pillfg)}
+.hint{padding:3px 11px;border-radius:12px;background:var(--pill)}.gl{height:72px;margin-bottom:18px;opacity:.28}.gl svg{height:72px;display:block}
+/* windows places */
+.places{border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:inset 0 0 0 1px var(--edge);color:var(--text)}
+.lab{font:600 11px "Segoe UI";letter-spacing:.04em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.tb{height:48px;border-radius:8px;background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge);display:flex;align-items:center;gap:14px;padding:0 14px;position:relative}
+.ph{width:24px;height:24px;border-radius:6px;background:var(--ph)}.tb .ic{width:26px;height:26px}.tb .on{position:relative}.tb .on:after{content:"";position:absolute;left:5px;right:5px;bottom:-9px;height:3px;border-radius:2px;background:var(--accent)}
+.tip{position:absolute;left:104px;top:-30px;padding:3px 10px;border-radius:5px;background:var(--menu);box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 0 0 1px var(--edge);font-size:12px;white-space:nowrap}
+.pins{display:flex;gap:6px}.pin{width:78px;padding:10px 4px 8px;border-radius:6px;text-align:center;font-size:12px}.pin.me{background:var(--hover)}.pin .ic,.pin .ph{width:32px;height:32px;margin:0 auto 6px;display:block;border-radius:8px}.pin i{display:block;height:8px;width:44px;margin:5px auto 0;border-radius:4px;background:var(--ph)}
+.toast{border-radius:8px;background:var(--menu);box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 0 0 1px var(--edge);padding:10px 12px 12px;font-size:13px}
+.toast .th{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:8px}.toast .th .ic{width:16px;height:16px}.toast .th u{margin-left:auto;text-decoration:none;letter-spacing:6px}
+.toast .bd{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#f0668a);flex:none}.toast b{display:block}
+.menu{border-radius:8px;background:var(--menu);box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 0 0 1px var(--edge);padding:6px;font:13px "App Sans"}.menu div{padding:6px 12px;border-radius:6px}.menu div:first-child{background:var(--hover)}
+.sizes{display:flex;align-items:flex-end;gap:18px;padding:10px 14px;border-radius:8px;background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge)}
+.files{font:12px/20px Consolas,monospace;color:var(--text)}
+.says{border-radius:8px;padding:12px 16px;box-shadow:inset 0 0 0 1px var(--edge);font:14px/24px "App Sans";color:var(--text);background:var(--card)}.says em{font-style:normal;font-weight:600}
+.note{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#f3f5f8;color:#33414f}.note b{color:#1b2735}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cmp .lock{height:170px;gap:18px}.cmp .lock .ic{width:84px;height:84px}.cmp .lock b{font-size:44px;line-height:50px}.cmp .lock div span{font-size:14px;line-height:20px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge);color:var(--text);font:14px "App Sans"}.row .ic{width:24px;height:24px}.row b{font-weight:600}.row>span:last-child{color:var(--sub)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24262D"/><stop offset="1" stop-color="#15171C"/></linearGradient>
+<radialGradient id="c1" gradientUnits="userSpaceOnUse" cx="330" cy="320" r="430"><stop offset="0" stop-color="#3EE6D6" stop-opacity=".24"/><stop offset="1" stop-color="#3EE6D6" stop-opacity="0"/></radialGradient>
+<radialGradient id="c2" gradientUnits="userSpaceOnUse" cx="760" cy="790" r="400"><stop offset="0" stop-color="#A96AF0" stop-opacity=".24"/><stop offset="1" stop-color="#A96AF0" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="280" y1="254" x2="756" y2="762"><stop offset="0" stop-color="#3EE6D6"/><stop offset=".3" stop-color="#86D2EE"/><stop offset=".58" stop-color="#A9BDF2"/><stop offset=".82" stop-color="#AE96F2"/><stop offset="1" stop-color="#A96AF0"/></linearGradient>
+<radialGradient id="hl" gradientUnits="userSpaceOnUse" cx="430" cy="600" r="260"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#050B16" flood-opacity=".55"/></filter>
+<filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs></svg>
+<section id="ruho"></section><section id="loim"></section><section id="murmuri"></section><section id="compare"></section>
+<script>
+const names={
+ruho:{name:'Ruho',file:'Ruho',from:'Croatian for garb, attire',letter:{d:'M365 697V319H545A120 120 0 0 1 545 559H365M520 559L665 697',w:150},
+ note:'<b>4 letters, 2 syllables.</b> The letter R is new: this one is a sketch, not a finished icon. The shortest of the three everywhere a label is tight.'},
+loim:{name:'Lõim',file:'Loim',from:'Estonian for a conversation thread',letter:{f:'M280 329A95 95 0 0 1 375 234A95 95 0 0 1 470 329V554A18 18 0 0 0 488 572H661A95 95 0 0 1 756 667A95 95 0 0 1 661 762H392A112 112 0 0 1 280 650Z'},
+ note:'<b>4 letters, 1 syllable.</b> Keeps today\'s L icon unchanged. File names, links and the program folder cannot rely on õ, so they would read Loim.'},
+murmuri:{name:'Murmuri',file:'Murmuri',from:'Catalan for a quiet murmur of voices',letter:{d:'M300 697V319L512 572L724 319V697',w:132},
+ note:'<b>7 letters, 3 syllables.</b> The letter M is new: this one is a sketch, not a finished icon. The longest label, still fits every place drawn here.'}};
+const sq=(()=>{let p='';for(let i=0;i<120;i++){const a=i/120*2*Math.PI,c=Math.cos(a),s=Math.sin(a),e=2/4.6;p+=(i?'L':'M')+(512+440*Math.sign(c)*Math.abs(c)**e).toFixed(1)+' '+(512+440*Math.sign(s)*Math.abs(s)**e).toFixed(1)}return p+'Z'})();
+const shape=(l,paint)=>l.f?`<path d="${l.f}" fill="${paint}"/>`:`<path d="${l.d}" fill="none" stroke="${paint}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const icon=(k,cls='')=>{const l=names[k].letter;return `<span class="ic ${cls}"><svg viewBox="40 40 944 944"><path d="${sq}" fill="url(#t)"/><path d="${sq}" fill="url(#c1)"/><path d="${sq}" fill="url(#c2)"/><g transform="translate(-4 14)"><g opacity=".45" filter="url(#bl)">${shape(l,'url(#b)')}</g><g filter="url(#sh)">${shape(l,'url(#b)')}</g>${shape(l,'url(#hl)')}</g></svg></span>`};
+const glyph=k=>`<div class="gl"><svg viewBox="200 180 640 640">${shape(names[k].letter,'currentColor')}</svg></div>`;
+const fig=(x,c)=>`<figure>${x}<figcaption>${c}</figcaption></figure>`;
+const lock=(k,m)=>`<div class="lock v ${m} glowbg">${icon(k,'halo')}<div><b>${names[k].name}</b><span>modern UI for Telegram</span></div></div>`;
+const start=(k,m)=>`<div class="frame v ${m}"><div class="w glowbg"><div class="caps">— ☐ ✕</div><div class="card">${icon(k,'halo')}<h3>${names[k].name}</h3><p>Welcome to ${names[k].name}, an unofficial Telegram app.<br>It's fast and secure.</p><div class="cta">Start Messaging</div></div></div></div>`;
+const about=(k,m)=>`<div class="dim v ${m}"><div class="about"><div class="hd">${icon(k,'halo')}<h3>${names[k].name}</h3><span class="vp">version 7.4.7 x64</span></div><p>Unofficial free messaging app based on <a>Telegram API</a><br>for speed and security.</p><p>This software is licensed under <a>GNU GPL</a> version 3.<br>Source code is available on <a>GitHub</a>.</p><p>Visit the <a>Telegram FAQ</a> for more info.</p><div class="close">Close</div></div></div>`;
+const pane=(k,m)=>`<div class="pane v ${m}"><div class="conv">${glyph(k)}<div class="hint">Select a chat to start messaging</div></div></div>`;
+const places=(k,m)=>{const n=names[k];return `<div class="places v ${m}" style="background:var(--win)">
+<div><div class="lab">Taskbar</div><div style="height:30px"></div><div class="tb"><div class="ph"></div><div class="ph"></div><div class="on">${icon(k)}</div><div class="ph"></div><div class="tip">${n.name}</div></div>
+<div class="lab" style="margin-top:14px">Start menu</div><div class="pins"><div class="pin"><div class="ph"></div><i></i></div><div class="pin me">${icon(k)}${n.name}</div><div class="pin"><div class="ph"></div><i></i></div></div>
+<div class="lab" style="margin-top:14px">Icon at 16, 20, 24, 32 and 48 px</div><div class="sizes">${[16,20,24,32,48].map(s=>`<div>${icon(k).replace('class="ic "',`class="ic" style="width:${s}px;height:${s}px"`)}</div>`).join('')}</div></div>
+<div><div class="lab">Notification</div><div class="toast"><div class="th">${icon(k)}${n.name}<u>···✕</u></div><div class="bd"><div class="av"></div><div><b>Anna Petrova</b>Are we still on for seven?</div></div></div>
+<div class="lab" style="margin-top:14px">Menu by the clock</div><div class="menu"><div>Open ${n.name}</div><div>Disable notifications</div><div>Quit ${n.name}</div></div>
+<div class="lab" style="margin-top:14px">Files</div><div class="files">${n.file}-Setup-x64-7.4.7.exe<br>${n.file}.exe<br>github.com/…/${n.file}</div></div></div>`};
+const says=k=>{const n=`<em>${names[k].name}</em>`;return `<div class="says">Update ${n} to view this message<br>Launch ${n} when system starts<br>${n} is still running here, you can change this in Settings.<br>${n} was updated to version 7.4.7</div>`};
+for(const k of ['ruho','loim','murmuri']){const n=names[k];document.getElementById(k).innerHTML=`<h1>${n.name}<small>${n.from}</small></h1>
+<h2>Name with the line "modern UI for Telegram"</h2><div class="g2">${fig(lock(k,''),'<b>By day.</b> As on the project page and in the installer.')}${fig(lock(k,'n'),'<b>At night.</b>')}</div>
+<h2>In the app</h2><div class="g">${fig(start(k,''),'<b>Start screen,</b> by day.')}${fig(start(k,'n'),'<b>Start screen,</b> at night.')}${fig(about(k,''),'<b>About box.</b>')}</div>
+<h2>In Windows</h2><div class="g2">${fig(places(k,''),'<b>Light Windows.</b> Grey squares stand in for other apps.')}${fig(places(k,'n'),'<b>Dark Windows.</b>')}</div>
+<h2>No chat open, and in sentences</h2><div class="g2">${fig(pane(k,'n'),'<b>The faint letter</b> where no chat is open.')}${fig(says(k),'<b>Four of the app\'s own sentences</b> with the name in them.')}</div>
+<div class="note">${n.note}</div>`}
+const ks=['ruho','loim','murmuri'];
+document.getElementById('compare').innerHTML=`<h1>The three names side by side</h1>
+<h2>By day</h2><div class="cmp">${ks.map(k=>lock(k,'')).join('')}</div>
+<h2>At night</h2><div class="cmp">${ks.map(k=>lock(k,'n')).join('')}</div>
+<h2>Start screen</h2><div class="g">${ks.map(k=>start(k,'n')).join('')}</div>
+<h2>As a small label</h2><div class="cmp">${ks.map(k=>`<div><div class="row v">${icon(k)}<b>${names[k].name}</b><span>Anna Petrova: Are we still on for seven?</span></div><div class="menu v" style="margin-top:10px;width:200px"><div>Open ${names[k].name}</div><div>Quit ${names[k].name}</div></div></div>`).join('')}</div>`;
+document.getElementById(location.hash.slice(1)||'compare').classList.add('on');
+</script></body></html>
