@@ -2894,8 +2894,13 @@ void MainWidget::paintEvent(QPaintEvent *e) {
 				outside,
 				Ui::Material::Surface::Window,
 				st::windowBg);
+			paintPanelShadows(p, rect());
 		}
 	}
+}
+
+void MainWidget::paintPanelShadows(QPainter &p, QRect clip) const {
+	Window::SoftPanels::PaintPanelShadows(p, clip, _panels);
 }
 
 int MainWidget::getMainSectionTop() const {
@@ -3286,6 +3291,21 @@ void MainWidget::updateSoftPanelsGeometry() {
 		one ? firstPanelCorners() : Corners::All,
 		!one || !navigation);
 	frame(_thirdFrame, panels.third, Corners::All, !panels.third.isEmpty());
+
+	auto list = std::vector<QRect>();
+	if (!one && !panels.dialogs.isEmpty()) {
+		list.push_back(panels.dialogs);
+	}
+	list.push_back(conversation);
+	if (!panels.third.isEmpty()) {
+		list.push_back(panels.third);
+	}
+	list.front().setLeft(
+		list.front().left() - _controller->filtersWidth());
+	if (_panels != list) {
+		_panels = std::move(list);
+		parentWidget()->update();
+	}
 	refreshResizeAreas();
 	orderWidgets();
 	updateMediaPlaylistPosition(_playerPlaylist->x());

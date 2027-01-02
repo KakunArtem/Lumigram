@@ -244,6 +244,8 @@ public:
 	void dialogsCancelled();
 	void toggleFiltersMenu(bool value) const;
 
+	void paintPanelShadows(QPainter &p, QRect clip) const;
+
 private:
 	void paintEvent(QPaintEvent *e) override;
 	void resizeEvent(QResizeEvent *e) override;
@@ -382,6 +384,7 @@ private:
 	base::unique_qptr<Window::SoftPanels::PanelFrame> _navigationFrame;
 	base::unique_qptr<Window::SoftPanels::PanelFrame> _conversationFrame;
 	base::unique_qptr<Window::SoftPanels::PanelFrame> _thirdFrame;
+	std::vector<QRect> _panels;
 	object_ptr<Ui::ResizeArea> _firstColumnResizeArea = { nullptr };
 	object_ptr<Ui::ResizeArea> _thirdColumnResizeArea = { nullptr };
 

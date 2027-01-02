@@ -282,14 +282,13 @@ void FiltersMenu::setup() {
 		_parent->heightValue(),
 		Ui::Material::SoftPanelsValue()
 	) | rpl::on_next([=](int height, bool softPanels) {
-		height = std::max(0, height
-			- (softPanels ? st::softPanelsFrame.bottom() : 0));
+		const auto frame = softPanels ? st::softPanelsFrame : QMargins();
+		height = std::max(0, height - frame.top() - frame.bottom());
 		const auto width = FiltersMenuWidth();
 		const auto scrollBottom = softPanels
 			? st::windowFiltersSoftPanelsScrollBottom
 			: 0;
-		const auto left = softPanels ? st::softPanelsFrame.left() : 0;
-		_outer.setGeometry({ left, 0, width, height });
+		_outer.setGeometry({ frame.left(), frame.top(), width, height });
 		if (_frame) {
 			_frame->setPanelGeometry(
 				{ 0, 0, width, height },

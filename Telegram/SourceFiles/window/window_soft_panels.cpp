@@ -305,6 +305,33 @@ void PaintCard(QPainter &p, QRect card) {
 	p.drawPath(outline);
 }
 
+void PaintPanelShadows(
+		QPainter &p,
+		QRect clip,
+		const std::vector<QRect> &panels) {
+	if (Ui::Material::Active() && Ui::Material::Grabbing()) {
+		return;
+	}
+	const auto radius = st::softPanelsRadius;
+	for (const auto &panel : panels) {
+		const auto inner = panel.marginsRemoved(
+			{ radius, radius, radius, radius });
+		auto region = QRegion(clip);
+		for (const auto &other : panels) {
+			if (other != panel) {
+				region -= other;
+			}
+		}
+		if (region.isEmpty() || inner.contains(region.boundingRect())) {
+			continue;
+		}
+		p.save();
+		p.setClipRegion(region, Qt::IntersectClip);
+		Ui::Material::PaintFloatingShadow(p, panel, radius);
+		p.restore();
+	}
+}
+
 void SetupCards(
 		not_null<QWidget*> host,
 		not_null<Ui::RpWidget*> content,
@@ -423,6 +450,14 @@ void PanelFrame::paintEvent(QPaintEvent *event) {
 		_outside,
 		Ui::Material::Surface::Window,
 		st::windowBg);
+	const auto joined = st::softPanelsRadius
+		+ st::softPanelsShadowWide.blurRadius;
+	const auto body = rect().adjusted(
+		(_corners == Corners::Right) ? -joined : 0,
+		0,
+		(_corners == Corners::Left) ? joined : 0,
+		0);
+	PaintPanelShadows(p, rect(), { body });
 	p.setPen(QPen(
 		Ui::Material::Active()
 			? Ui::Material::Border(Ui::Material::Surface::Window)

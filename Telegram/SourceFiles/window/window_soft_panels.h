@@ -26,6 +26,12 @@ void RefreshSoftControls();
 [[nodiscard]] int TopBarShadowHeight();
 void PaintCard(QPainter &p, QRect card);
 
+// Shadows of the panels on what is around them, never on another panel.
+void PaintPanelShadows(
+	QPainter &p,
+	QRect clip,
+	const std::vector<QRect> &panels);
+
 // Widgets with this property split a card layout like a divider does.
 inline constexpr auto kCardGapProperty = "softCardGap";
 

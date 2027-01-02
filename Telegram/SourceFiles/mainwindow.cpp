@@ -107,6 +107,13 @@ MainWindow::MainWindow(not_null<Window::Controller*> controller)
 	Ui::Material::SoftPanelsValue() | rpl::skip(1) | rpl::on_next([=] {
 		updateControlsGeometry();
 	}, lifetime());
+	bodyWidget()->paintRequest() | rpl::on_next([=](QRect clip) {
+		if (_main && Ui::Material::SoftPanels()) {
+			auto p = QPainter(bodyWidget());
+			p.translate(_main->pos());
+			_main->paintPanelShadows(p, clip.translated(-_main->pos()));
+		}
+	}, lifetime());
 }
 
 void MainWindow::initHook() {
