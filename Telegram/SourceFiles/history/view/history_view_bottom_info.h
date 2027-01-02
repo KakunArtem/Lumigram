@@ -95,7 +95,7 @@ public:
 		bool inverted,
 		bool leftToRight,
 		const PaintContext &context,
-		const QColor &iconOverride) const;
+		const QColor &iconOverride = QColor()) const;
 
 	[[nodiscard]] auto takeEffectAnimation()
 		-> std::unique_ptr<Ui::ReactionFlyAnimation>;
